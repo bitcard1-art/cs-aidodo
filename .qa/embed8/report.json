@@ -1,0 +1,1456 @@
+[
+ {
+  "site": "aidodo",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  },
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "aidodo.kr · 통합 상담 매니저",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "A.skip",
+    "LABEL.skip"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "aidodo.kr · 통합 상담 매니저",
+   "log": "안녕하세요. aidodo.kr AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "A.skip",
+    "LABEL.skip"
+   ]
+  },
+  "overlapOpen": [],
+  "logAfterChat": "안녕하세요. aidodo.kr AI 상담입니다. 무엇이든 물어보세요.\n서비스 이용료와 상담 절차를 알려 주세요\nAIDODO 통합 상담 엔진입니다. 서비스 이용료는 각 사이트의 공개 표기를 참고해 주시고, 상담 절차는 로그인 후 확인하실 수 있습니다. 구체적으로 어떤 기능이나 서비스 도입을 검토 중이신가요?\n· 각 사이트 공식 페이지에서 최신 이용료 확인\n· 로그인 후 상세 상담 및 도입 절차 조회 가능",
+  "apiAfterChat": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  }
+ },
+ {
+  "site": "aidodo",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  },
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "aidodo.kr · 통합 상담 매니저",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "A.skip",
+    "LABEL.skip"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "aidodo.kr · 통합 상담 매니저",
+   "log": "안녕하세요. aidodo.kr AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "A.skip",
+    "LABEL.skip"
+   ]
+  },
+  "overlapOpen": [],
+  "logAfterChat": "안녕하세요. aidodo.kr AI 상담입니다. 무엇이든 물어보세요.\n서비스 이용료와 상담 절차를 알려 주세요\nAIDODO 대표 허브에 오신 것을 환영하며, 서비스 이용료는 각 사이트의 공개 표기를 참고해 주시고 상담은 의도 파악 후 알맞은 에이전트로 연결해 드립니다.\n· 통합 계정으로 10개 서비스 이용 가능\n· 맞춤형 에이전트 자동 배정",
+  "apiAfterChat": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  }
+ },
+ {
+  "site": "axc",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [
+   "https://axc.aidodo.kr/video/lino-ax-sales-quoting.mp4"
+  ],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "AXC · AXC 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": []
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "AXC · AXC 상담 AI",
+   "log": "안녕하세요. AXC AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": []
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "axc",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [
+   "https://axc.aidodo.kr/video/lino-ax-sales-quoting.mp4"
+  ],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "AXC · AXC 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": []
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "AXC · AXC 상담 AI",
+   "log": "안녕하세요. AXC AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": []
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "pro",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "PRO · PRO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.sd-head",
+    "P.sd-brand",
+    "SPAN.brand-dot",
+    "SPAN.sd-brand-name"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "PRO · PRO 상담 AI",
+   "log": "안녕하세요. PRO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.sd-head",
+    "P.sd-brand",
+    "SPAN.brand-dot",
+    "SPAN.sd-brand-name"
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "pro",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "PRO · PRO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "DIV.sd-head",
+    "P.sd-brand",
+    "SPAN.brand-dot",
+    "SPAN.sd-brand-name"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "PRO · PRO 상담 AI",
+   "log": "안녕하세요. PRO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "DIV.sd-head",
+    "P.sd-brand",
+    "SPAN.brand-dot",
+    "SPAN.sd-brand-name"
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "showcase",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "Showcase · Showcase 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.drawer-head",
+    "B.",
+    "BUTTON.drawer-x",
+    "svg.[object SVGAnimatedString]"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "Showcase · Showcase 상담 AI",
+   "log": "안녕하세요. Showcase AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.drawer-head",
+    "B.",
+    "BUTTON.drawer-x",
+    "svg.[object SVGAnimatedString]"
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "showcase",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "Showcase · Showcase 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "DIV.drawer-head",
+    "B.",
+    "BUTTON.drawer-x",
+    "svg.[object SVGAnimatedString]"
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "Showcase · Showcase 상담 AI",
+   "log": "안녕하세요. Showcase AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "DIV.drawer-head",
+    "B.",
+    "BUTTON.drawer-x",
+    "svg.[object SVGAnimatedString]"
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "bpo",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "AI BPO · BPO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.hp",
+    "LABEL.",
+    "INPUT."
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "AI BPO · BPO 상담 AI",
+   "log": "안녕하세요. AI BPO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.hp",
+    "LABEL.",
+    "INPUT."
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "bpo",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "AI BPO · BPO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "TABLE.tbl",
+    "THEAD.",
+    "TR.",
+    "TH."
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "AI BPO · BPO 상담 AI",
+   "log": "안녕하세요. AI BPO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "TABLE.tbl",
+    "THEAD.",
+    "TR.",
+    "TH."
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "pay",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "Pay · Pay 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.hp",
+    "LABEL.",
+    "INPUT."
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "Pay · Pay 상담 AI",
+   "log": "안녕하세요. Pay AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "DIV.hp",
+    "LABEL.",
+    "INPUT."
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "pay",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "Pay · Pay 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "TABLE.tbl tbl-wide",
+    "THEAD.",
+    "TR.",
+    "TH."
+   ]
+  },
+  "overlapClosed": [],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "Pay · Pay 상담 AI",
+   "log": "안녕하세요. Pay AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "TABLE.tbl tbl-wide",
+    "THEAD.",
+    "TR.",
+    "TH."
+   ]
+  },
+  "overlapOpen": []
+ },
+ {
+  "site": "geo",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 830,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 18
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "GEO · GEO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": []
+  },
+  "overlapClosed": [
+   {
+    "name": "DIV.f-bottom",
+    "r": {
+     "x": 184,
+     "y": 4038,
+     "w": 1072,
+     "h": 39
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 18
+   },
+   "sub": "GEO · GEO 상담 AI",
+   "log": "안녕하세요. GEO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": []
+  },
+  "overlapOpen": [
+   {
+    "name": "DIV.f-bottom",
+    "r": {
+     "x": 184,
+     "y": 4038,
+     "w": 1072,
+     "h": 39
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ]
+ },
+ {
+  "site": "geo",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {},
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 782,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 10
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "GEO · GEO 상담 AI",
+   "log": "",
+   "wrapClass": "wrap"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": []
+  },
+  "overlapClosed": [
+   {
+    "name": "DIV.f-bottom",
+    "r": {
+     "x": 20,
+     "y": 6737,
+     "w": 350,
+     "h": 75
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "GEO · GEO 상담 AI",
+   "log": "안녕하세요. GEO AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": []
+  },
+  "overlapOpen": [
+   {
+    "name": "DIV.f-bottom",
+    "r": {
+     "x": 20,
+     "y": 6737,
+     "w": 350,
+     "h": 75
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ]
+ },
+ {
+  "site": "kamf",
+  "vp": 1440,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  },
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 1323,
+    "y": 744,
+    "w": 101,
+    "h": 52,
+    "right": 16,
+    "bottom": 104
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 1440,
+    "w": 0,
+    "h": 0,
+    "bottom": 900
+   },
+   "sub": "KAMF · KAMF 상담 AI",
+   "log": "",
+   "wrapClass": "wrap high"
+  },
+  "overflowClosed": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "A.skip"
+   ]
+  },
+  "overlapClosed": [
+   {
+    "name": "DIV.df-map-canvas leaflet-container leaflet-touch ",
+    "r": {
+     "x": 201,
+     "y": 803,
+     "w": 605,
+     "h": 540
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-zoom leaflet-bar leaflet-contr",
+    "r": {
+     "x": 211,
+     "y": 813,
+     "w": 34,
+     "h": 64
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-in",
+    "r": {
+     "x": 213,
+     "y": 815,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-out",
+    "r": {
+     "x": 213,
+     "y": 845,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-bottom leaflet-right",
+    "r": {
+     "x": 602,
+     "y": 1326,
+     "w": 204,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-attribution leaflet-control",
+    "r": {
+     "x": 602,
+     "y": 1326,
+     "w": 204,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 1440,
+    "bottom": 900
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 1050,
+    "right": 16,
+    "w": 374,
+    "h": 560,
+    "bottom": 104
+   },
+   "sub": "KAMF · KAMF 상담 AI",
+   "log": "안녕하세요. KAMF AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap high"
+  },
+  "overflowOpen": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": [
+    "A.skip"
+   ]
+  },
+  "overlapOpen": [
+   {
+    "name": "DIV.df-map-canvas leaflet-container leaflet-touch ",
+    "r": {
+     "x": 201,
+     "y": 803,
+     "w": 605,
+     "h": 540
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-zoom leaflet-bar leaflet-contr",
+    "r": {
+     "x": 211,
+     "y": 813,
+     "w": 34,
+     "h": 64
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-in",
+    "r": {
+     "x": 213,
+     "y": 815,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-out",
+    "r": {
+     "x": 213,
+     "y": 845,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-bottom leaflet-right",
+    "r": {
+     "x": 602,
+     "y": 1326,
+     "w": 204,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-attribution leaflet-control",
+    "r": {
+     "x": 602,
+     "y": 1326,
+     "w": 204,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "logAfterChat": "안녕하세요. KAMF AI 상담입니다. 무엇이든 물어보세요.\n서비스 이용료와 상담 절차를 알려 주세요\nKAMF 매장 AI는 손님 응대와 예약 관리 기능을 제공하며, 구체적인 이용 조건은 로그인 후 확인하실 수 있습니다. 상담 절차는 로그인 후 도입을 원하시는 매장 정보를 등록하시면 순차적으로 안내해 드립니다. 원활한 안내를 위해 현재 운영 중이신 매장의 업종을 알려주시겠어요?\n· 로그인 후 상세 안내 확인\n· 매장 정보 등록 후 절차 진행\n\nKAMF",
+  "apiAfterChat": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  }
+ },
+ {
+  "site": "kamf",
+  "vp": 390,
+  "console": [],
+  "pageerrors": [],
+  "failed": [],
+  "api": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  },
+  "hasWidget": true,
+  "closed": {
+   "fab": {
+    "x": 284,
+    "y": 708,
+    "w": 96,
+    "h": 52,
+    "right": 10,
+    "bottom": 84
+   },
+   "panelOpen": false,
+   "panel": {
+    "x": 0,
+    "right": 390,
+    "w": 0,
+    "h": 0,
+    "bottom": 844
+   },
+   "sub": "KAMF · KAMF 상담 AI",
+   "log": "",
+   "wrapClass": "wrap high"
+  },
+  "overflowClosed": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "A.skip",
+    "BUTTON.df-chip df-chip-sit",
+    "BUTTON.df-chip df-chip-sit",
+    "BUTTON.df-chip df-chip-sit"
+   ]
+  },
+  "overlapClosed": [
+   {
+    "name": "DIV.df-map-canvas leaflet-container leaflet-touch ",
+    "r": {
+     "x": 17,
+     "y": 732,
+     "w": 356,
+     "h": 300
+    },
+    "hitFab": true,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-zoom leaflet-bar leaflet-contr",
+    "r": {
+     "x": 27,
+     "y": 742,
+     "w": 34,
+     "h": 64
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-in",
+    "r": {
+     "x": 29,
+     "y": 744,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "A.leaflet-control-zoom-out",
+    "r": {
+     "x": 29,
+     "y": 774,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-bottom leaflet-right",
+    "r": {
+     "x": 165,
+     "y": 1015,
+     "w": 208,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-attribution leaflet-control",
+    "r": {
+     "x": 165,
+     "y": 1015,
+     "w": 208,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "open": {
+   "fab": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "right": 390,
+    "bottom": 844
+   },
+   "panelOpen": true,
+   "panel": {
+    "x": 8,
+    "right": 8,
+    "w": 374,
+    "h": 560,
+    "bottom": 8
+   },
+   "sub": "KAMF · KAMF 상담 AI",
+   "log": "안녕하세요. KAMF AI 상담입니다. 무엇이든 물어보세요.",
+   "wrapClass": "wrap high"
+  },
+  "overflowOpen": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": [
+    "A.skip",
+    "BUTTON.df-chip df-chip-sit",
+    "BUTTON.df-chip df-chip-sit",
+    "BUTTON.df-chip df-chip-sit"
+   ]
+  },
+  "overlapOpen": [
+   {
+    "name": "DIV.df-map-canvas leaflet-container leaflet-touch ",
+    "r": {
+     "x": 17,
+     "y": 732,
+     "w": 356,
+     "h": 300
+    },
+    "hitFab": false,
+    "hitPanel": true
+   },
+   {
+    "name": "DIV.leaflet-control-zoom leaflet-bar leaflet-contr",
+    "r": {
+     "x": 27,
+     "y": 742,
+     "w": 34,
+     "h": 64
+    },
+    "hitFab": false,
+    "hitPanel": true
+   },
+   {
+    "name": "A.leaflet-control-zoom-in",
+    "r": {
+     "x": 29,
+     "y": 744,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": true
+   },
+   {
+    "name": "A.leaflet-control-zoom-out",
+    "r": {
+     "x": 29,
+     "y": 774,
+     "w": 30,
+     "h": 30
+    },
+    "hitFab": false,
+    "hitPanel": true
+   },
+   {
+    "name": "DIV.leaflet-bottom leaflet-right",
+    "r": {
+     "x": 165,
+     "y": 1015,
+     "w": 208,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   },
+   {
+    "name": "DIV.leaflet-control-attribution leaflet-control",
+    "r": {
+     "x": 165,
+     "y": 1015,
+     "w": 208,
+     "h": 17
+    },
+    "hitFab": false,
+    "hitPanel": false
+   }
+  ],
+  "logAfterChat": "안녕하세요. KAMF AI 상담입니다. 무엇이든 물어보세요.\n서비스 이용료와 상담 절차를 알려 주세요\nKAMF 매장 AI는 손님 응대와 예약 관리 기능을 제공하며, 상세 요금은 사이트 공개 표기를 참고해 주세요. 정확한 안내를 위해 가게를 찾으시는 손님이신가요, 혹은 매장을 직접 운영하고 계신가요?\n· 매장 AI 매니저를 통한 손님 문의 자동 응대\n· 예약 및 홍보 기능 제공\n· 사이트 내 공개된 요금 표기 확인 가능\n\nKAMF",
+  "apiAfterChat": {
+   "https://api.aidodo.kr/v1/cs/chat": 200
+  }
+ }
+]
