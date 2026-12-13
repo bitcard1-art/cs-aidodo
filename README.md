@@ -28,7 +28,7 @@
 - `data-lang` : (선택) `ko|en|ja|vi|zh`. 없으면 `<html lang>` 을 따릅니다.
 - `data-pos`  : (선택) `high`. `kamf` 는 지도 줌 버튼과 겹치지 않게 자동으로 위로 올라갑니다.
 - Shadow DOM 으로 스타일을 격리해 호스트 사이트 CSS 와 섞이지 않습니다. `window.AIDODOCS.open()/close()/ask()` 로 제어할 수 있습니다.
-- 붙인 곳: `cloud.aidodo.kr` (2026-12-13). 나머지 9개 사이트는 각 저장소 작업 순서에 맞춰 한 줄씩 추가합니다.
+- 붙인 곳(2026-12-13): `cloud.aidodo.kr` · `aidodo.kr` · `axc.aidodo.kr` · `pro.aidodo.kr` · `showcase.aidodo.kr` · `bpo.aidodo.kr` · `pay.aidodo.kr` · `geo.aidodo.kr` · `kamf.aidodo.kr`. 남은 곳은 `b2b.aidodo.kr` 하나로, 별도 작업에서 같은 한 줄을 붙입니다.
 
 ## 동작 원칙
 
@@ -50,4 +50,5 @@
 - `/v1/admin/cs/summary` 200 / anon 401, 승인(`needs_owner_approval → approved`) → 완료(`done`) 상태 전이 확인
 - `cs.aidodo.kr` 1440·390 — 콘솔 오류 0, 페이지 오류 0, 문서 가로 넘침 0, 언어 5종 전환 확인
 - `widget.js` — cloud.aidodo.kr 에서 챗 200·접수 201, 390 모바일 패널 374px·하단 여백 8px, 지도 버튼 겹침 없음
+- `widget.js` 임베드 8개 사이트(2026-12-13 라이브, `verify_embed8.py`): `aidodo.kr`·`axc`·`pro`·`showcase`·`bpo`·`pay`·`geo`·`kamf` — 1440×900·390×844 모두 위젯 노출, 전담 에이전트 인사말(`KAMF · KAMF 상담 AI` 등) 표시, 콘솔 에러 0·페이지 오류 0·가로 넘침 0px. `aidodo.kr`·`kamf.aidodo.kr` 는 채팅 `POST /v1/cs/chat` 200 확인. kamf 는 자동 `high` 배치로 지도 줌(+/-)·leaflet 컨트롤 겹침 0. 스크린샷 `.qa/embed8/`.
 - 검증용 접수 행은 확인 후 삭제했습니다(원장은 운영 데이터만 남김).
