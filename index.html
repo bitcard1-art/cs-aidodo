@@ -849,10 +849,10 @@ function addUser(text){
   bub.innerHTML='<div class="who">'+esc(t("you"))+'</div><p>'+esc(text)+"</p>";
   wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
 }
-function addBotRaw(html){
+function addBotRaw(html, num){
   var wrap=document.createElement("div"); wrap.className="msg bot";
   var a=agentMeta(state.agent);
-  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=a.num;
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=num||a.num;
   var bub=document.createElement("div"); bub.className="bubble"; bub.innerHTML=html;
   wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
   return wrap;
@@ -953,7 +953,7 @@ async function ask(text){
     var data = await res.json();
     bubble.remove();
     var html = renderResponse(data);
-    addBotRaw(html);
+    addBotRaw(html, data.agent && data.agent.num);
     state.history.push({role:"user",content:text},{role:"assistant",content:(data.reply&&data.reply.paragraphs||[]).map(function(p){return p.text;}).join(" ")});
     if (data.intent) { state.lastCategory = data.intent.category || state.lastCategory; }
     state.lastAgentMsg = data;
