@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AIDODO AI 고객센터 — cs.aidodo.kr</title>
+<meta name="description" content="AIDODO 통합 AI 고객센터. 열 개 프로젝트(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo)의 문의를 한 번의 대화로 안내하고, 민원·환불·해지·계약 등 예외만 대표 최종 승인으로 올립니다.">
+<style>
+:root{
+  --bg:#eef1f7; --surface:#ffffff; --surface2:#f5f7fc; --ink:#111f3c; --muted:#5a6883;
+  --line:#d9dfec; --navy:#0f1e40; --navy2:#1b315f; --accent:#0e9f8a; --accent-ink:#06705f;
+  --accent-soft:#e2f5f1; --violet:#5457c9; --violet-soft:#e9e9fb; --warn:#a45a07; --warn-soft:#fdf0dc;
+  --danger:#a8231c; --danger-soft:#fdecea; --user-bubble:#1b315f; --user-ink:#fff;
+  --shadow:0 10px 30px rgba(15,30,64,.10); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:38px}
+a{color:var(--accent-ink);word-break:break-all}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header.top{background:linear-gradient(120deg,var(--navy),#17305c 55%,#0d2a45);color:#fff}
+.top-inner{max-width:1240px;margin:0 auto;padding:20px 20px 0}
+.brand-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.brand h1{margin:0;font-size:clamp(21px,3.2vw,30px);letter-spacing:-.02em;line-height:1.2}
+.brand h1 .concierge{color:#5eead4}
+.brand p{margin:6px 0 0;color:#c6d2e8;font-size:14px;max-width:660px}
+.domain-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+  padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:8px}
+.top-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctl label{display:block;font-size:11.5px;color:#c6d2e8;margin-bottom:4px;font-weight:700}
+.ctl select{min-height:40px;max-width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;padding:6px 34px 6px 10px;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+.ctl select option{color:#111f3c}
+.lang-pick{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:0 8px;min-height:40px;background:rgba(255,255,255,.1)}
+.lang-pick span[aria-hidden]{font-size:14px;line-height:1}
+.lang-pick select{min-height:38px;border:0;background:transparent;color:#fff;padding:0 20px 0 2px;font-weight:700;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 4px center}
+.lang-pick select option{color:#111f3c}
+.service-note{margin:14px 0 0;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.45);color:#d8f7f1;
+  border-radius:12px;padding:10px 14px;font-size:13.5px}
+nav.tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:0;color:#c6d2e8;font-weight:700;padding:12px 16px;border-radius:12px 12px 0 0;min-height:44px}
+nav.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+nav.tabs button .cnt{background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+
+main{max-width:1240px;margin:0 auto;padding:22px 20px 48px}
+.view{display:none}
+.view.active{display:block}
+
+/* consult */
+.consult-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chat-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.agent-now{display:flex;gap:12px;align-items:center;min-width:0}
+.avatar{width:44px;height:44px;border-radius:13px;background:var(--violet-soft);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+.agent-now h2{margin:0;font-size:17px}
+.agent-now p{margin:0;font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:5px 12px;font-size:13px}
+
+#chatLog{padding:18px;display:flex;flex-direction:column;gap:14px;max-height:620px;overflow-y:auto}
+.msg{display:flex;gap:10px;max-width:94%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg .ava{width:34px;height:34px;border-radius:10px;background:var(--violet-soft);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.msg.user .ava{background:var(--accent-soft);color:var(--accent-ink)}
+.bubble{background:var(--surface2);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 15px;font-size:15px;min-width:0}
+.msg.user .bubble{background:var(--user-bubble);color:var(--user-ink);border-color:transparent;border-radius:16px 4px 16px 16px}
+.bubble p{margin:0 0 8px;overflow-wrap:anywhere}.bubble p:last-child{margin-bottom:0}
+.bubble ul{margin:6px 0;padding-left:19px}
+.bubble .who{font-size:12px;font-weight:800;color:var(--violet);margin-bottom:4px}
+.msg.user .bubble .who{color:#9fd8cd}
+.bubble ul.li-list{margin:4px 0 8px;padding-left:18px}
+.bubble ul.li-list li{margin:2px 0}
+.price-box{margin-top:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px}
+.price-box h5{margin:0 0 4px;font-size:12.5px;color:var(--accent-ink);letter-spacing:.02em}
+.price-box p{margin:0;font-size:13.5px}
+.price-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.rec-cards{display:grid;gap:10px;margin-top:10px}
+.rec-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rec-card .rc-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rec-card h4{margin:0;font-size:15px}
+.rec-card .dom{font-size:12px;color:var(--muted);font-weight:700}
+.rec-card p{font-size:13.5px;margin:5px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.tag.violet{background:var(--violet-soft);color:var(--violet)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.danger{background:var(--danger-soft);color:var(--danger)}
+.tag.line{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.next-q{margin:10px 0 0;padding:9px 12px;background:var(--violet-soft);border-radius:10px;font-size:13.5px}
+.follow-up{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.typing{display:inline-flex;gap:5px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}html{scroll-behavior:auto}}
+
+.choices{padding:0 18px 6px}
+.choices h3,.side h3{font-size:13px;margin:0 0 10px;color:var(--muted);letter-spacing:.02em}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;min-height:44px}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;min-height:38px}
+.chip:hover{border-color:var(--violet)}
+.composer{display:flex;gap:10px;padding:14px 18px 18px;border-top:1px solid var(--line);margin-top:14px}
+.composer textarea{flex:1;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);min-height:52px;max-height:130px;min-width:0}
+.composer .send{flex:none;padding:0 20px;border-radius:12px;font-size:15px}
+
+/* side */
+.side{display:flex;flex-direction:column;gap:18px}
+.side .panel{padding:16px 18px}
+.scenario{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);
+  border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:14px}
+.scenario b{display:block;font-size:14.5px}
+.scenario span{color:var(--muted);font-size:12.5px}
+.scenario:hover{border-color:var(--violet)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv b{text-align:right}
+.muted{color:var(--muted);font-size:13.5px}
+.contact-line{font-size:14px;margin:6px 0}
+.contact-line b{display:inline-block;min-width:62px;color:var(--muted);font-size:12.5px}
+
+/* agents */
+.section-head{margin:4px 0 16px}
+.section-head h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);max-width:780px}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.agent-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;width:100%;display:block;box-shadow:var(--shadow)}
+.agent-card:hover{border-color:var(--violet)}
+.agent-card .num{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:.06em}
+.agent-card h3{margin:4px 0 6px;font-size:16.5px}
+.agent-card p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.agent-card .go{font-weight:800;color:var(--accent-ink);font-size:13.5px}
+.agent-card.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+
+/* trace / geo */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.stat .l{color:var(--muted);font-size:13px;font-weight:700}
+.stat .s{color:var(--muted);font-size:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.table-wrap h3{margin:0 0 4px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;padding:6px 0;font-size:13.5px}
+.bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.geo-item{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:var(--surface2)}
+.geo-item h4{margin:0 0 4px;font-size:15px}
+.geo-item p{margin:3px 0;font-size:13.5px;color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.inline-link{font-weight:700}
+
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(8,14,30,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.modal-back.open{display:flex}
+.modal{background:var(--surface);border-radius:18px;max-width:540px;width:100%;max-height:92dvh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.modal h2{margin:0 0 6px;font-size:20px}
+.field{margin:13px 0}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-height:44px}
+.field textarea{min-height:88px;resize:vertical}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.receipt{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:14px}
+.receipt .no{font-size:20px;font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere}
+.receipt .row{margin-top:6px;font-size:13.5px}
+.receipt.approval{background:var(--warn-soft);border-color:#e0a33c}
+.field-error{color:var(--danger);font-size:13px;margin:8px 0 0}
+.form-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+footer .panel{padding:16px 18px}
+
+@media (max-width:900px){
+  .consult-grid,.two-col{grid-template-columns:1fr}
+  #chatLog{max-height:none;overflow:visible}
+  .msg{max-width:100%}
+}
+@media (max-width:560px){
+  .choice-grid{grid-template-columns:1fr}
+  main{padding:16px 12px 40px}
+  .top-inner{padding:16px 12px 0}
+  nav.tabs button{padding:11px 12px;font-size:14px}
+  .composer{padding:12px;flex-wrap:wrap}
+  .composer .send{padding:0 16px;width:100%}
+  #chatLog,.choices,.chips{padding-left:12px;padding-right:12px}
+  .bar-row{grid-template-columns:92px 1fr 28px}
+  .brand p{font-size:13px}
+  .ctl select{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="domain-badge">cs.aidodo.kr</span>
+        <h1>AIDODO <span class="concierge">AI Concierge</span></h1>
+        <p data-i18n="tagline">열 개 프로젝트의 문의를 한 번의 대화로 안내합니다. AI가 1차 처리하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다.</p>
+      </div>
+      <div class="top-controls">
+        <div class="ctl">
+          <label for="siteSelect" data-i18n="siteLabel">접속 프로젝트</label>
+          <select id="siteSelect" aria-label="접속 프로젝트"></select>
+        </div>
+        <div class="ctl">
+          <label data-i18n="langLabel">언어</label>
+          <label class="lang-pick" for="langSelect">
+            <span aria-hidden="true">🌐</span>
+            <select id="langSelect" aria-label="언어 선택 · Language">
+              <option value="ko">KO</option>
+              <option value="en">EN</option>
+              <option value="ja">JA</option>
+              <option value="vi">VI</option>
+              <option value="zh">ZH</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <p class="service-note" data-i18n="serviceNote">상담은 실제로 접수·저장됩니다. 일반 문의는 AI 에이전트가 1차 처리하고, 예외 건은 대표 확인 후 처리 결과를 안내합니다. 가격은 각 사이트 공개 표기이며 확정 견적이 아닙니다.</p>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" role="tab" data-view="consult" aria-selected="true"><span data-i18n="tabConsult">상담</span></button>
+      <button type="button" role="tab" data-view="agents" aria-selected="false"><span data-i18n="tabAgents">상담 에이전트 14</span></button>
+      <button type="button" role="tab" data-view="trace" aria-selected="false"><span data-i18n="tabTrace">TRACE 관제</span><span class="cnt" id="intakeCnt" hidden>0</span></button>
+      <button type="button" role="tab" data-view="geo" aria-selected="false"><span data-i18n="tabGeo">GEO 개선 후보</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 상담 -->
+  <section class="view active" id="view-consult" aria-label="상담 화면">
+    <div class="consult-grid">
+      <div class="panel">
+        <div class="chat-head">
+          <div class="agent-now">
+            <div class="avatar" id="agentAvatar">01</div>
+            <div>
+              <h2 id="agentName">통합 상담 매니저</h2>
+              <p id="agentScope">고객 의도 파악 · 상담 배정</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn small" id="resetChat" data-i18n="reset">처음부터</button>
+            <button type="button" class="btn small primary" id="openIntake" data-i18n="intakeBtn">상담 접수하기</button>
+          </div>
+        </div>
+
+        <div id="chatLog" aria-live="polite"></div>
+
+        <div class="choices" id="choiceBox">
+          <h3 data-i18n="choiceTitle">이런 일을 도와드릴 수 있어요</h3>
+          <div class="choice-grid" id="choiceGrid"></div>
+        </div>
+
+        <div class="chips" id="chipBox" aria-label="대표 질문"></div>
+
+        <form class="composer" id="composer">
+          <label class="muted" for="chatInput" style="position:absolute;left:-9999px">상담 내용 입력</label>
+          <textarea id="chatInput" rows="1" placeholder="편하게 말씀해 주세요"></textarea>
+          <button type="submit" class="btn primary send" data-i18n="send">보내기</button>
+        </form>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h3 data-i18n="scenarioTitle">사례 시나리오 — 원클릭</h3>
+          <div id="scenarioBox"></div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="sessionTitle">이 세션의 상담 현황</h3>
+          <div class="kv"><span data-i18n="sessQ">질문</span><b id="sessQ">0</b></div>
+          <div class="kv"><span data-i18n="sessRec">플랫폼 추천</span><b id="sessRec">0</b></div>
+          <div class="kv"><span data-i18n="sessIntake">상담 접수</span><b id="sessIntake">0</b></div>
+          <div class="kv"><span data-i18n="sessAgent">현재 담당</span><b id="sessAgent">통합 상담 매니저</b></div>
+          <p class="muted" data-i18n="sessNote">질문·추천은 이 화면에, 접수는 서버 원장에 남습니다. 대표 승인 대기 건은 클라우드 관리자 화면에서 확인합니다.</p>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="contactTitle">담당자 연결 · 공통 연락처</h3>
+          <p class="contact-line"><b data-i18n="phone">전화</b> <a href="tel:0215447668">02-1544-7668</a></p>
+          <p class="contact-line"><b data-i18n="email">이메일</b> <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a></p>
+          <p class="contact-line"><b data-i18n="account">통합 계정</b> <a href="https://cloud.aidodo.kr/account" target="_blank" rel="noopener">cloud.aidodo.kr/account</a></p>
+          <p class="contact-line"><b>PANC</b> <a href="https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw" target="_blank" rel="noopener" data-i18n="panc">리노 AI 명함 (24시간 1차 상담)</a></p>
+          <p class="muted" data-i18n="contactNote">신청·결제 상태 조회는 본인 인증(로그인) 후에만 가능합니다. 환불·해지 등 예외 처리는 접수 후 대표 승인 절차를 따릅니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 에이전트 -->
+  <section class="view" id="view-agents" aria-label="상담 에이전트 목록">
+    <div class="section-head">
+      <h2 data-i18n="agentsTitle">상담 에이전트 14</h2>
+      <p data-i18n="agentsDesc">14개 전문 역할은 독립 시스템이 아니라 하나의 상담 엔진에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 카드를 누르면 그 에이전트와 바로 대화하고, 범위 밖 질문은 담당 에이전트로 넘깁니다.</p>
+    </div>
+    <div class="agent-grid" id="agentGrid"></div>
+  </section>
+
+  <!-- TRACE -->
+  <section class="view" id="view-trace" aria-label="TRACE 관제 화면">
+    <div class="section-head">
+      <h2 data-i18n="traceTitle">TRACE 운영 관제</h2>
+      <p data-i18n="traceDesc">이 화면 위쪽은 이 세션에서 실제로 질문·접수한 건수입니다. 아래 예시 수치는 화면 설계용 가상 데이터로, 실제 운영 수치가 아닙니다. 운영 수치는 클라우드 관리자의 「고객센터 · 예외 승인 (CS)」에서 봅니다.</p>
+    </div>
+    <h3 style="margin:0 0 10px" data-i18n="traceSession">이 세션 실제 집계</h3>
+    <div class="stat-grid" id="sessionStats"></div>
+    <div class="two-col">
+      <div class="table-wrap">
+        <h3 data-i18n="traceByAgent">에이전트별 질문</h3>
+        <p class="muted" data-i18n="traceByAgentNote">이 세션에서 각 에이전트가 받은 질문 수입니다.</p>
+        <div id="byAgentBars"></div>
+      </div>
+      <div class="table-wrap">
+        <h3 data-i18n="traceIntakes">접수 내역</h3>
+        <p class="muted" data-i18n="traceIntakesNote">서버 원장에 저장된 접수번호입니다. 대표 승인 대기 건은 상태로 표시합니다.</p>
+        <div id="intakeList"></div>
+        <p class="muted" style="margin-top:10px"><a class="inline-link" href="https://cloud.aidodo.kr/admin/#cs" target="_blank" rel="noopener" data-i18n="adminLink">관리자 「고객센터 · 예외 승인 (CS)」 열기 →</a></p>
+      </div>
+    </div>
+    <h3 style="margin:26px 0 10px"><span data-i18n="traceExample">설계 예시 수치</span> <span class="tag warn" data-i18n="virtualTag">가상 데이터</span></h3>
+    <div class="two-col">
+      <div class="table-wrap">
+        <h3 data-i18n="traceDaily">AIDODO 고객센터 운영 현황 — 예시</h3>
+        <table>
+          <thead><tr><th data-i18n="thItem">관리 항목</th><th class="num" data-i18n="thToday">오늘 (예시)</th></tr></thead>
+          <tbody id="exampleRows"></tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <h3 data-i18n="traceAsk">경영자가 AI 비서에게 물을 수 있는 질문</h3>
+        <ul id="execQuestions" style="margin:8px 0;padding-left:19px"></ul>
+        <p class="muted" data-i18n="traceAskNote">실서비스에서는 상담 원장과 TRACE 기록을 근거로 답하며, 근거 없는 수치는 만들지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEO -->
+  <section class="view" id="view-geo" aria-label="GEO 콘텐츠 개선 후보">
+    <div class="section-head">
+      <h2 data-i18n="geoTitle">GEO 콘텐츠 개선 후보</h2>
+      <p data-i18n="geoDesc">고객센터에 쌓인 반복 질문·미해결 질문을 분석해 FAQ·비교표·가이드 초안을 만들고, 검증과 공개 승인을 거쳐 프로젝트 콘텐츠를 개선합니다. AI 검색 추천·상위 노출은 보장하지 않습니다.</p>
+    </div>
+    <div class="two-col">
+      <div class="table-wrap">
+        <h3 data-i18n="geoSession">이 세션 질문에서 뽑은 후보</h3>
+        <p class="muted" data-i18n="geoSessionNote">상담 화면에서 질문하시면 주제별로 모아 여기에 후보로 올립니다.</p>
+        <div id="geoSessionList"></div>
+      </div>
+      <div class="table-wrap">
+        <h3><span data-i18n="geoExample">운영 예시 후보</span> <span class="tag warn" data-i18n="virtualTag2">가상 데이터</span></h3>
+        <p class="muted" data-i18n="geoExampleNote">한 달간 반복된 질문을 가정한 설계 예시입니다.</p>
+        <div id="geoExampleList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="panel">
+    <p style="margin:0 0 6px"><b>AIDODO AI Concierge</b> · cs.aidodo.kr</p>
+    <p style="margin:0" data-i18n="footerNote">GEO는 고객이 AIDODO를 발견하도록 돕고, AI 고객센터는 요구를 파악하며, PANC는 고객 맥락을 이해하고, Cloud는 사업 기회를 관리합니다. 수익·노출·환불·성과는 보장하지 않으며 가격 표기는 확정 견적이 아닙니다. 지원 언어: 한국어 · English · 日本語 · 中文 · Tiếng Việt.</p>
+  </div>
+</footer>
+
+<!-- 접수 모달 -->
+<div class="modal-back" id="intakeModal" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+  <div class="modal">
+    <h2 id="intakeTitle" data-i18n="intakeTitle">상담 접수</h2>
+    <p class="muted" data-i18n="intakeNote">접수 내용과 지금까지의 상담 맥락이 담당자에게 전달되고 접수번호가 발급됩니다. 본인 인증이 필요한 조회는 로그인 후 진행됩니다.</p>
+    <form id="intakeForm" novalidate>
+      <div class="field">
+        <label for="inName" data-i18n="fName">이름 / 회사명</label>
+        <input id="inName" autocomplete="name" placeholder="예) 홍길동 / OO제조" data-i18n-ph="fNamePh">
+      </div>
+      <div class="field">
+        <label for="inContact" data-i18n="fContact">연락처 (전화 또는 이메일)</label>
+        <input id="inContact" autocomplete="email" inputmode="email" placeholder="예) 010-0000-0000 또는 name@company.com" data-i18n-ph="fContactPh">
+      </div>
+      <div class="field">
+        <label for="inCat" data-i18n="fCat">상담 분류</label>
+        <select id="inCat"></select>
+      </div>
+      <div class="field">
+        <label for="inBody" data-i18n="fBody">상담 내용 요약</label>
+        <textarea id="inBody" rows="3" placeholder="어떤 도움이 필요한지 적어 주세요" data-i18n-ph="fBodyPh"></textarea>
+      </div>
+      <p class="field-error" id="intakeError" hidden></p>
+      <div id="receiptBox"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeIntake" data-i18n="close">닫기</button>
+        <button type="submit" class="btn primary" id="submitIntake" data-i18n="submitIntake">접수하고 접수번호 받기</button>
+      </div>
+      <p class="form-note" data-i18n="formNote">결제 카드번호·비밀번호는 받지 않습니다. 접수·처리 기록은 대표 승인 절차에 따라 관리됩니다.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= API ================= */
+var API = "https://api.aidodo.kr";
+var ADMIN_CS = "https://cloud.aidodo.kr/admin/#cs";
+var CONTACT = { phone: "02-1544-7668", email: "ydlee@krsys.net" };
+
+/* ================= 10개 프로젝트 ================= */
+var SITES = [
+  {id:"aidodo", dom:"aidodo.kr", label:{ko:"aidodo.kr (대표 허브)",en:"aidodo.kr (hub)",ja:"aidodo.kr（統合ハブ）",vi:"aidodo.kr (trung tâm)",zh:"aidodo.kr（主站）"},
+   greet:{ko:"무엇을 하고 싶으신가요?",en:"What would you like to do?",ja:"何をされたいですか？",vi:"Bạn muốn làm gì?",zh:"您想做什么？"}},
+  {id:"axc", dom:"axc.aidodo.kr", label:{ko:"AXC · AX 진단",en:"AXC · AX diagnosis",ja:"AXC・AX診断",vi:"AXC · Chẩn đoán AX",zh:"AXC · AX 诊断"},
+   greet:{ko:"우리 회사의 AI 전환을 어디서부터 시작할까요?",en:"Where should your company's AI transformation begin?",ja:"会社のAI化はどこから始めましょうか？",vi:"Doanh nghiệp nên bắt đầu chuyển đổi AI từ đâu?",zh:"公司的 AI 转型该从哪里开始？"}},
+  {id:"cloud", dom:"cloud.aidodo.kr", label:{ko:"AX Cloud · AI 직원",en:"AX Cloud · AI employees",ja:"AX Cloud・AI社員",vi:"AX Cloud · Nhân viên AI",zh:"AX Cloud · AI 员工"},
+   greet:{ko:"어떤 업무를 AI 직원에게 맡기고 싶으신가요?",en:"Which tasks would you like an AI employee to handle?",ja:"どんな業務をAI社員に任せたいですか？",vi:"Bạn muốn giao việc gì cho nhân viên AI?",zh:"想把哪项工作交给 AI 员工？"}},
+  {id:"bpo", dom:"bpo.aidodo.kr", label:{ko:"AI BPO · 업무 위탁",en:"AI BPO · outsourcing",ja:"AI BPO・業務委託",vi:"AI BPO · Thuê ngoài",zh:"AI BPO · 业务外包"},
+   greet:{ko:"어떤 업무를 대신 처리해 드릴까요?",en:"Which work can we take off your plate?",ja:"どんな業務を代行しましょうか？",vi:"Công việc nào cần chúng tôi xử lý thay?",zh:"需要我们代做哪项工作？"}},
+  {id:"b2b", dom:"b2b.aidodo.kr", label:{ko:"B2B · 글로벌 무역",en:"B2B · global trade",ja:"B2B・グローバル貿易",vi:"B2B · Thương mại toàn cầu",zh:"B2B · 全球贸易"},
+   greet:{ko:"어떤 제품을 어느 나라에 판매하거나 구매하고 싶으신가요?",en:"What product, and to or from which country?",ja:"どの製品をどの国へ販売・購入したいですか？",vi:"Sản phẩm nào, bán hoặc mua ở quốc gia nào?",zh:"想把什么产品卖到或买到哪个国家？"}},
+  {id:"pro", dom:"pro.aidodo.kr", label:{ko:"PRO · 전문가 마켓",en:"PRO · expert market",ja:"PRO・専門家マーケット",vi:"PRO · Chợ chuyên gia",zh:"PRO · 专家市场"},
+   greet:{ko:"어떤 전문가를 찾고 계신가요?",en:"What kind of expert are you looking for?",ja:"どんな専門家をお探しですか？",vi:"Bạn đang tìm chuyên gia lĩnh vực nào?",zh:"您在找哪类专家？"}},
+  {id:"showcase", dom:"showcase.aidodo.kr", label:{ko:"Showcase · 경험 기록",en:"Showcase · experience",ja:"Showcase・経験の記録",vi:"Showcase · Ghi lại trải nghiệm",zh:"Showcase · 经历记录"},
+   greet:{ko:"어떤 경험을 기록하고 싶으신가요?",en:"What experience would you like to record?",ja:"どんな経験を記録したいですか？",vi:"Bạn muốn ghi lại trải nghiệm nào?",zh:"想记录哪段经历？"}},
+  {id:"kamf", dom:"kamf.aidodo.kr", label:{ko:"KAMF · 매장 AI",en:"KAMF · store AI",ja:"KAMF・店舗AI",vi:"KAMF · AI cửa hàng",zh:"KAMF · 门店 AI"},
+   greet:{ko:"가게를 찾으시나요, 운영하고 계시나요?",en:"Are you looking for a store, or do you run one?",ja:"お店を探していますか、経営していますか？",vi:"Bạn tìm cửa hàng hay đang kinh doanh?",zh:"您在找门店，还是经营门店？"}},
+  {id:"pay", dom:"pay.aidodo.kr", label:{ko:"Pay · 결제·정산",en:"Pay · payments",ja:"Pay・決済・精算",vi:"Pay · Thanh toán",zh:"Pay · 支付结算"},
+   greet:{ko:"어떤 국가와 결제·정산이 필요하신가요?",en:"Which country do you need payments or settlement with?",ja:"どの国との決済・精算が必要ですか？",vi:"Cần thanh toán hoặc quyết toán với quốc gia nào?",zh:"需要与哪个国家做支付或结算？"}},
+  {id:"geo", dom:"geo.aidodo.kr", label:{ko:"GEO · AI 검색 진단",en:"GEO · AI search audit",ja:"GEO・AI検索診断",vi:"GEO · Chẩn đoán tìm kiếm AI",zh:"GEO · AI 搜索诊断"},
+   greet:{ko:"AI가 우리 회사와 제품을 알고 있는지 확인해 볼까요?",en:"Shall we check whether AI knows your company and products?",ja:"AIが自社と製品を知っているか確認しますか？",vi:"Kiểm tra xem AI có biết công ty và sản phẩm của bạn không?",zh:"要检查 AI 是否了解贵公司和产品吗？"}}
+];
+function siteById(id){ for(var i=0;i<SITES.length;i++) if(SITES[i].id===id) return SITES[i]; return SITES[0]; }
+
+/* ================= 14개 에이전트 ================= */
+var AGENTS = [
+ {id:"manager",num:"01",platform:null,
+  name:{ko:"통합 상담 매니저",en:"Concierge manager",ja:"統合コンシェルジュ",vi:"Điều phối viên",zh:"综合顾问"},
+  scope:{ko:"고객 의도 파악 · 상담 배정",en:"Intent and routing",ja:"意図の把握・担当割当",vi:"Nắm ý định · phân tuyến",zh:"意图判断 · 分派"},
+  qs:{ko:["우리 회사에 AI를 도입하고 싶어요","반복 업무를 대신 처리해 주세요","해외에 제품을 판매하고 싶어요","담당자와 상담하고 싶어요"],
+      en:["We want to adopt AI","Handle our repetitive work","We want to sell overseas","I want to talk to a person"]}},
+ {id:"member",num:"02",platform:"aidodo",
+  name:{ko:"회원관리 AI",en:"Account AI",ja:"会員管理AI",vi:"AI quản lý tài khoản",zh:"会员管理 AI"},
+  scope:{ko:"가입 · 로그인 · 계정 · 탈퇴",en:"Sign-up, login, account, withdrawal",ja:"登録・ログイン・アカウント・退会",vi:"Đăng ký · đăng nhập · tài khoản · rời đi",zh:"注册 · 登录 · 账户 · 注销"},
+  qs:{ko:["회원가입은 어떻게 하나요?","로그인이 안 돼요","비밀번호를 잊어버렸어요","탈퇴하고 싶어요"],
+      en:["How do I sign up?","I can't log in","I forgot my password","I want to close my account"]}},
+ {id:"axc",num:"03",platform:"axc",
+  name:{ko:"AXC 상담 AI",en:"AXC AI",ja:"AXC相談AI",vi:"AI tư vấn AXC",zh:"AXC 咨询 AI"},
+  scope:{ko:"AX 진단 · 컨설팅 · 강의",en:"AX diagnosis, consulting, sessions",ja:"AX診断・コンサル・講義",vi:"Chẩn đoán · tư vấn · đào tạo AX",zh:"AX 诊断 · 咨询 · 授课"},
+  qs:{ko:["AX 진단이 뭔가요?","진단 비용은 얼마인가요?","직원 교육·특강을 신청하고 싶어요","진단 후에는 어떻게 되나요?"],
+      en:["What is an AX diagnosis?","What does it cost?","We want training or a session","What happens after the diagnosis?"]}},
+ {id:"cloud",num:"04",platform:"cloud",
+  name:{ko:"Cloud 상담 AI",en:"Cloud AI",ja:"Cloud相談AI",vi:"AI tư vấn Cloud",zh:"Cloud 咨询 AI"},
+  scope:{ko:"AI 직원 도입 · 기능 · 가격 · 기술지원",en:"AI employees: adoption, features, price, support",ja:"AI社員導入・機能・価格・技術支援",vi:"Nhân viên AI: triển khai · tính năng · giá · hỗ trợ",zh:"AI 员工：导入 · 功能 · 价格 · 技术支持"},
+  qs:{ko:["AI 직원 가격이 얼마인가요?","어떤 업무를 맡길 수 있나요?","BPO와 뭐가 다른가요?","사용 중 오류가 있어요"],
+      en:["What does an AI employee cost?","Which tasks can it take?","How is it different from BPO?","We have an error in use"]}},
+ {id:"bpo",num:"05",platform:"bpo",
+  name:{ko:"BPO 상담 AI",en:"BPO AI",ja:"BPO相談AI",vi:"AI tư vấn BPO",zh:"BPO 咨询 AI"},
+  scope:{ko:"업무 위탁 · 비용 · 파일럿",en:"Outsourcing: scope, cost, pilot",ja:"業務委託・費用・パイロット",vi:"Thuê ngoài · chi phí · thí điểm",zh:"业务外包 · 费用 · 试点"},
+  qs:{ko:["해외영업 대행 비용은 얼마인가요?","CS 업무를 맡길 수 있나요?","파일럿으로 먼저 해볼 수 있나요?","견적서 보내주세요"],
+      en:["What does overseas sales cost?","Can you handle our CS?","Can we start with a pilot?","Please send a quote"]}},
+ {id:"b2b",num:"06",platform:"b2b",
+  name:{ko:"B2B 상담 AI",en:"B2B AI",ja:"B2B相談AI",vi:"AI tư vấn B2B",zh:"B2B 咨询 AI"},
+  scope:{ko:"수출입 · 바이어 · 견적 · 무역",en:"Trade, buyers, quotes",ja:"輸出入・バイヤー・見積・貿易",vi:"Xuất nhập khẩu · buyer · báo giá",zh:"进出口 · 买家 · 报价 · 贸易"},
+  qs:{ko:["해외 바이어를 찾고 싶어요","수출 비용은 어떻게 되나요?","견적 요청은 어떻게 하나요?","수입 대행도 가능한가요?"],
+      en:["Find overseas buyers","How are export costs charged?","How do I request a quote?","Can you handle imports too?"]}},
+ {id:"pro",num:"07",platform:"pro",
+  name:{ko:"PRO 상담 AI",en:"PRO AI",ja:"PRO相談AI",vi:"AI tư vấn PRO",zh:"PRO 咨询 AI"},
+  scope:{ko:"전문가 등록 · 상담 · 수익",en:"Expert listing, consultations, earnings",ja:"専門家登録・相談・収益",vi:"Đăng ký chuyên gia · tư vấn · thu nhập",zh:"专家入驻 · 咨询 · 收益"},
+  qs:{ko:["전문가로 등록하고 싶어요","전문가 상담 비용은 얼마인가요?","수익은 어떻게 정산되나요?","어떤 전문가가 있나요?"],
+      en:["I want to list as an expert","What does a consultation cost?","How are earnings settled?","Which experts are available?"]}},
+ {id:"showcase",num:"08",platform:"showcase",
+  name:{ko:"Showcase 상담 AI",en:"Showcase AI",ja:"Showcase相談AI",vi:"AI tư vấn Showcase",zh:"Showcase 咨询 AI"},
+  scope:{ko:"경험 기록 · 활용 · 보상",en:"Recording, use, rewards",ja:"経験の記録・活用・報酬",vi:"Ghi lại · sử dụng · thưởng",zh:"经历记录 · 应用 · 奖励"},
+  qs:{ko:["내 경험으로 수익을 만들고 싶어요","경험 기록은 어떻게 하나요?","기록하면 어떤 보상이 있나요?","PANC와 어떻게 연결되나요?"],
+      en:["Turn my experience into income","How do I record experience?","What rewards are there?","How does it link to PANC?"]}},
+ {id:"kamf",num:"09",platform:"kamf",
+  name:{ko:"KAMF 상담 AI",en:"KAMF AI",ja:"KAMF相談AI",vi:"AI tư vấn KAMF",zh:"KAMF 咨询 AI"},
+  scope:{ko:"매장 등록 · 홍보 · 예약",en:"Store listing, promotion, booking",ja:"店舗登録・宣伝・予約",vi:"Đăng ký cửa hàng · quảng bá · đặt chỗ",zh:"门店入驻 · 推广 · 预约"},
+  qs:{ko:["우리 가게를 등록하고 싶어요","매장 홍보 비용은 얼마인가요?","예약 기능을 쓸 수 있나요?","매장 정보를 수정하고 싶어요"],
+      en:["We want to list our store","What does promotion cost?","Can we take bookings?","I need to edit store info"]}},
+ {id:"pay",num:"10",platform:"pay",
+  name:{ko:"Pay 상담 AI",en:"Pay AI",ja:"Pay相談AI",vi:"AI tư vấn Pay",zh:"Pay 咨询 AI"},
+  scope:{ko:"결제 · 정산 · 수수료",en:"Payments, settlement, fees",ja:"決済・精算・手数料",vi:"Thanh toán · quyết toán · phí",zh:"支付 · 结算 · 手续费"},
+  qs:{ko:["결제 수수료는 얼마인가요?","정산은 언제 되나요?","해외 결제도 가능한가요?","환불은 어떻게 처리되나요?"],
+      en:["What are the fees?","When do settlements land?","Can you handle cross-border?","How are refunds handled?"]}},
+ {id:"geo",num:"11",platform:"geo",
+  name:{ko:"GEO 상담 AI",en:"GEO AI",ja:"GEO相談AI",vi:"AI tư vấn GEO",zh:"GEO 咨询 AI"},
+  scope:{ko:"AI 검색 진단 · 노출 개선",en:"AI search audit and fixes",ja:"AI検索診断・露出改善",vi:"Chẩn đoán tìm kiếm AI · cải thiện hiển thị",zh:"AI 搜索诊断 · 曝光改善"},
+  qs:{ko:["ChatGPT가 우리 가게를 추천하게 만들 수 있나요?","GEO 진단 비용은 얼마인가요?","노출 개선은 어떻게 하나요?","진단하면 뭐가 나오나요?"],
+      en:["Can ChatGPT recommend our store?","What does the GEO audit cost?","How do you improve visibility?","What do I get from an audit?"]}},
+ {id:"complaint",num:"12",platform:null,
+  name:{ko:"불만·민원 처리 AI",en:"Complaint AI",ja:"苦情・問い合わせ対応AI",vi:"AI xử lý khiếu nại",zh:"投诉处理 AI"},
+  scope:{ko:"오류 · 불만 · 환불 요청 · 담당자 이관",en:"Errors, complaints, refunds, handover",ja:"エラー・苦情・返金・担当者引継",vi:"Sự cố · khiếu nại · hoàn tiền · chuyển người phụ trách",zh:"故障 · 投诉 · 退款 · 转人工"},
+  qs:{ko:["결제했는데 보고서가 안 왔어요","환불해 주세요","서비스가 불만입니다","해지하고 싶어요"],
+      en:["I paid but got no report","Please refund","I have a complaint","I want to cancel"]}},
+ {id:"global",num:"13",platform:null,
+  name:{ko:"글로벌 통역 AI",en:"Global AI",ja:"グローバル通訳AI",vi:"AI phiên dịch toàn cầu",zh:"全球翻译 AI"},
+  scope:{ko:"다국어 상담 · 번역",en:"Multilingual support",ja:"多言語対応・翻訳",vi:"Tư vấn đa ngôn ngữ · dịch",zh:"多语种咨询 · 翻译"},
+  qs:{ko:["영어로 상담하고 싶어요","해외 고객 문의를 번역해 주세요","일본어 상담이 가능한가요?","베트남어 지원이 되나요?"],
+      en:["I'd like support in English","Translate a customer enquiry","Do you support Japanese?","Is Vietnamese available?"]}},
+ {id:"quality",num:"14",platform:null,
+  name:{ko:"상담 품질관리 AI",en:"Quality AI",ja:"相談品質管理AI",vi:"AI quản lý chất lượng",zh:"咨询质量管理 AI"},
+  scope:{ko:"답변 검증 · 상담 분석 · 개선",en:"Answer checks and analysis",ja:"回答検証・相談分析・改善",vi:"Kiểm chứng câu trả lời · phân tích · cải thiện",zh:"回答校验 · 咨询分析 · 改进"},
+  qs:{ko:["오늘 상담 현황을 알려줘","반복 질문이 뭐야?","미해결 상담이 있어?","GEO 개선 후보를 알려줘"],
+      en:["Today's consultation status?","What repeats?","Anything unresolved?","GEO improvement candidates?"]}}
+];
+function agentMeta(id){ for(var i=0;i<AGENTS.length;i++) if(AGENTS[i].id===id) return AGENTS[i]; return AGENTS[0]; }
+function agentLocal(id, field, lang){ var a=agentMeta(id); var v=a[field]; return (v&&(v[lang]||v.en||v.ko))||""; }
+
+/* ================= 분류(서버 값은 한국어) ================= */
+var CATEGORIES = [
+ {v:"가격 관심",l:{ko:"가격 관심",en:"Pricing",ja:"価格について",vi:"Quan tâm giá",zh:"价格咨询"}},
+ {v:"견적 요청 (영업기회)",l:{ko:"견적 요청 (영업기회)",en:"Quote request (opportunity)",ja:"見積依頼（商談）",vi:"Yêu cầu báo giá (cơ hội)",zh:"报价请求（商机）"}},
+ {v:"도입 의향",l:{ko:"도입 의향",en:"Adoption intent",ja:"導入意向",vi:"Có ý định triển khai",zh:"导入意向"}},
+ {v:"비교 검토",l:{ko:"비교 검토",en:"Comparison",ja:"比較検討",vi:"So sánh",zh:"比较评估"}},
+ {v:"계약 의향",l:{ko:"계약 의향",en:"Contract intent",ja:"契約意向",vi:"Có ý định ký hợp đồng",zh:"签约意向"}},
+ {v:"기술지원",l:{ko:"기술지원",en:"Technical support",ja:"技術サポート",vi:"Hỗ trợ kỹ thuật",zh:"技术支持"}},
+ {v:"고객 민원",l:{ko:"고객 민원",en:"Complaint",ja:"苦情",vi:"Khiếu nại",zh:"客户投诉"}},
+ {v:"해지 요청",l:{ko:"해지 요청",en:"Cancellation",ja:"解約依頼",vi:"Yêu cầu hủy",zh:"解约请求"}},
+ {v:"기타 문의",l:{ko:"기타 문의",en:"Other enquiry",ja:"その他のお問い合わせ",vi:"Câu hỏi khác",zh:"其他咨询"}}
+];
+function catLabel(v){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].v===v) return CATEGORIES[i].l[state.lang]||CATEGORIES[i].l.en; return v; }
+
+/* ================= 시나리오 ================= */
+var SCENARIOS = [
+ {title:{ko:"사례 ① 기업 고객",en:"Case 1 · Company"},desc:{ko:"직원 25명 제조업체 · 해외영업 담당자 퇴사",en:"25-person manufacturer · overseas sales lead left"},
+  user:{ko:"직원 25명의 제조업체입니다. 해외영업 담당자가 퇴사해서 직원을 새로 채용해야 합니다. 바이어 발굴, 이메일 응대, 견적 작성, 수출입 서류, 거래처 관리를 전부 담당했어요.",en:"We are a manufacturer with 25 staff. Our overseas sales lead left and we need to hire again. He handled buyer discovery, email replies, quotes, trade documents and account management."}},
+ {title:{ko:"사례 ② 소상공인",en:"Case 2 · Small business"},desc:{ko:"식당 · ChatGPT 추천 노출",en:"Restaurant · ChatGPT visibility"},
+  user:{ko:"식당을 운영하는데 ChatGPT가 우리 가게를 추천하게 만들 수 있나요?",en:"I run a restaurant — can you make ChatGPT recommend our store?"}},
+ {title:{ko:"사례 ③ 개인 고객",en:"Case 3 · Individual"},desc:{ko:"화장품 회사 20년 퇴직 · 경험 수익화",en:"20 years in cosmetics · monetising experience"},
+  user:{ko:"저는 화장품 회사에서 20년 근무하고 퇴직했습니다. 제 경험으로 돈을 벌 수 있나요?",en:"I retired after 20 years at a cosmetics company. Can I earn from my experience?"}},
+ {title:{ko:"사례 ④ 기존 고객 민원",en:"Case 4 · Existing customer complaint"},desc:{ko:"AX 진단비 결제 후 보고서 미수령",en:"Paid for an AX diagnosis, no report"},
+  user:{ko:"어제 AX 진단비를 결제했는데 보고서가 안 왔어요. 환불해 주세요.",en:"I paid for an AX diagnosis yesterday and the report never arrived. Please refund it."}}
+];
+
+/* ================= i18n ================= */
+var I18N = {
+ ko:{tagline:"열 개 프로젝트의 문의를 한 번의 대화로 안내합니다. AI가 1차 처리하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다.",
+  siteLabel:"접속 프로젝트",langLabel:"언어",
+  serviceNote:"상담은 실제로 접수·저장됩니다. 일반 문의는 AI 에이전트가 1차 처리하고, 예외 건은 대표 확인 후 처리 결과를 안내합니다. 가격은 각 사이트 공개 표기이며 확정 견적이 아닙니다.",
+  tabConsult:"상담",tabAgents:"상담 에이전트 14",tabTrace:"TRACE 관제",tabGeo:"GEO 개선 후보",
+  reset:"처음부터",intakeBtn:"상담 접수하기",choiceTitle:"이런 일을 도와드릴 수 있어요",
+  scenarioTitle:"사례 시나리오 — 원클릭",sessionTitle:"이 세션의 상담 현황",
+  sessQ:"질문",sessRec:"플랫폼 추천",sessIntake:"상담 접수",sessAgent:"현재 담당",
+  sessNote:"질문·추천은 이 화면에, 접수는 서버 원장에 남습니다. 대표 승인 대기 건은 클라우드 관리자 화면에서 확인합니다.",
+  contactTitle:"담당자 연결 · 공통 연락처",phone:"전화",email:"이메일",account:"통합 계정",panc:"리노 AI 명함 (24시간 1차 상담)",
+  contactNote:"신청·결제 상태 조회는 본인 인증(로그인) 후에만 가능합니다. 환불·해지 등 예외 처리는 접수 후 대표 승인 절차를 따릅니다.",
+  agentsTitle:"상담 에이전트 14",agentsDesc:"14개 전문 역할은 독립 시스템이 아니라 하나의 상담 엔진에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 카드를 누르면 그 에이전트와 바로 대화하고, 범위 밖 질문은 담당 에이전트로 넘깁니다.",
+  traceTitle:"TRACE 운영 관제",traceDesc:"이 화면 위쪽은 이 세션에서 실제로 질문·접수한 건수입니다. 아래 예시 수치는 화면 설계용 가상 데이터로, 실제 운영 수치가 아닙니다. 운영 수치는 클라우드 관리자의 「고객센터 · 예외 승인 (CS)」에서 봅니다.",
+  traceSession:"이 세션 실제 집계",traceByAgent:"에이전트별 질문",traceByAgentNote:"이 세션에서 각 에이전트가 받은 질문 수입니다.",
+  traceIntakes:"접수 내역",traceIntakesNote:"서버 원장에 저장된 접수번호입니다. 대표 승인 대기 건은 상태로 표시합니다.",
+  traceExample:"설계 예시 수치",virtualTag:"가상 데이터",traceDaily:"AIDODO 고객센터 운영 현황 — 예시",thItem:"관리 항목",thToday:"오늘 (예시)",
+  traceAsk:"경영자가 AI 비서에게 물을 수 있는 질문",traceAskNote:"실서비스에서는 상담 원장과 TRACE 기록을 근거로 답하며, 근거 없는 수치는 만들지 않습니다.",
+  geoTitle:"GEO 콘텐츠 개선 후보",geoDesc:"고객센터에 쌓인 반복 질문·미해결 질문을 분석해 FAQ·비교표·가이드 초안을 만들고, 검증과 공개 승인을 거쳐 프로젝트 콘텐츠를 개선합니다. AI 검색 추천·상위 노출은 보장하지 않습니다.",
+  geoSession:"이 세션 질문에서 뽑은 후보",geoSessionNote:"상담 화면에서 질문하시면 주제별로 모아 여기에 후보로 올립니다.",
+  geoExample:"운영 예시 후보",geoExampleNote:"한 달간 반복된 질문을 가정한 설계 예시입니다.",
+  footerNote:"GEO는 고객이 AIDODO를 발견하도록 돕고, AI 고객센터는 요구를 파악하며, PANC는 고객 맥락을 이해하고, Cloud는 사업 기회를 관리합니다. 수익·노출·환불·성과는 보장하지 않으며 가격 표기는 확정 견적이 아닙니다. 지원 언어: 한국어 · English · 日本語 · 中文 · Tiếng Việt.",
+  intakeTitle:"상담 접수",intakeNote:"접수 내용과 지금까지의 상담 맥락이 담당자에게 전달되고 접수번호가 발급됩니다. 본인 인증이 필요한 조회는 로그인 후 진행됩니다.",
+  fName:"이름 / 회사명",fNamePh:"예) 홍길동 / OO제조",fContact:"연락처 (전화 또는 이메일)",fContactPh:"예) 010-0000-0000 또는 name@company.com",
+  fCat:"상담 분류",fBody:"상담 내용 요약",fBodyPh:"어떤 도움이 필요한지 적어 주세요",close:"닫기",submitIntake:"접수하고 접수번호 받기",
+  formNote:"결제 카드번호·비밀번호는 받지 않습니다. 접수·처리 기록은 대표 승인 절차에 따라 관리됩니다.",
+  chatPh:"편하게 말씀해 주세요",send:"보내기",typing:"답변 작성 중",
+  errorTitle:"연결에 문제가 있습니다",errorBody:"지금 답변을 받지 못했습니다. 잠시 뒤 다시 보내 주시거나, 아래 번호로 연락 주세요.",
+  receiptTitle:"접수 완료",receiptNote:"이 접수번호로 처리 상태를 조회할 수 있습니다. 담당자가 상담 맥락을 이어받습니다.",
+  approvalBadge:"대표 최종 승인 필요",approvalNote:"민원·환불·해지·계약·예외 견적은 대표 확인 후 처리 결과를 안내합니다.",
+  statusAuto:"AI 1차 처리",statusProgress:"담당자 진행",statusApproval:"대표 승인 대기",statusApproved:"대표 승인",statusDone:"처리 완료",
+  nextQ:"다음 질문",followUp:"후속 처리",adminLink:"관리자 「고객센터 · 예외 승인 (CS)」 열기 →",
+  talkTo:"{name}와 대화하기",continueWith:"{name}와 이어서 대화",askPerson:"담당자 연결 요청",intakeSmall:"상담 접수하기",
+  errRequired:"이름/회사명, 연락처, 상담 내용을 모두 입력해 주세요.",errContact:"연락처 형식을 확인해 주세요. (전화 또는 이메일)",errSave:"접수 저장에 실패했습니다. 잠시 뒤 다시 시도해 주세요.",
+  saved:"상담이 접수되었습니다. 접수번호는 {no}이며 담당은 {agent}, 분류는 {category}입니다.",
+  savedApproval:"이 건은 대표 최종 승인 대상입니다. 접수번호 {no}로 등록했고, 대표 확인 후 처리 결과를 안내합니다.",
+  noIntake:"아직 접수 내역이 없습니다. 상담 화면에서 「상담 접수하기」를 눌러 보세요.",
+  sessionStatQ:"전체 질문",sessionStatRec:"플랫폼 추천",sessionStatIntake:"상담 접수",sessionStatTopic:"질문 주제",sessionStatAgent:"현재 담당",
+  guest:"나",you:"고객"},
+ en:{tagline:"All ten projects in one conversation. AI handles the first response; only complaints, refunds, cancellations, contracts and exception quotes go to the owner for final approval.",
+  siteLabel:"Entry project",langLabel:"Language",
+  serviceNote:"Consultations are really submitted and stored. Routine enquiries are handled by AI agents first; exceptions are reviewed by the owner. Prices follow each site's public listing and are not final quotes.",
+  tabConsult:"Consult",tabAgents:"14 Agents",tabTrace:"TRACE Console",tabGeo:"GEO Candidates",
+  reset:"Restart",intakeBtn:"Request consultation",choiceTitle:"We can help with these",
+  scenarioTitle:"Scenarios — one click",sessionTitle:"This session",
+  sessQ:"Questions",sessRec:"Recommendations",sessIntake:"Requests",sessAgent:"Current agent",
+  sessNote:"Questions and recommendations stay on this screen; requests are stored on the server. Pending owner approvals appear in the Cloud admin view.",
+  contactTitle:"Human contact",phone:"Phone",email:"Email",account:"Account",panc:"Lino's AI card (24/7 first response)",
+  contactNote:"Application and payment status require sign-in. Refunds and cancellations follow an owner approval process after intake.",
+  agentsTitle:"14 Consultation Agents",agentsDesc:"Fourteen specialist roles on one shared engine, with project knowledge and permissions separated. Tap a card to talk to that agent; out-of-scope questions are handed to the right agent.",
+  traceTitle:"TRACE Operations Console",traceDesc:"The top shows actual counts from this session. The example figures below are virtual design data, not production numbers. Production figures live in the Cloud admin 「Customer Center · Exception approval (CS)」 view.",
+  traceSession:"Actual counts — this session",traceByAgent:"Questions by agent",traceByAgentNote:"Questions each agent received in this session.",
+  traceIntakes:"Intake records",traceIntakesNote:"Receipt numbers stored on the server. Items awaiting owner approval are marked.",
+  traceExample:"Design example figures",virtualTag:"Virtual data",traceDaily:"AIDODO support operations — example",thItem:"Metric",thToday:"Today (example)",
+  traceAsk:"Questions an executive can ask",traceAskNote:"In production, answers cite the consultation ledger and TRACE records; no figures without a source.",
+  geoTitle:"GEO Content Improvement Candidates",geoDesc:"Repeated and unresolved questions become FAQ, comparison and guide drafts, published only after verification and approval. AI recommendation or ranking is never guaranteed.",
+  geoSession:"Candidates from this session",geoSessionNote:"Ask questions in the consult tab and topics collect here.",
+  geoExample:"Example candidates",geoExampleNote:"Design example assuming a month of repeated questions.",
+  footerNote:"GEO helps customers discover AIDODO, the AI center understands needs, PANC holds customer context and Cloud manages opportunities. Revenue, visibility, refunds and outcomes are not guaranteed; listed prices are not final quotes. Languages: Korean, English, Japanese, Chinese, Vietnamese.",
+  intakeTitle:"Consultation intake",intakeNote:"Your request and the conversation so far go to the responsible desk and you receive a receipt number. Status checks that need verification happen after sign-in.",
+  fName:"Name / Company",fNamePh:"e.g. Jane Doe / ACME",fContact:"Contact (phone or email)",fContactPh:"e.g. +82 10-0000-0000 or name@company.com",
+  fCat:"Category",fBody:"Summary",fBodyPh:"Tell us what you need",close:"Close",submitIntake:"Submit and get a number",
+  formNote:"We never collect card numbers or passwords. Intake and handling records follow the owner approval process.",
+  chatPh:"Say it in your own words",send:"Send",typing:"Writing a reply",
+  errorTitle:"Connection problem",errorBody:"We couldn't get a reply just now. Please send again shortly, or call the number below.",
+  receiptTitle:"Received",receiptNote:"You can check status with this receipt number. The desk picks up the context.",
+  approvalBadge:"Owner final approval required",approvalNote:"Complaints, refunds, cancellations, contracts and exception quotes are reviewed by the owner before we report back.",
+  statusAuto:"Handled by AI",statusProgress:"In progress",statusApproval:"Owner approval pending",statusApproved:"Owner approved",statusDone:"Completed",
+  nextQ:"Next question",followUp:"Follow-up",adminLink:"Open the admin 「Customer Center · Exception approval (CS)」 →",
+  talkTo:"Talk to {name}",continueWith:"Continue with {name}",askPerson:"Reach a person",intakeSmall:"Request consultation",
+  errRequired:"Please fill in name/company, contact and summary.",errContact:"Check the contact format (phone or email).",errSave:"Saving failed. Please try again shortly.",
+  saved:"Your request is in. Receipt number {no}, agent {agent}, category {category}.",
+  savedApproval:"This needs the owner's final approval. Registered as {no}; we report the outcome after the owner reviews it.",
+  noIntake:"No intake yet. Use 「Request consultation」 in the consult tab.",
+  sessionStatQ:"Questions",sessionStatRec:"Recommendations",sessionStatIntake:"Requests",sessionStatTopic:"Topics",sessionStatAgent:"Current agent",
+  guest:"Me",you:"You"},
+ ja:{tagline:"10のプロジェクトの問い合わせを一度の会話でご案内します。通常の問い合わせはAIが一次対応し、苦情・返金・解約・契約・例外見積のみ代表の最終承認に回します。",
+  siteLabel:"接続プロジェクト",langLabel:"言語",
+  serviceNote:"相談は実際に受け付け・保存されます。通常の問い合わせはAIエージェントが一次対応し、例外は代表の確認後に結果をご案内します。価格は各サイトの公開表示であり、確定見積ではありません。",
+  tabConsult:"相談",tabAgents:"相談エージェント14",tabTrace:"TRACE 管理",tabGeo:"GEO 改善候補",
+  reset:"最初から",intakeBtn:"相談を受け付ける",choiceTitle:"こんなことをお手伝いできます",
+  scenarioTitle:"事例シナリオ — ワンクリック",sessionTitle:"このセッションの状況",
+  sessQ:"質問",sessRec:"プラットフォーム推薦",sessIntake:"相談受付",sessAgent:"現在の担当",
+  sessNote:"質問・推薦はこの画面に、受付はサーバーに記録されます。代表承認待ちはクラウド管理画面で確認します。",
+  contactTitle:"担当者への連絡・共通窓口",phone:"電話",email:"メール",account:"統合アカウント",panc:"リノ AI 名刺（24時間一次対応）",
+  contactNote:"申込・決済状況の照会は本人認証（ログイン）後のみ可能です。返金・解約などは受付後に代表承認の手続きに従います。",
+  agentsTitle:"相談エージェント14",agentsDesc:"14の専門役割は独立システムではなく、1つの相談エンジンにプロジェクト別の知識と権限を分けた構造です。カードを押すとそのエージェントと話せます。",
+  traceTitle:"TRACE 運用管理",traceDesc:"上部はこのセッションで実際に質問・受付した件数です。下部の数値は画面設計用の仮データで、実際の運用値ではありません。運用値はクラウド管理画面の「顧客センター・例外承認（CS）」で確認します。",
+  traceSession:"このセッションの実数",traceByAgent:"エージェント別の質問",traceByAgentNote:"このセッションで各エージェントが受けた質問数です。",
+  traceIntakes:"受付履歴",traceIntakesNote:"サーバーに保存された受付番号です。代表承認待ちは状態で表示します。",
+  traceExample:"設計例の数値",virtualTag:"仮データ",traceDaily:"AIDODO 顧客センター運用状況 — 例",thItem:"管理項目",thToday:"本日（例）",
+  traceAsk:"経営者がAI秘書に聞ける質問",traceAskNote:"実サービスでは相談記録とTRACEに基づいて回答し、根拠のない数値は作りません。",
+  geoTitle:"GEO コンテンツ改善候補",geoDesc:"繰り返し・未解決の質問を分析してFAQ・比較表・ガイドの下書きを作り、検証と公開承認を経て改善します。AI検索の推薦・上位表示は保証しません。",
+  geoSession:"このセッションの候補",geoSessionNote:"相談画面で質問するとトピックごとにここへ集まります。",
+  geoExample:"運用例の候補",geoExampleNote:"1か月分の繰り返し質問を想定した設計例です。",
+  footerNote:"GEOは顧客の発見を助け、AI顧客センターは要望を把握し、PANCは顧客文脈を理解し、Cloudは商機を管理します。収益・露出・返金・成果は保証せず、価格表示は確定見積ではありません。対応言語：韓国語・英語・日本語・中国語・ベトナム語。",
+  intakeTitle:"相談受付",intakeNote:"受付内容とこれまでの会話が担当者に渡り、受付番号が発行されます。本人認証が必要な照会はログイン後に行います。",
+  fName:"お名前 / 会社名",fNamePh:"例）山田太郎 / ○○製作所",fContact:"連絡先（電話またはメール）",fContactPh:"例）+81 90-0000-0000 または name@company.com",
+  fCat:"相談分類",fBody:"相談内容の要約",fBodyPh:"必要な支援をご記入ください",close:"閉じる",submitIntake:"受付けて番号を受け取る",
+  formNote:"カード番号・パスワードは受け取りません。受付・処理の記録は代表承認の手続きに従います。",
+  chatPh:"自由にお書きください",send:"送信",typing:"回答を作成中",
+  errorTitle:"接続に問題があります",errorBody:"いま回答を得られませんでした。少し後に再送するか、下記の番号へご連絡ください。",
+  receiptTitle:"受付完了",receiptNote:"この受付番号で状況を照会できます。担当者が文脈を引き継ぎます。",
+  approvalBadge:"代表の最終承認が必要",approvalNote:"苦情・返金・解約・契約・例外見積は代表確認後にご案内します。",
+  statusAuto:"AI一次対応",statusProgress:"担当者対応中",statusApproval:"代表承認待ち",statusApproved:"代表承認済み",statusDone:"完了",
+  nextQ:"次の質問",followUp:"後続処理",adminLink:"管理画面「顧客センター・例外承認（CS）」を開く →",
+  talkTo:"{name}と話す",continueWith:"{name}と続ける",askPerson:"担当者につなぐ",intakeSmall:"相談を受け付ける",
+  errRequired:"お名前/会社名、連絡先、相談内容をすべてご入力ください。",errContact:"連絡先の形式をご確認ください（電話またはメール）。",errSave:"受付の保存に失敗しました。少し後に再度お試しください。",
+  saved:"受け付けました。受付番号は {no}、担当は {agent}、分類は {category} です。",
+  savedApproval:"この件は代表の最終承認対象です。受付番号 {no} で登録し、代表確認後に結果をご案内します。",
+  noIntake:"まだ受付はありません。相談画面の「相談を受け付ける」からお試しください。",
+  sessionStatQ:"質問",sessionStatRec:"推薦",sessionStatIntake:"受付",sessionStatTopic:"トピック",sessionStatAgent:"現在の担当",
+  guest:"私",you:"お客様"},
+ vi:{tagline:"Mười dự án trong một cuộc trò chuyện. AI xử lý phản hồi đầu tiên; chỉ khiếu nại, hoàn tiền, hủy, hợp đồng và báo giá ngoại lệ mới chuyển đại diện phê duyệt cuối cùng.",
+  siteLabel:"Dự án truy cập",langLabel:"Ngôn ngữ",
+  serviceNote:"Yêu cầu được ghi nhận và lưu thật. Câu hỏi thông thường do AI xử lý trước; trường hợp ngoại lệ được đại diện xem xét. Giá theo công bố trên từng trang, không phải báo giá cuối cùng.",
+  tabConsult:"Tư vấn",tabAgents:"14 đại lý AI",tabTrace:"Bảng TRACE",tabGeo:"Ứng viên GEO",
+  reset:"Bắt đầu lại",intakeBtn:"Gửi yêu cầu tư vấn",choiceTitle:"Chúng tôi có thể giúp những việc này",
+  scenarioTitle:"Tình huống mẫu — một chạm",sessionTitle:"Tình hình phiên này",
+  sessQ:"Câu hỏi",sessRec:"Gợi ý nền tảng",sessIntake:"Yêu cầu",sessAgent:"Đang phụ trách",
+  sessNote:"Câu hỏi và gợi ý nằm trên màn hình này; yêu cầu được lưu trên máy chủ. Việc chờ đại diện duyệt xem ở trang quản trị Cloud.",
+  contactTitle:"Liên hệ người phụ trách",phone:"Điện thoại",email:"Email",account:"Tài khoản",panc:"Danh thiếp AI Lino (24/7)",
+  contactNote:"Tra cứu tình trạng đăng ký/thanh toán cần đăng nhập. Hoàn tiền, hủy theo quy trình đại diện phê duyệt sau khi tiếp nhận.",
+  agentsTitle:"14 đại lý tư vấn",agentsDesc:"14 vai trò chuyên môn trên một động cơ chung, tách kiến thức và quyền theo dự án. Nhấn thẻ để nói chuyện với đại lý đó; câu hỏi ngoài phạm vi sẽ được chuyển đúng người.",
+  traceTitle:"Bảng vận hành TRACE",traceDesc:"Phần trên là số thật của phiên này. Số bên dưới là dữ liệu giả để thiết kế màn hình, không phải số vận hành thật. Số vận hành xem ở màn hình quản trị Cloud 「Trung tâm khách hàng · Phê duyệt ngoại lệ (CS)」.",
+  traceSession:"Số thật của phiên này",traceByAgent:"Câu hỏi theo đại lý",traceByAgentNote:"Số câu hỏi mỗi đại lý nhận trong phiên này.",
+  traceIntakes:"Lịch sử tiếp nhận",traceIntakesNote:"Số tiếp nhận đã lưu trên máy chủ. Mục chờ đại diện duyệt được đánh dấu.",
+  traceExample:"Số liệu ví dụ thiết kế",virtualTag:"Dữ liệu giả",traceDaily:"Vận hành trung tâm AIDODO — ví dụ",thItem:"Hạng mục",thToday:"Hôm nay (ví dụ)",
+  traceAsk:"Câu hỏi lãnh đạo có thể hỏi trợ lý AI",traceAskNote:"Trong dịch vụ thật, câu trả lời dựa trên sổ tiếp nhận và TRACE; không tạo số liệu không có căn cứ.",
+  geoTitle:"Ứng viên cải thiện nội dung GEO",geoDesc:"Câu hỏi lặp lại và chưa giải quyết được phân tích thành FAQ, bảng so sánh, hướng dẫn; chỉ công bố sau khi kiểm chứng và phê duyệt. Không bảo đảm AI đề xuất hay thứ hạng.",
+  geoSession:"Ứng viên từ phiên này",geoSessionNote:"Hỏi ở tab tư vấn, chủ đề sẽ được tập hợp ở đây.",
+  geoExample:"Ứng viên ví dụ",geoExampleNote:"Ví dụ thiết kế giả định một tháng câu hỏi lặp lại.",
+  footerNote:"GEO giúp khách tìm thấy AIDODO, trung tâm AI hiểu nhu cầu, PANC giữ ngữ cảnh và Cloud quản lý cơ hội. Doanh thu, hiển thị, hoàn tiền và kết quả không được bảo đảm; giá công bố không phải báo giá cuối cùng. Ngôn ngữ: Hàn, Anh, Nhật, Trung, Việt.",
+  intakeTitle:"Tiếp nhận tư vấn",intakeNote:"Nội dung và ngữ cảnh cuộc trò chuyện được chuyển cho bộ phận phụ trách và bạn nhận số tiếp nhận. Tra cứu cần xác minh sẽ thực hiện sau khi đăng nhập.",
+  fName:"Tên / Công ty",fNamePh:"VD: Nguyễn Văn A / Công ty ABC",fContact:"Liên hệ (điện thoại hoặc email)",fContactPh:"VD: +84 90 000 0000 hoặc name@company.com",
+  fCat:"Phân loại",fBody:"Tóm tắt nội dung",fBodyPh:"Cho chúng tôi biết bạn cần gì",close:"Đóng",submitIntake:"Gửi và nhận số",
+  formNote:"Chúng tôi không nhận số thẻ hay mật khẩu. Hồ sơ tiếp nhận theo quy trình đại diện phê duyệt.",
+  chatPh:"Cứ nói theo cách của bạn",send:"Gửi",typing:"Đang soạn trả lời",
+  errorTitle:"Có vấn đề kết nối",errorBody:"Hiện chưa nhận được trả lời. Vui lòng gửi lại sau hoặc gọi số bên dưới.",
+  receiptTitle:"Đã tiếp nhận",receiptNote:"Dùng số này để tra cứu tình trạng. Người phụ trách tiếp nhận ngữ cảnh.",
+  approvalBadge:"Cần đại diện phê duyệt cuối cùng",approvalNote:"Khiếu nại, hoàn tiền, hủy, hợp đồng và báo giá ngoại lệ được đại diện xem xét trước khi phản hồi.",
+  statusAuto:"AI xử lý",statusProgress:"Đang xử lý",statusApproval:"Chờ đại diện duyệt",statusApproved:"Đã duyệt",statusDone:"Hoàn tất",
+  nextQ:"Câu hỏi tiếp theo",followUp:"Xử lý tiếp",adminLink:"Mở quản trị 「Trung tâm khách hàng · Phê duyệt ngoại lệ (CS)」 →",
+  talkTo:"Nói với {name}",continueWith:"Tiếp tục với {name}",askPerson:"Gặp người phụ trách",intakeSmall:"Gửi yêu cầu",
+  errRequired:"Vui lòng nhập tên/công ty, liên hệ và nội dung.",errContact:"Kiểm tra định dạng liên hệ (điện thoại hoặc email).",errSave:"Lưu thất bại. Vui lòng thử lại sau.",
+  saved:"Đã tiếp nhận. Số {no}, phụ trách {agent}, phân loại {category}.",
+  savedApproval:"Trường hợp này cần đại diện phê duyệt. Đã đăng ký số {no}; chúng tôi phản hồi sau khi đại diện xem xét.",
+  noIntake:"Chưa có yêu cầu nào. Dùng 「Gửi yêu cầu tư vấn」 ở tab tư vấn.",
+  sessionStatQ:"Câu hỏi",sessionStatRec:"Gợi ý",sessionStatIntake:"Yêu cầu",sessionStatTopic:"Chủ đề",sessionStatAgent:"Đang phụ trách",
+  guest:"Tôi",you:"Khách"},
+ zh:{tagline:"十个项目，一次对话。常规咨询由 AI 先行处理，只有投诉、退款、解约、合同与例外报价提交代表最终审批。",
+  siteLabel:"进入项目",langLabel:"语言",
+  serviceNote:"咨询会被真实受理并保存。常规问题由 AI 专员先行处理，例外事项经代表确认后告知结果。价格按各站点公开标价，并非最终报价。",
+  tabConsult:"咨询",tabAgents:"14 位专员",tabTrace:"TRACE 监管",tabGeo:"GEO 改进候选",
+  reset:"重新开始",intakeBtn:"提交咨询",choiceTitle:"我们可以帮您处理这些",
+  scenarioTitle:"场景示例 — 一键",sessionTitle:"本次会话情况",
+  sessQ:"提问",sessRec:"平台推荐",sessIntake:"咨询受理",sessAgent:"当前专员",
+  sessNote:"提问与推荐留在本页；受理记录保存在服务器。待代表审批的条目在云端管理界面查看。",
+  contactTitle:"联系负责人 · 通用联系方式",phone:"电话",email:"邮箱",account:"统一账户",panc:"Lino AI 名片（24 小时首轮响应）",
+  contactNote:"申请与支付状态需本人认证（登录）后查询。退款、解约等按受理后的代表审批流程处理。",
+  agentsTitle:"14 位咨询专员",agentsDesc:"14 个专业角色共享同一咨询引擎，按项目拆分知识与权限。点击卡片即可与该专员对话，超出范围的问题转交对应专员。",
+  traceTitle:"TRACE 运营监管",traceDesc:"上方是本次会话真实的提问与受理数。下方示例数字仅为界面设计用的虚拟数据，不是实际运营数值。运营数据在云端管理「客户中心 · 例外审批（CS）」查看。",
+  traceSession:"本次会话实际统计",traceByAgent:"各专员提问数",traceByAgentNote:"本次会话中每位专员收到的提问数。",
+  traceIntakes:"受理记录",traceIntakesNote:"已保存到服务器的受理编号，待代表审批的条目会标注状态。",
+  traceExample:"设计示例数字",virtualTag:"虚拟数据",traceDaily:"AIDODO 客户中心运营 — 示例",thItem:"管理项",thToday:"今日（示例）",
+  traceAsk:"管理者可以向 AI 助手提问",traceAskNote:"正式服务依据受理台账与 TRACE 作答，不编造无依据的数字。",
+  geoTitle:"GEO 内容改进候选",geoDesc:"将重复与未解决的问题整理为 FAQ、对比表、指南草稿，经验证与公开批准后发布。不保证 AI 推荐或排名。",
+  geoSession:"本次会话的候选",geoSessionNote:"在咨询页提问，主题会汇总到这里。",
+  geoExample:"示例候选",geoExampleNote:"假设一个月重复提问的设计示例。",
+  footerNote:"GEO 帮助客户发现 AIDODO，AI 客户中心理解需求，PANC 掌握客户语境，Cloud 管理商机。收益、曝光、退款与成果均不保证；标价不是最终报价。支持语言：韩语、英语、日语、中文、越南语。",
+  intakeTitle:"提交咨询",intakeNote:"受理内容与此前对话会转交负责人，并生成受理编号。需本人认证的查询在登录后进行。",
+  fName:"姓名 / 公司",fNamePh:"例）张伟 / ○○制造",fContact:"联系方式（电话或邮箱）",fContactPh:"例）+86 138 0000 0000 或 name@company.com",
+  fCat:"咨询分类",fBody:"内容摘要",fBodyPh:"请说明需要什么帮助",close:"关闭",submitIntake:"提交并获取编号",
+  formNote:"我们不接收卡号与密码。受理与处理记录按代表审批流程管理。",
+  chatPh:"请随意说明",send:"发送",typing:"正在撰写回复",
+  errorTitle:"连接出现问题",errorBody:"目前没能得到回复。请稍后重试，或拨打下方电话。",
+  receiptTitle:"已受理",receiptNote:"可用该编号查询处理状态。负责人会接手上下文。",
+  approvalBadge:"需代表最终审批",approvalNote:"投诉、退款、解约、合同与例外报价经代表确认后回复。",
+  statusAuto:"AI 处理",statusProgress:"处理中",statusApproval:"待代表审批",statusApproved:"代表已批准",statusDone:"已完成",
+  nextQ:"下一个问题",followUp:"后续处理",adminLink:"打开管理「客户中心 · 例外审批（CS）」→",
+  talkTo:"与{name}对话",continueWith:"继续与{name}对话",askPerson:"转接负责人",intakeSmall:"提交咨询",
+  errRequired:"请填写姓名/公司、联系方式与内容摘要。",errContact:"请检查联系方式格式（电话或邮箱）。",errSave:"保存失败，请稍后重试。",
+  saved:"已受理。受理编号 {no}，负责人 {agent}，分类 {category}。",
+  savedApproval:"该事项需代表最终审批。已登记为 {no}，代表确认后告知结果。",
+  noIntake:"暂无受理记录。请在咨询页点击「提交咨询」。",
+  sessionStatQ:"提问",sessionStatRec:"推荐",sessionStatIntake:"受理",sessionStatTopic:"主题",sessionStatAgent:"当前专员",
+  guest:"我",you:"客户"}
+};
+function t(key, vars){
+  var pack = I18N[state.lang] || I18N.ko;
+  var s = pack[key] !== undefined ? pack[key] : (I18N.ko[key] !== undefined ? I18N.ko[key] : key);
+  if (vars) for (var k in vars) s = s.replace("{"+k+"}", vars[k]);
+  return s;
+}
+function L(obj){ if(!obj) return ""; return obj[state.lang] || obj.en || obj.ko || ""; }
+
+/* ================= 상태 ================= */
+var state = { lang:"ko", site:"aidodo", agent:"manager", questions:0, recs:0, intakes:[], byAgent:{}, topics:{},
+  history:[], lastUserText:"", lastCategory:"기타 문의", lastAgentMsg:null, sending:false };
+AGENTS.forEach(function(a){ state.byAgent[a.id]=0; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function scrollChat(){ var el=$("chatLog"); if(el) el.scrollTop = el.scrollHeight; }
+
+/* ================= 공통 렌더 ================= */
+function applyI18n(){
+  document.documentElement.lang = state.lang;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i=0;i<nodes.length;i++){
+    var k = nodes[i].getAttribute("data-i18n");
+    if (I18N[state.lang] && I18N[state.lang][k] !== undefined) nodes[i].textContent = I18N[state.lang][k];
+    else if (I18N.ko[k] !== undefined) nodes[i].textContent = I18N.ko[k];
+  }
+  var ph = document.querySelectorAll("[data-i18n-ph]");
+  for (var j=0;j<ph.length;j++){
+    var pk = ph[j].getAttribute("data-i18n-ph");
+    var val = (I18N[state.lang] && I18N[state.lang][pk]) || I18N.ko[pk];
+    if (val) ph[j].setAttribute("placeholder", val);
+  }
+  $("chatInput").placeholder = t("chatPh");
+  $("langSelect").value = state.lang;
+  $("siteSelect").value = state.site;
+  var tagline = document.querySelector("[data-i18n='tagline']");
+  if (tagline) tagline.textContent = t("tagline");
+  document.title = "AIDODO AI " + (state.lang==="ko" ? "고객센터" : state.lang==="ja" ? "顧客センター" : state.lang==="zh" ? "客户中心" : state.lang==="vi" ? "Trung tâm khách hàng" : "Customer Center") + " — cs.aidodo.kr";
+}
+
+function renderSiteSelect(){
+  $("siteSelect").innerHTML = SITES.map(function(s){
+    return '<option value="'+s.id+'">'+esc(s.label[state.lang]||s.label.en)+"</option>";
+  }).join("");
+  $("siteSelect").value = state.site;
+}
+
+function renderChips(){
+  var a = agentMeta(state.agent);
+  var list = (a.qs && (a.qs[state.lang] || a.qs.en)) || [];
+  $("chipBox").innerHTML = list.map(function(q){ return '<button type="button" class="chip" data-q="'+esc(q)+'">'+esc(q)+"</button>"; }).join("");
+}
+
+function renderAgentGrid(){
+  $("agentGrid").innerHTML = AGENTS.map(function(a){
+    var meta = agentMeta(a.id);
+    return '<button type="button" class="agent-card'+(a.id===state.agent?" current":"")+'" data-agent="'+a.id+'">'
+      + '<span class="num">AGENT '+a.num+(a.platform?" · "+esc(a.platform+".aidodo.kr"):"")+"</span>"
+      + "<h3>"+esc(L(a.name))+"</h3><p>"+esc(L(a.scope))+"</p>"
+      + '<span class="go">'+(a.id===state.agent ? (state.lang==="ko"?"현재 상담 중":"●") : (state.lang==="ko"?"이 에이전트와 대화하기 →":state.lang==="ja"?"このエージェントと話す →":state.lang==="zh"?"与该专员对话 →":state.lang==="vi"?"Nói chuyện với đại lý này →":"Talk to this agent →"))+"</span></button>";
+  }).join("");
+}
+
+var CHOICES = [
+  {ko:"우리 회사에 AI를 도입하고 싶어요",en:"We want to adopt AI",ja:"会社にAIを導入したい",vi:"Chúng tôi muốn áp dụng AI",zh:"我们想引入 AI"},
+  {ko:"반복 업무를 대신 처리해 주세요",en:"Handle our repetitive work",ja:"定型業務を代行してほしい",vi:"Hãy xử lý việc lặp lại giúp tôi",zh:"请代为处理重复工作"},
+  {ko:"해외에 제품을 판매하고 싶어요",en:"We want to sell overseas",ja:"海外で製品を販売したい",vi:"Chúng tôi muốn bán ra nước ngoài",zh:"我们想把产品卖到海外"},
+  {ko:"내 경험으로 수익을 만들고 싶어요",en:"Turn my experience into income",ja:"経験を収入にしたい",vi:"Kiếm thu nhập từ kinh nghiệm",zh:"想用经历获得收入"},
+  {ko:"우리 가게를 AI에 홍보하고 싶어요",en:"Promote our store to AI",ja:"店をAIに宣伝したい",vi:"Quảng bá cửa hàng với AI",zh:"想让 AI 推荐我们的门店"},
+  {ko:"결제·환불·정산이 궁금해요",en:"Payments, refunds, settlement",ja:"決済・返金・精算について",vi:"Thanh toán, hoàn tiền, quyết toán",zh:"支付、退款、结算咨询"},
+  {ko:"기존에 신청한 업무를 확인하고 싶어요",en:"Check an existing request",ja:"既存の申込状況を確認したい",vi:"Kiểm tra yêu cầu đã gửi",zh:"查询已提交的申请"},
+  {ko:"담당자와 상담하고 싶어요",en:"I want to talk to a person",ja:"担当者と話したい",vi:"Tôi muốn gặp người phụ trách",zh:"我想联系负责人"}
+];
+function renderChoices(){
+  $("choiceGrid").innerHTML = CHOICES.map(function(c,i){ return '<button type="button" class="choice" data-choice="'+i+'">'+esc(L(c))+"</button>"; }).join("");
+}
+
+function renderScenarios(){
+  $("scenarioBox").innerHTML = SCENARIOS.map(function(s,i){
+    return '<button type="button" class="scenario" data-scenario="'+i+'"><b>'+esc(L(s.title))+"</b><span>"+esc(L(s.desc))+"</span></button>";
+  }).join("");
+}
+
+function updateSessionPanel(){
+  $("sessQ").textContent = state.questions + (state.lang==="en"?"":"건");
+  $("sessRec").textContent = state.recs + (state.lang==="en"?"":"건");
+  $("sessIntake").textContent = state.intakes.length + (state.lang==="en"?"":"건");
+  $("sessAgent").textContent = L(agentMeta(state.agent).name);
+  var cnt=$("intakeCnt"); cnt.hidden = state.intakes.length===0; cnt.textContent = state.intakes.length;
+}
+
+function agentHeader(){
+  var a = agentMeta(state.agent);
+  $("agentAvatar").textContent = a.num;
+  $("agentName").textContent = L(a.name);
+  $("agentScope").textContent = L(a.scope);
+}
+
+/* ================= 채팅 ================= */
+function addUser(text){
+  var wrap=document.createElement("div"); wrap.className="msg user";
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=t("guest");
+  var bub=document.createElement("div"); bub.className="bubble";
+  bub.innerHTML='<div class="who">'+esc(t("you"))+'</div><p>'+esc(text)+"</p>";
+  wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
+}
+function addBotRaw(html){
+  var wrap=document.createElement("div"); wrap.className="msg bot";
+  var a=agentMeta(state.agent);
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=a.num;
+  var bub=document.createElement("div"); bub.className="bubble"; bub.innerHTML=html;
+  wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
+  return wrap;
+}
+function typingBubble(){
+  var wrap=document.createElement("div"); wrap.className="msg bot";
+  var a=agentMeta(state.agent);
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=a.num;
+  var bub=document.createElement("div"); bub.className="bubble";
+  bub.innerHTML='<div class="who">'+esc(L(a.name))+'</div><span class="typing" aria-label="'+esc(t("typing"))+'"><i></i><i></i><i></i></span>';
+  wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
+  return wrap;
+}
+
+function greetingHtml(){
+  var s = siteById(state.site);
+  var a = agentMeta(state.agent);
+  if (state.agent === "manager") {
+    var lead = state.lang==="ko" ? "안녕하세요. AIDODO AI 상담 매니저입니다. "+L(s.greet)+" 하고 싶은 일을 편하게 말씀해 주세요."
+      : state.lang==="en" ? "Hello, I'm your AIDODO AI concierge. "+L(s.greet)+" Tell me what you'd like to do, in your own words."
+      : state.lang==="ja" ? "こんにちは。AIDODO AIコンシェルジュです。"+L(s.greet)+" したいことを自由にお書きください。"
+      : state.lang==="zh" ? "您好，我是 AIDODO AI 顾问。"+L(s.greet)+" 请随意说明您想做的事。"
+      : "Xin chào, tôi là điều phối viên AI của AIDODO. "+L(s.greet)+" Hãy nói điều bạn muốn làm.";
+    return "<p>"+esc(lead)+"</p><p class='muted'>"+(state.lang==="ko"?"접속 프로젝트: "+esc(L(s.label))+" · 상황을 설명하시면 복수 플랫폼 추천과 담당 배정을 해드립니다.":esc(L(s.label)))+"</p>";
+  }
+  return "<p>"+esc(L(a.name))+" · "+esc(L(a.scope))+"</p><p class='muted'>"+(state.lang==="ko"?"궁금한 점을 편하게 물어보세요. 범위 밖 질문은 담당 에이전트로 넘겨드립니다.":"")+"</p>";
+}
+
+function setAgent(id, opts){
+  opts = opts || {};
+  state.agent = id;
+  agentHeader(); renderChips(); renderAgentGrid();
+  $("choiceBox").style.display = id==="manager" ? "" : "none";
+  $("chipBox").style.display = id==="manager" ? "none" : "";
+  if (!opts.keepLog) { $("chatLog").innerHTML=""; addBotRaw(greetingHtml()); state.history=[]; }
+  else if (opts.announce) { addBotRaw("<p>"+esc(L(agentMeta(id).name))+" · "+esc(L(agentMeta(id).scope))+"</p>"); }
+  updateSessionPanel();
+}
+
+function renderResponse(data){
+  var a = agentMeta(data.agent && data.agent.id || state.agent);
+  var html = '<div class="who">'+esc(L(a.name))+'</div>';
+  var paras = (data.reply && data.reply.paragraphs) || [];
+  var liBuf = [];
+  function flushLi(){ if(liBuf.length){ html += '<ul class="li-list">'+liBuf.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>"; liBuf=[]; } }
+  paras.forEach(function(p){
+    if (p.type==="li") { liBuf.push(p.text); return; }
+    flushLi();
+    if (p.type==="tag") html += '<p><span class="tag '+(p.tone==="danger"?"danger":"")+'">'+esc(p.text)+"</span></p>";
+    else html += "<p"+((p.tone==="muted")?' class="muted"':"")+">"+esc(p.text)+"</p>";
+  });
+  flushLi();
+  if (data.reply && data.reply.price) {
+    html += '<div class="price-box"><h5>'+esc(data.reply.price.title)+'</h5><p>'+esc(data.reply.price.text)+"</p></div>";
+    if (data.reply.price_note) html += '<p class="price-note">'+esc(data.reply.price_note)+"</p>";
+  }
+  if (data.intent && data.intent.needs_owner_approval) {
+    html += '<p style="margin-top:10px"><span class="tag warn">'+esc(t("approvalBadge"))+"</span></p><p class='muted'>"+esc(t("approvalNote"))+"</p>";
+  }
+  var recs = data.recommended_platforms || [];
+  if (recs.length) {
+    html += '<div class="rec-cards">';
+    recs.forEach(function(r){
+      html += '<div class="rec-card"><div class="rc-top"><h4>'+esc(r.name)+"</h4>"+(r.dom?'<span class="dom">'+esc(r.dom)+"</span>":"")+"</div>"
+        + (r.reason ? "<p>"+esc(r.reason)+"</p>" : "")
+        + (r.agent_id ? '<button type="button" class="btn small" data-talk="'+esc(r.agent_id)+'">'+esc(t("talkTo",{name:L(agentMeta(r.agent_id).name)}))+"</button>" : "")
+        + "</div>";
+    });
+    html += "</div>";
+  }
+  if (data.reply && data.reply.next_question) html += '<p class="next-q"><b>'+esc(t("nextQ"))+":</b> "+esc(data.reply.next_question)+"</p>";
+  if (data.reply && data.reply.follow_up) html += '<p class="follow-up"><b>'+esc(t("followUp"))+":</b> "+esc(data.reply.follow_up)+"</p>";
+  html += '<div class="msg-actions">'
+    + (data.agent && data.agent.id && data.agent.id!==state.agent ? '<button type="button" class="btn small primary" data-talk="'+esc(data.agent.id)+'">'+esc(t("continueWith",{name:L(agentMeta(data.agent.id).name)}))+"</button>" : "")
+    + '<button type="button" class="btn small" data-intake="1">'+esc(t("intakeSmall"))+"</button>"
+    + '<button type="button" class="btn small ghost" data-talk="complaint">'+esc(t("askPerson"))+"</button>"
+    + "</div>";
+  return html;
+}
+
+async function ask(text){
+  text = (text||"").trim();
+  if (!text || state.sending) return;
+  state.sending = true;
+  addUser(text);
+  state.questions += 1; state.byAgent[state.agent] = (state.byAgent[state.agent]||0)+1;
+  state.lastUserText = text;
+  var topic = L(agentMeta(state.agent).name);
+  state.topics[topic] = (state.topics[topic]||0)+1;
+  updateSessionPanel();
+  var bubble = typingBubble();
+  try {
+    var res = await fetch(API+"/v1/cs/chat", {
+      method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({ site: state.site, lang: state.lang, agent_id: state.agent, message: text, history: state.history.slice(-6) })
+    });
+    if (!res.ok) throw new Error("http_"+res.status);
+    var data = await res.json();
+    bubble.remove();
+    var html = renderResponse(data);
+    addBotRaw(html);
+    state.history.push({role:"user",content:text},{role:"assistant",content:(data.reply&&data.reply.paragraphs||[]).map(function(p){return p.text;}).join(" ")});
+    if (data.intent) { state.lastCategory = data.intent.category || state.lastCategory; }
+    state.lastAgentMsg = data;
+    state.recs += (data.recommended_platforms||[]).length;
+    updateSessionPanel(); renderTrace(); renderGeo();
+  } catch (e) {
+    bubble.remove();
+    addBotRaw("<p><span class='tag danger'>"+esc(t("errorTitle"))+"</span></p><p>"+esc(t("errorBody"))+"</p><p class='muted'>"+esc(CONTACT.phone)+" · "+esc(CONTACT.email)+"</p>");
+  } finally {
+    state.sending = false;
+  }
+}
+
+/* ================= 탭 ================= */
+function switchView(name){
+  var tabs = document.querySelectorAll("nav.tabs button");
+  for (var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-view")===name ? "true":"false");
+  var views = document.querySelectorAll(".view");
+  for (var j=0;j<views.length;j++) views[j].classList.toggle("active", views[j].id==="view-"+name);
+  if (name==="trace") renderTrace();
+  if (name==="geo") renderGeo();
+}
+
+/* ================= TRACE ================= */
+var EXAMPLE_STATS = [
+  ["전체 상담 건수","1,250건"],["AI 자체 해결","1,100건"],["AI 자체 해결률","88%"],["대표 승인 필요","150건"],
+  ["신규 영업기회","126건"],["견적 요청","38건"],["계약 신청","12건"],["미해결 민원","7건"],
+  ["해외 고객 문의","328건"],["GEO 콘텐츠 개선 후보","23건"]
+];
+var EXEC_QUESTIONS = [
+  "오늘 어떤 프로젝트에 문의가 가장 많았어?","대표 승인이 필요한 건이 며칠째 밀려 있어?",
+  "해외 고객은 주로 어떤 상품을 찾고 있어?","반복적으로 발생하는 불만을 분석해 줘.",
+  "이번 주 신규 사업 기회가 될 만한 고객 질문을 찾아줘.","AI가 답하지 못한 질문은 무엇이야?"
+];
+var GEO_EXAMPLES = [
+  {q:"직원 10명인 회사도 AI를 도입할 수 있나요?", count:"월 100건 (예시)", make:"비용·도입 방법·적용 사례 가이드 초안", target:"Cloud / AXC"},
+  {q:"Cloud와 BPO는 뭐가 다른가요?", count:"월 64건 (예시)", make:"비교표 콘텐츠 초안", target:"Cloud / BPO"},
+  {q:"ChatGPT가 우리 가게를 추천하게 하려면?", count:"월 58건 (예시)", make:"매장 정보 점검 체크리스트 (노출 보장 문구 제외)", target:"GEO / KAMF"},
+  {q:"퇴직 후 경험으로 수익을 만들 수 있나요?", count:"월 41건 (예시)", make:"Showcase→PANC→PRO 경로 안내 FAQ", target:"Showcase / PRO"}
+];
+
+function renderTrace(){
+  var stats = [
+    {v:state.questions, l:t("sessionStatQ"), s:""},
+    {v:state.recs, l:t("sessionStatRec"), s:""},
+    {v:state.intakes.length, l:t("sessionStatIntake"), s:""},
+    {v:Object.keys(state.topics).length, l:t("sessionStatTopic"), s:""},
+    {v:L(agentMeta(state.agent).name), l:t("sessionStatAgent"), s:L(agentMeta(state.agent).scope)}
+  ];
+  $("sessionStats").innerHTML = stats.map(function(s){
+    return '<div class="stat"><div class="v" style="font-size:'+(String(s.v).length>7?"18px":"26px")+'">'+esc(s.v)+'</div><div class="l">'+esc(s.l)+"</div><div class=\"s\">"+esc(s.s)+"</div></div>";
+  }).join("");
+  var max = 1;
+  AGENTS.forEach(function(a){ if (state.byAgent[a.id] > max) max = state.byAgent[a.id]; });
+  $("byAgentBars").innerHTML = AGENTS.map(function(a){
+    var n = state.byAgent[a.id]||0;
+    return '<div class="bar-row"><span>'+a.num+" "+esc(L(a.name))+'</span><span class="bar"><i style="width:'+Math.round(n/max*100)+'%"></i></span><b>'+n+"</b></div>";
+  }).join("");
+  $("intakeList").innerHTML = state.intakes.length
+    ? "<table><thead><tr><th>"+(state.lang==="ko"?"접수번호":"No.")+"</th><th>"+(state.lang==="ko"?"분류":"Category")+"</th><th>"+(state.lang==="ko"?"상태":"Status")+"</th></tr></thead><tbody>"
+      + state.intakes.map(function(r){
+          return "<tr><td><b>"+esc(r.no)+"</b><br><span class='muted'>"+esc(r.name)+"</span></td><td>"+esc(r.category)+"</td><td>"+esc(statusLabel(r.status))+"</td></tr>";
+        }).join("") + "</tbody></table>"
+    : '<div class="empty">'+esc(t("noIntake"))+"</div>";
+  $("exampleRows").innerHTML = EXAMPLE_STATS.map(function(r){
+    return "<tr><td>"+esc(r[0])+'</td><td class="num"><b>'+esc(r[1])+"</b></td></tr>";
+  }).join("");
+  $("execQuestions").innerHTML = EXEC_QUESTIONS.map(function(q){ return "<li>"+esc(q)+"</li>"; }).join("");
+  var exHead = document.querySelector("#view-trace .two-col:last-of-type table thead");
+  if (exHead) exHead.innerHTML = '<tr><th>'+esc(t("thItem"))+'</th><th class="num">'+esc(t("thToday"))+"</th></tr>";
+}
+
+function statusLabel(s){
+  return s==="auto_resolved"?t("statusAuto"):s==="needs_owner_approval"?t("statusApproval"):s==="approved"?t("statusApproved"):s==="done"?t("statusDone"):t("statusProgress");
+}
+
+function renderGeo(){
+  var topics = Object.keys(state.topics).sort(function(a,b){return state.topics[b]-state.topics[a];});
+  $("geoSessionList").innerHTML = topics.length
+    ? topics.map(function(x){
+        return '<div class="geo-item"><h4>'+esc(x)+"</h4><p>"+(state.lang==="ko"?"이 세션 "+state.topics[x]+"건 · 상태: 후보 (검증·공개 승인 대기)":state.topics[x]+" in this session · candidate")+"</p><p>"+esc(state.lang==="ko"?"제안 콘텐츠: FAQ·비교표·가이드 초안 → 검증 → 공개 승인 → 발행":"FAQ · comparison · guide draft → review → approval → publish")+"</p></div>";
+      }).join("")
+    : '<div class="empty">'+esc(t("geoSessionNote"))+"</div>";
+  $("geoExampleList").innerHTML = GEO_EXAMPLES.map(function(g){
+    return '<div class="geo-item"><h4>“'+esc(g.q)+"”</h4><p>"+esc(g.count)+" · "+esc(g.target)+"</p><p>"+esc(g.make)+'</p><p><span class="tag warn">'+(state.lang==="ko"?"검증·공개 승인 대기":"review pending")+"</span></p></div>";
+  }).join("");
+}
+
+/* ================= 접수 ================= */
+var modal = $("intakeModal");
+function renderCategories(){
+  $("inCat").innerHTML = CATEGORIES.map(function(c){
+    return '<option value="'+esc(c.v)+'">'+esc(c.l[state.lang]||c.l.en)+"</option>";
+  }).join("");
+}
+function openIntake(){
+  $("intakeError").hidden = true;
+  renderCategories();
+  if (CATEGORIES.some(function(c){return c.v===state.lastCategory;})) $("inCat").value = state.lastCategory;
+  if (state.lastUserText && !$("inBody").value) $("inBody").value = state.lastUserText;
+  modal.classList.add("open");
+  setTimeout(function(){ $("inName").focus(); }, 50);
+}
+function closeIntake(){ modal.classList.remove("open"); }
+
+async function submitIntake(e){
+  e.preventDefault();
+  var name=$("inName").value.trim(), contact=$("inContact").value.trim(), body=$("inBody").value.trim(), cat=$("inCat").value;
+  var err=$("intakeError");
+  if (!name || !contact || !body) { err.textContent=t("errRequired"); err.hidden=false; return; }
+  if (!/^[^\s@]{2,}@[^\s@]{2,}\.[^\s@]{2,}$/.test(contact) && !( /^[+0-9()\-\s]{7,}$/.test(contact) && contact.replace(/\D/g,"").length<=20 )) {
+    err.textContent=t("errContact"); err.hidden=false; return;
+  }
+  err.hidden = true;
+  var btn=$("submitIntake"); btn.disabled=true;
+  try {
+    var recs = (state.lastAgentMsg && state.lastAgentMsg.recommended_platforms || []).map(function(r){ return r.code; });
+    var res = await fetch(API+"/v1/cs/consultations", {
+      method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({ site:state.site, lang:state.lang, category:cat, agent_id:state.agent,
+        summary:body, customer_name:name, customer_contact:contact, recommended_platforms:recs })
+    });
+    var data = await res.json().catch(function(){ return {}; });
+    if (!res.ok) {
+      if (data && data.fields && data.fields.customer_contact) { err.textContent=t("errContact"); }
+      else { err.textContent=t("errSave") + (data && data.error ? " ("+data.error+")" : ""); }
+      err.hidden=false; return;
+    }
+    var now = new Date();
+    var rec = { no:data.receipt_no, name:name, category:catLabel(cat), status:data.status, time:now };
+    state.intakes.push(rec);
+    updateSessionPanel(); renderTrace();
+    $("receiptBox").innerHTML = '<div class="receipt'+(data.needs_owner_approval?" approval":"")+'">'
+      + '<div class="muted">'+esc(t("receiptTitle"))+"</div>"
+      + '<div class="no">'+esc(data.receipt_no)+"</div>"
+      + '<div class="row">'+(state.lang==="ko"?"담당":"Agent")+': <b>'+esc(L(agentMeta(data.agent && data.agent.id || state.agent).name))+"</b> · "+(state.lang==="ko"?"분류":"Category")+': <b>'+esc(catLabel(data.category||cat))+"</b></div>"
+      + '<div class="row">'+(state.lang==="ko"?"상태":"Status")+': <b>'+esc(statusLabel(data.status))+"</b></div>"
+      + '<div class="muted" style="margin-top:6px">'+esc(t("receiptNote"))+"</div></div>";
+    var msg = data.needs_owner_approval
+      ? t("savedApproval",{no:data.receipt_no})
+      : t("saved",{no:data.receipt_no, agent:L(agentMeta(data.agent && data.agent.id || state.agent).name), category:catLabel(data.category||cat)});
+    addBotRaw("<p>"+esc(msg)+"</p>");
+    $("inBody").value="";
+  } catch (ex) {
+    err.textContent=t("errSave"); err.hidden=false;
+  } finally { btn.disabled=false; }
+}
+
+/* ================= 이벤트 ================= */
+$("composer").addEventListener("submit", function(e){ e.preventDefault(); var v=$("chatInput").value; $("chatInput").value=""; ask(v); });
+$("chatInput").addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); $("composer").requestSubmit(); } });
+$("resetChat").addEventListener("click", function(){ setAgent(state.agent); });
+$("openIntake").addEventListener("click", openIntake);
+$("closeIntake").addEventListener("click", closeIntake);
+modal.addEventListener("click", function(e){ if(e.target===modal) closeIntake(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeIntake(); });
+$("intakeForm").addEventListener("submit", submitIntake);
+
+$("chatLog").addEventListener("click", function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if (b.dataset.talk) { switchView("consult"); setAgent(b.dataset.talk,{keepLog:true,announce:true}); }
+  else if (b.dataset.intake) openIntake();
+});
+$("chipBox").addEventListener("click", function(e){ var b=e.target.closest("[data-q]"); if(b) ask(b.dataset.q); });
+$("choiceGrid").addEventListener("click", function(e){
+  var b=e.target.closest("[data-choice]"); if(!b) return;
+  var c = CHOICES[Number(b.dataset.choice)]; if (c) ask(L(c));
+});
+$("scenarioBox").addEventListener("click", function(e){
+  var b=e.target.closest("[data-scenario]"); if(!b) return;
+  var sc=SCENARIOS[Number(b.dataset.scenario)];
+  if (state.agent!=="manager") setAgent("manager",{keepLog:true,announce:false});
+  ask(L(sc.user));
+});
+$("agentGrid").addEventListener("click", function(e){
+  var b=e.target.closest("[data-agent]"); if(!b) return;
+  switchView("consult"); setAgent(b.dataset.agent);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+var tabButtons = document.querySelectorAll("nav.tabs button");
+for (var tb=0; tb<tabButtons.length; tb++) {
+  (function(btn){ btn.addEventListener("click", function(){ switchView(btn.getAttribute("data-view")); }); })(tabButtons[tb]);
+}
+$("siteSelect").addEventListener("change", function(){ state.site = this.value; setAgent("manager",{keepLog:false}); });
+$("langSelect").addEventListener("change", function(){
+  state.lang = this.value;
+  applyI18n(); renderSiteSelect(); renderChips(); renderAgentGrid(); renderScenarios(); renderChoices(); renderCategories(); agentHeader(); updateSessionPanel(); renderTrace(); renderGeo();
+  setAgent(state.agent,{keepLog:false});
+  $("receiptBox").innerHTML="";
+});
+
+/* ================= 초기화 ================= */
+(function init(){
+  var params = new URLSearchParams(location.search);
+  var site = (params.get("site")||"").toLowerCase();
+  if (siteById(site).id === site) state.site = site;
+  var lang = (params.get("lang")||"").toLowerCase();
+  if (["ko","en","ja","vi","zh"].indexOf(lang)>=0) state.lang = lang;
+  var agent = (params.get("agent")||"").toLowerCase();
+  applyI18n(); renderSiteSelect(); renderScenarios(); renderChoices(); renderCategories(); renderAgentGrid();
+  if (agent && agentMeta(agent).id===agent) state.agent = agent;
+  else if (state.site !== "aidodo") state.agent = state.site;
+  setAgent(state.agent);
+  updateSessionPanel(); renderTrace(); renderGeo();
+})();
+</script>
+</body>
+</html>
