@@ -1,0 +1,575 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "name": "390-seoul: 가로 넘침 0",
+   "pass": true,
+   "detail": "{'innerW': 390, 'scrollW': 390, 'over': 0, 'bad': [], 'score': '35', 'unit': '/ 100 실측', 'lvl': 'D등급 · 개선 폭 큼', 'desc': 'AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.', 'hook': 'hook', 'src': 'KAMF 7항목 실측 · 2026-12-14 16:03', 'ax': '매장 정보(주소·업종)20/20KAMF 디렉토리 등록15/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 2개 통과', 'note': '※ 실측값입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.📍 서울특별시 강남구 광평로47길 17', 'nbHidden': False, 'nbText': '📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 10"
+  },
+  {
+   "name": "390-seoul: 실측 점수 노출(35)",
+   "pass": true,
+   "detail": "35"
+  },
+  {
+   "name": "390-seoul: 단위 '/ 100 실측'",
+   "pass": true,
+   "detail": "/ 100 실측"
+  },
+  {
+   "name": "390-seoul: 훅 문구",
+   "pass": true,
+   "detail": "AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "390-seoul: 소스 배지 KAMF 7항목",
+   "pass": true,
+   "detail": "KAMF 7항목 실측 · 2026-12-14 16:03"
+  },
+  {
+   "name": "390-seoul: 7항목 표시",
+   "pass": true,
+   "detail": "매장 정보(주소·업종)20/20KAMF 디렉토리 등록15/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 2개 통과"
+  },
+  {
+   "name": "390-seoul: 동네 비교 카드",
+   "pass": true,
+   "detail": "4"
+  },
+  {
+   "name": "390-seoul: 선점 메시지",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 100 윤식당 신사동 35 / 100 🏆 "
+  },
+  {
+   "name": "390-seoul: 선점 학습 문구",
+   "pass": true,
+   "detail": " 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세요! 먼저 등록할수록 AI가 우리 매장의 메뉴·강점·리뷰를 더 빨리 학습해 추천 우선순위를 잡습니다. 경쟁자가 뒤늦게 들어오기 전에 먼저 자리를 선점하세요. 실측값 · KAMF 디렉토리 7항목 기준 · 등록 전 매장은 0"
+  },
+  {
+   "name": "390-seoul: 매장 빠른질문 3개",
+   "pass": true,
+   "detail": "['영업시간·주차', '오늘 예약 문의', '대표 메뉴 안내']"
+  },
+  {
+   "name": "390-seoul: 매장 매니저 타이틀",
+   "pass": true,
+   "detail": "서울식당 AI 매장 매니저"
+  },
+  {
+   "name": "390-seoul: 매장 인사말",
+   "pass": true,
+   "detail": "시범 응답안녕하세요. 「서울식당」 AI 매장 매니저입니다. 영업시간·주차·메뉴·예약 문의를 24시간 대신 답해 드리는 시범 화면입니다."
+  },
+  {
+   "name": "390-seoul: 매장 혜택 제목",
+   "pass": true,
+   "detail": "3 정식 연동 시 우리 매장이 바로 얻는 4가지"
+  },
+  {
+   "name": "390-seoul: 혜택 4장",
+   "pass": true,
+   "detail": "[{'h': '밤 10시·외국인 손님 문의도 3초 응대', 'q': '예약 놓침 0건'}, {'h': '단순 문의·예약은 AI가 끝내고, 사장님은 매장 운영에 집중', 'q': '무인 예약 접수'}, {'h': '손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인', 'q': 'TRACE 자동기록'}, {'h': '가게 QR·지도 링크 1개면 10초 만에 바로 가동', 'q': '손님 무료 · 사장님 500원 체험'}]"
+  },
+  {
+   "name": "390-seoul: 혜택1 정확",
+   "pass": true,
+   "detail": "{'h': '밤 10시·외국인 손님 문의도 3초 응대', 'q': '예약 놓침 0건'}"
+  },
+  {
+   "name": "390-seoul: 혜택2 정확",
+   "pass": true,
+   "detail": "{'h': '단순 문의·예약은 AI가 끝내고, 사장님은 매장 운영에 집중', 'q': '무인 예약 접수'}"
+  },
+  {
+   "name": "390-seoul: 혜택3 정확",
+   "pass": true,
+   "detail": "{'h': '손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인', 'q': 'TRACE 자동기록'}"
+  },
+  {
+   "name": "390-seoul: 혜택4 정확",
+   "pass": true,
+   "detail": "{'h': '가게 QR·지도 링크 1개면 10초 만에 바로 가동', 'q': '손님 무료 · 사장님 500원 체험'}"
+  },
+  {
+   "name": "390-seoul: CTA 문구",
+   "pass": true,
+   "detail": "지금 승인하시면 서울식당 전용 AI 예약·문의 매니저를 바로 열어 드립니다."
+  },
+  {
+   "name": "390-seoul: 매장 칩",
+   "pass": true,
+   "detail": "소상공인 매장"
+  },
+  {
+   "name": "390-seoul: 영업시간 응답",
+   "pass": true,
+   "detail": "시범 응답안녕하세요. 「서울식당」 AI 매장 매니저입니다. 영업시간·주차·메뉴·예약 문의를 24시간 대신 답해 드리는 시범 화면입니다. || 시범 응답  지금은 시범 화면이라 「서"
+  },
+  {
+   "name": "390-seoul: 예약 응답",
+   "pass": true,
+   "detail": "시범 응답  예약 문의를 받아 두었습니다. 다만 지금은 시범 화면이라 실제 접수는 되지 않습니다. 정식 연동하면 날짜·시간·인원이 예약 목록에 바로 쌓이고 사장님 휴대폰으로 알림이"
+  },
+  {
+   "name": "390-seoul: 메뉴 응답",
+   "pass": true,
+   "detail": "여기까지가 시범 응대입니다. 정식 연동하면 같은 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다. || 시범 응답  대표 메뉴는 사장님이 등록한 메뉴판 그대로 안내합니다"
+  },
+  {
+   "name": "390-seoul: 시범 안내 붙음",
+   "pass": true,
+   "detail": ",000원 · 포장 가능  정식 연동 후에는 이 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다."
+  },
+  {
+   "name": "390-seoul: 자유질문 매장응답",
+   "pass": true,
+   "detail": "시범 응답\n\n지금은 시범 화면이라 「서울식당」의 실제 영업시간은 아직 연결되어 있지 않습니다. 정식 연동하면 사장님이 등록한 영업시간·브레이크타임·휴무일·주차 대수를 그대로 안내합"
+  },
+  {
+   "name": "390-seoul: en 매장 문구",
+   "pass": true,
+   "detail": "Grade D · Large gap If AI does not know your store, to customers it is the same as a store that does not exist. Competitors are taking the AI recommendations fi"
+  },
+  {
+   "name": "390-seoul: en 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-seoul: en 훅 번역",
+   "pass": true,
+   "detail": "If AI does not know your store, to customers it is the same as a store that does not exist"
+  },
+  {
+   "name": "390-seoul: en 키 누출 없음",
+   "pass": true,
+   "detail": "Grade D · Large gap If AI does not know your store, to customers it is the same as a store that does not exist. Competit"
+  },
+  {
+   "name": "390-seoul: ja 매장 문구",
+   "pass": true,
+   "detail": "D評価 · 改善幅が大きい AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。 📍 同じ地域の同業店舗のAI露出比較 KAMFディレクトリ実測 · 강남구 当店 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 10"
+  },
+  {
+   "name": "390-seoul: ja 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-seoul: ja 훅 번역",
+   "pass": true,
+   "detail": "AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。"
+  },
+  {
+   "name": "390-seoul: ja 키 누출 없음",
+   "pass": true,
+   "detail": "D評価 · 改善幅が大きい AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。 📍 同じ地域の同業店舗のAI露出比較 KAMFディレクトリ実測 · 강남구 当店 · 서울식당 35 /"
+  },
+  {
+   "name": "390-seoul: vi 매장 문구",
+   "pass": true,
+   "detail": "Hạng D · Cần cải thiện nhiều Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay lúc này đối thủ đang giành được gợi ý củ"
+  },
+  {
+   "name": "390-seoul: vi 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-seoul: vi 훅 번역",
+   "pass": true,
+   "detail": "Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay"
+  },
+  {
+   "name": "390-seoul: vi 키 누출 없음",
+   "pass": true,
+   "detail": "Hạng D · Cần cải thiện nhiều Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay "
+  },
+  {
+   "name": "390-seoul: zh 매장 문구",
+   "pass": true,
+   "detail": "D 级 · 改善空间较大 AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。 📍 同区同类门店 AI 曝光对比 KAMF 目录实测 · 강남구 本店 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 100 윤식당 신사동 35 / 1"
+  },
+  {
+   "name": "390-seoul: zh 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-seoul: zh 훅 번역",
+   "pass": true,
+   "detail": "AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。"
+  },
+  {
+   "name": "390-seoul: zh 키 누출 없음",
+   "pass": true,
+   "detail": "D 级 · 改善空间较大 AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。 📍 同区同类门店 AI 曝光对比 KAMF 目录实测 · 강남구 本店 · 서울식당 35 / 100 식당민홍 논현동 35"
+  },
+  {
+   "name": "390-sb: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-sb: 점수 35",
+   "pass": true,
+   "detail": "35"
+  },
+  {
+   "name": "390-sb: 동네 카페 비교",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 스타벅스 대치 35 / 100 스타벅스 대치역 대치동 35 / 100 스타벅스 대치삼성 대치동 35 / 100 스타벅스 대치한티 대치동 35 / 100 🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 "
+  },
+  {
+   "name": "390-iksan: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-iksan: 주소 표시",
+   "pass": true,
+   "detail": "※ 실측값입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.📍 전북특별자치도 익산시 동서로33길 76"
+  },
+  {
+   "name": "390-iksan: 동네 비교",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 익산 우리 매장 · 서울식당 35 / 100 주식당 부송동 35 / 100 원식당 남중동 35 / 100 정식당 부송동 35 / 100 🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세"
+  },
+  {
+   "name": "390-none: 빈칸 대신 0/100",
+   "pass": true,
+   "detail": "0 | / 100 · 미인식"
+  },
+  {
+   "name": "390-none: 미인식 라벨",
+   "pass": true,
+   "detail": "AI 미인식 · 미등록 매장"
+  },
+  {
+   "name": "390-none: 훅",
+   "pass": true,
+   "detail": "AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "390-none: 7항목 0점",
+   "pass": true,
+   "detail": "매장 정보(주소·업종)0/20KAMF 디렉토리 등록0/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 0개 통과"
+  },
+  {
+   "name": "390-none: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390-corp: 기업 훅",
+   "pass": true,
+   "detail": "AI가 우리 회사를 모르면 고객에게는 없는 회사와 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "390-corp: 빈칸 없음",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "390-corp: 4가지 혜택 유지",
+   "pass": true,
+   "detail": "3 정식 연동 시 우리 회사가 바로 얻는 4가지"
+  },
+  {
+   "name": "390-corp: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390: 콘솔 오류 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-seoul: 가로 넘침 0",
+   "pass": true,
+   "detail": "{'innerW': 1440, 'scrollW': 1440, 'over': 0, 'bad': [], 'score': '35', 'unit': '/ 100 실측', 'lvl': 'D등급 · 개선 폭 큼', 'desc': 'AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.', 'hook': 'hook', 'src': 'KAMF 7항목 실측 · 2026-12-14 16:03', 'ax': '매장 정보(주소·업종)20/20KAMF 디렉토리 등록15/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 2개 통과', 'note': '※ 실측값입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.📍 서울특별시 강남구 광평로47길 17', 'nbHidden': False, 'nbText': '📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / "
+  },
+  {
+   "name": "1440-seoul: 실측 점수 노출(35)",
+   "pass": true,
+   "detail": "35"
+  },
+  {
+   "name": "1440-seoul: 단위 '/ 100 실측'",
+   "pass": true,
+   "detail": "/ 100 실측"
+  },
+  {
+   "name": "1440-seoul: 훅 문구",
+   "pass": true,
+   "detail": "AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "1440-seoul: 소스 배지 KAMF 7항목",
+   "pass": true,
+   "detail": "KAMF 7항목 실측 · 2026-12-14 16:03"
+  },
+  {
+   "name": "1440-seoul: 7항목 표시",
+   "pass": true,
+   "detail": "매장 정보(주소·업종)20/20KAMF 디렉토리 등록15/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 2개 통과"
+  },
+  {
+   "name": "1440-seoul: 동네 비교 카드",
+   "pass": true,
+   "detail": "4"
+  },
+  {
+   "name": "1440-seoul: 선점 메시지",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 100 윤식당 신사동 35 / 100 🏆 "
+  },
+  {
+   "name": "1440-seoul: 선점 학습 문구",
+   "pass": true,
+   "detail": " 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세요! 먼저 등록할수록 AI가 우리 매장의 메뉴·강점·리뷰를 더 빨리 학습해 추천 우선순위를 잡습니다. 경쟁자가 뒤늦게 들어오기 전에 먼저 자리를 선점하세요. 실측값 · KAMF 디렉토리 7항목 기준 · 등록 전 매장은 0"
+  },
+  {
+   "name": "1440-seoul: 매장 빠른질문 3개",
+   "pass": true,
+   "detail": "['영업시간·주차', '오늘 예약 문의', '대표 메뉴 안내']"
+  },
+  {
+   "name": "1440-seoul: 매장 매니저 타이틀",
+   "pass": true,
+   "detail": "서울식당 AI 매장 매니저"
+  },
+  {
+   "name": "1440-seoul: 매장 인사말",
+   "pass": true,
+   "detail": "시범 응답안녕하세요. 「서울식당」 AI 매장 매니저입니다. 영업시간·주차·메뉴·예약 문의를 24시간 대신 답해 드리는 시범 화면입니다."
+  },
+  {
+   "name": "1440-seoul: 매장 혜택 제목",
+   "pass": true,
+   "detail": "3 정식 연동 시 우리 매장이 바로 얻는 4가지"
+  },
+  {
+   "name": "1440-seoul: 혜택 4장",
+   "pass": true,
+   "detail": "[{'h': '밤 10시·외국인 손님 문의도 3초 응대', 'q': '예약 놓침 0건'}, {'h': '단순 문의·예약은 AI가 끝내고, 사장님은 매장 운영에 집중', 'q': '무인 예약 접수'}, {'h': '손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인', 'q': 'TRACE 자동기록'}, {'h': '가게 QR·지도 링크 1개면 10초 만에 바로 가동', 'q': '손님 무료 · 사장님 500원 체험'}]"
+  },
+  {
+   "name": "1440-seoul: 혜택1 정확",
+   "pass": true,
+   "detail": "{'h': '밤 10시·외국인 손님 문의도 3초 응대', 'q': '예약 놓침 0건'}"
+  },
+  {
+   "name": "1440-seoul: 혜택2 정확",
+   "pass": true,
+   "detail": "{'h': '단순 문의·예약은 AI가 끝내고, 사장님은 매장 운영에 집중', 'q': '무인 예약 접수'}"
+  },
+  {
+   "name": "1440-seoul: 혜택3 정확",
+   "pass": true,
+   "detail": "{'h': '손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인', 'q': 'TRACE 자동기록'}"
+  },
+  {
+   "name": "1440-seoul: 혜택4 정확",
+   "pass": true,
+   "detail": "{'h': '가게 QR·지도 링크 1개면 10초 만에 바로 가동', 'q': '손님 무료 · 사장님 500원 체험'}"
+  },
+  {
+   "name": "1440-seoul: CTA 문구",
+   "pass": true,
+   "detail": "지금 승인하시면 서울식당 전용 AI 예약·문의 매니저를 바로 열어 드립니다."
+  },
+  {
+   "name": "1440-seoul: 매장 칩",
+   "pass": true,
+   "detail": "소상공인 매장"
+  },
+  {
+   "name": "1440-seoul: 영업시간 응답",
+   "pass": true,
+   "detail": "시범 응답안녕하세요. 「서울식당」 AI 매장 매니저입니다. 영업시간·주차·메뉴·예약 문의를 24시간 대신 답해 드리는 시범 화면입니다. || 시범 응답  지금은 시범 화면이라 「서"
+  },
+  {
+   "name": "1440-seoul: 예약 응답",
+   "pass": true,
+   "detail": "시범 응답  예약 문의를 받아 두었습니다. 다만 지금은 시범 화면이라 실제 접수는 되지 않습니다. 정식 연동하면 날짜·시간·인원이 예약 목록에 바로 쌓이고 사장님 휴대폰으로 알림이"
+  },
+  {
+   "name": "1440-seoul: 메뉴 응답",
+   "pass": true,
+   "detail": "여기까지가 시범 응대입니다. 정식 연동하면 같은 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다. || 시범 응답  대표 메뉴는 사장님이 등록한 메뉴판 그대로 안내합니다"
+  },
+  {
+   "name": "1440-seoul: 시범 안내 붙음",
+   "pass": true,
+   "detail": ",000원 · 포장 가능  정식 연동 후에는 이 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다."
+  },
+  {
+   "name": "1440-seoul: 자유질문 매장응답",
+   "pass": true,
+   "detail": "시범 응답\n\n지금은 시범 화면이라 「서울식당」의 실제 영업시간은 아직 연결되어 있지 않습니다. 정식 연동하면 사장님이 등록한 영업시간·브레이크타임·휴무일·주차 대수를 그대로 안내합"
+  },
+  {
+   "name": "1440-seoul: en 매장 문구",
+   "pass": true,
+   "detail": "Grade D · Large gap If AI does not know your store, to customers it is the same as a store that does not exist. Competitors are taking the AI recommendations fi"
+  },
+  {
+   "name": "1440-seoul: en 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-seoul: en 훅 번역",
+   "pass": true,
+   "detail": "If AI does not know your store, to customers it is the same as a store that does not exist"
+  },
+  {
+   "name": "1440-seoul: en 키 누출 없음",
+   "pass": true,
+   "detail": "Grade D · Large gap If AI does not know your store, to customers it is the same as a store that does not exist. Competit"
+  },
+  {
+   "name": "1440-seoul: ja 매장 문구",
+   "pass": true,
+   "detail": "D評価 · 改善幅が大きい AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。 📍 同じ地域の同業店舗のAI露出比較 KAMFディレクトリ実測 · 강남구 当店 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 10"
+  },
+  {
+   "name": "1440-seoul: ja 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-seoul: ja 훅 번역",
+   "pass": true,
+   "detail": "AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。"
+  },
+  {
+   "name": "1440-seoul: ja 키 누출 없음",
+   "pass": true,
+   "detail": "D評価 · 改善幅が大きい AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。 📍 同じ地域の同業店舗のAI露出比較 KAMFディレクトリ実測 · 강남구 当店 · 서울식당 35 /"
+  },
+  {
+   "name": "1440-seoul: vi 매장 문구",
+   "pass": true,
+   "detail": "Hạng D · Cần cải thiện nhiều Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay lúc này đối thủ đang giành được gợi ý củ"
+  },
+  {
+   "name": "1440-seoul: vi 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-seoul: vi 훅 번역",
+   "pass": true,
+   "detail": "Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay"
+  },
+  {
+   "name": "1440-seoul: vi 키 누출 없음",
+   "pass": true,
+   "detail": "Hạng D · Cần cải thiện nhiều Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay "
+  },
+  {
+   "name": "1440-seoul: zh 매장 문구",
+   "pass": true,
+   "detail": "D 级 · 改善空间较大 AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。 📍 同区同类门店 AI 曝光对比 KAMF 目录实测 · 강남구 本店 · 서울식당 35 / 100 식당민홍 논현동 35 / 100 식당도리가 역삼동 35 / 100 윤식당 신사동 35 / 1"
+  },
+  {
+   "name": "1440-seoul: zh 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-seoul: zh 훅 번역",
+   "pass": true,
+   "detail": "AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。"
+  },
+  {
+   "name": "1440-seoul: zh 키 누출 없음",
+   "pass": true,
+   "detail": "D 级 · 改善空间较大 AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。 📍 同区同类门店 AI 曝光对比 KAMF 目录实测 · 강남구 本店 · 서울식당 35 / 100 식당민홍 논현동 35"
+  },
+  {
+   "name": "1440-sb: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-sb: 점수 35",
+   "pass": true,
+   "detail": "35"
+  },
+  {
+   "name": "1440-sb: 동네 카페 비교",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 강남구 우리 매장 · 스타벅스 대치 35 / 100 스타벅스 대치역 대치동 35 / 100 스타벅스 대치삼성 대치동 35 / 100 스타벅스 대치한티 대치동 35 / 100 🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 "
+  },
+  {
+   "name": "1440-iksan: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-iksan: 주소 표시",
+   "pass": true,
+   "detail": "※ 실측값입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.📍 전북특별자치도 익산시 동서로33길 76"
+  },
+  {
+   "name": "1440-iksan: 동네 비교",
+   "pass": true,
+   "detail": "📍 같은 동네 동종 매장 AI 노출 비교 KAMF 디렉토리 실측 · 익산 우리 매장 · 서울식당 35 / 100 주식당 부송동 35 / 100 원식당 남중동 35 / 100 정식당 부송동 35 / 100 🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세"
+  },
+  {
+   "name": "1440-none: 빈칸 대신 0/100",
+   "pass": true,
+   "detail": "0 | / 100 · 미인식"
+  },
+  {
+   "name": "1440-none: 미인식 라벨",
+   "pass": true,
+   "detail": "AI 미인식 · 미등록 매장"
+  },
+  {
+   "name": "1440-none: 훅",
+   "pass": true,
+   "detail": "AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "1440-none: 7항목 0점",
+   "pass": true,
+   "detail": "매장 정보(주소·업종)0/20KAMF 디렉토리 등록0/15사장님 동의0/20홈페이지0/15메뉴 등록0/10영업시간 등록0/10예약 접수0/107개 항목 중 0개 통과"
+  },
+  {
+   "name": "1440-none: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440-corp: 기업 훅",
+   "pass": true,
+   "detail": "AI가 우리 회사를 모르면 고객에게는 없는 회사와 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다."
+  },
+  {
+   "name": "1440-corp: 빈칸 없음",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "1440-corp: 4가지 혜택 유지",
+   "pass": true,
+   "detail": "3 정식 연동 시 우리 회사가 바로 얻는 4가지"
+  },
+  {
+   "name": "1440-corp: 넘침 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440: 콘솔 오류 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}
