@@ -298,8 +298,8 @@ footer .panel{padding:16px 18px}
           <div class="agent-now">
             <div class="avatar" id="agentAvatar">01</div>
             <div>
-              <h2 id="agentName">통합 상담 매니저</h2>
-              <p id="agentScope">고객 의도 파악 · 상담 배정</p>
+              <h2 id="agentName">AIDODO 영업대표</h2>
+              <p id="agentScope">10개 플랫폼 도입·제휴·견적 총괄</p>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -333,7 +333,7 @@ footer .panel{padding:16px 18px}
           <div class="kv"><span data-i18n="sessQ">질문</span><b id="sessQ">0</b></div>
           <div class="kv"><span data-i18n="sessRec">플랫폼 추천</span><b id="sessRec">0</b></div>
           <div class="kv"><span data-i18n="sessIntake">상담 접수</span><b id="sessIntake">0</b></div>
-          <div class="kv"><span data-i18n="sessAgent">현재 담당</span><b id="sessAgent">통합 상담 매니저</b></div>
+          <div class="kv"><span data-i18n="sessAgent">현재 담당</span><b id="sessAgent">AIDODO 영업대표</b></div>
           <p class="muted" data-i18n="sessNote">질문·추천은 이 화면에, 접수는 서버 원장에 남습니다. 대표 승인 대기 건은 클라우드 관리자 화면에서 확인합니다.</p>
         </div>
         <div class="panel">
@@ -519,8 +519,8 @@ function siteById(id){ for(var i=0;i<SITES.length;i++) if(SITES[i].id===id) retu
 /* ================= 14개 에이전트 ================= */
 var AGENTS = [
  {id:"manager",num:"01",platform:null,
-  name:{ko:"통합 상담 매니저",en:"Concierge manager",ja:"統合コンシェルジュ",vi:"Điều phối viên",zh:"综合顾问"},
-  scope:{ko:"고객 의도 파악 · 상담 배정",en:"Intent and routing",ja:"意図の把握・担当割当",vi:"Nắm ý định · phân tuyến",zh:"意图判断 · 分派"},
+  name:{ko:"AIDODO 영업대표",en:"AIDODO Sales Representative",ja:"AIDODO 営業代表",vi:"Đại diện Kinh doanh AIDODO",zh:"AIDODO 销售代表"},
+  scope:{ko:"10개 플랫폼 도입·제휴·견적 총괄",en:"Adoption, partnership and quotes across the ten platforms",ja:"10プラットフォームの導入・提携・見積を統括",vi:"Triển khai · hợp tác · báo giá cho 10 nền tảng",zh:"10 个平台导入 · 合作 · 报价总负责"},
   qs:{ko:["우리 회사에 AI를 도입하고 싶어요","반복 업무를 대신 처리해 주세요","해외에 제품을 판매하고 싶어요","담당자와 상담하고 싶어요"],
       en:["We want to adopt AI","Handle our repetitive work","We want to sell overseas","I want to talk to a person"]}},
  {id:"member",num:"02",platform:"aidodo",
@@ -934,11 +934,11 @@ function greetingHtml(){
   var s = siteById(state.site);
   var a = agentMeta(state.agent);
   if (state.agent === "manager") {
-    var lead = state.lang==="ko" ? "안녕하세요. AIDODO AI 상담 매니저입니다. "+L(s.greet)+" 하고 싶은 일을 편하게 말씀해 주세요."
-      : state.lang==="en" ? "Hello, I'm your AIDODO AI concierge. "+L(s.greet)+" Tell me what you'd like to do, in your own words."
-      : state.lang==="ja" ? "こんにちは。AIDODO AIコンシェルジュです。"+L(s.greet)+" したいことを自由にお書きください。"
-      : state.lang==="zh" ? "您好，我是 AIDODO AI 顾问。"+L(s.greet)+" 请随意说明您想做的事。"
-      : "Xin chào, tôi là điều phối viên AI của AIDODO. "+L(s.greet)+" Hãy nói điều bạn muốn làm.";
+    var lead = state.lang==="ko" ? "안녕하세요. AIDODO 영업대표입니다. "+L(s.greet)+" 하고 싶은 일을 편하게 말씀해 주세요."
+      : state.lang==="en" ? "Hello, I'm the AIDODO sales representative. "+L(s.greet)+" Tell me what you'd like to do, in your own words."
+      : state.lang==="ja" ? "こんにちは。AIDODO 営業代表です。"+L(s.greet)+" したいことを自由にお書きください。"
+      : state.lang==="zh" ? "您好，我是 AIDODO 销售代表。"+L(s.greet)+" 请随意说明您想做的事。"
+      : "Xin chào, tôi là đại diện kinh doanh của AIDODO. "+L(s.greet)+" Hãy nói điều bạn muốn làm.";
     return "<p>"+esc(lead)+"</p><p class='muted'>"+(state.lang==="ko"?"접속 프로젝트: "+esc(L(s.label))+" · 상황을 설명하시면 복수 플랫폼 추천과 담당 배정을 해드립니다.":esc(L(s.label)))+"</p>";
   }
   return "<p>"+esc(L(a.name))+" · "+esc(L(a.scope))+"</p><p class='muted'>"+(state.lang==="ko"?"궁금한 점을 편하게 물어보세요. 범위 밖 질문은 담당 에이전트로 넘겨드립니다.":"")+"</p>";

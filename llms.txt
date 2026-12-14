@@ -13,7 +13,7 @@ cs.aidodo.kr is the shared AI customer centre for ten AIDODO products (aidodo, a
 
 ## 1. 무엇을 하는가
 
-1. **한 창구 접수** — 어느 AIDODO 사이트에서 들어왔든(`?site=`) 그 프로젝트 전담 에이전트가 먼저 인사하고, 복합 질문은 통합 상담 매니저가 B2B · Pay 등 담당을 함께 조율합니다.
+1. **한 창구 접수** — 어느 AIDODO 사이트에서 들어왔든(`?site=`) 그 프로젝트 전담 에이전트가 먼저 인사하고, 복합 질문은 AIDODO 영업대표가 B2B · Pay 등 담당을 함께 조율합니다.
 2. **의도 분류** — 질문을 아홉 분류(가격 관심 · 견적 요청(영업기회) · 도입 의향 · 비교 검토 · 계약 의향 · 기술지원 · 고객 민원 · 해지 요청 · 기타 문의) 중 하나로 나눕니다.
 3. **접수·원장 기록** — 접수하면 내용과 지금까지의 상담 맥락이 담당자에게 전달되고, 접수번호가 발급되며, 같은 번호로 처리 상태를 조회할 수 있습니다.
 4. **예외 승인** — 민원 · 환불 · 해지 · 계약 · 예외 견적으로 분류된 건은 `needs_owner_approval`로 표시되어 클라우드 관리자 화면(https://cloud.aidodo.kr/admin/#cs)에서 대표 승인을 거칩니다.
@@ -25,7 +25,7 @@ English: One entry point for ten products; intent classified into nine categorie
 
 | 코드 | 사이트 | 역할 | 전담 에이전트 |
 |---|---|---|---|
-| `aidodo` | https://aidodo.kr/ | 대표 허브 — 열 플랫폼을 하나의 계정으로 | 01 통합 상담 매니저 · 02 회원관리 AI |
+| `aidodo` | https://aidodo.kr/ | 대표 허브 — 열 플랫폼을 하나의 계정으로 | 01 AIDODO 영업대표 · 02 회원관리 AI |
 | `axc` | https://axc.aidodo.kr/ | AX 경영진단 · 컨설팅 · 특강 | 03 AXC 상담 AI |
 | `cloud` | https://cloud.aidodo.kr/ | AX Cloud — 기업용 AI 직원 · 승인선(PPR) | 04 Cloud 상담 AI |
 | `bpo` | https://bpo.aidodo.kr/ | AI 아웃소싱 — 콜센터 · CS · 해외영업 · 수출입 · 재무 · 리서치 | 05 BPO 상담 AI |
@@ -44,7 +44,7 @@ English: Ten product codes (`?site=`), each with its own agent: aidodo (hub, man
 
 | # | 에이전트 | 담당 범위 |
 |---|---|---|
-| 01 | 통합 상담 매니저 | 고객 의도 파악 · 상담 배정 |
+| 01 | AIDODO 영업대표 | 10개 플랫폼 도입·제휴·견적 총괄 |
 | 02 | 회원관리 AI | 가입 · 로그인 · 계정 · 탈퇴 |
 | 03 | AXC 상담 AI | AX 진단 · 컨설팅 · 강의 |
 | 04 | Cloud 상담 AI | AI 직원 도입 · 기능 · 가격 · 기술지원 |
