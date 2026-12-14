@@ -1,6 +1,6 @@
-# cs.aidodo.kr — AIDODO 통합 AI 고객센터
+# cs.aidodo.kr — AIDODO 도리(Dori) AI 상담·접수 창구
 
-열 개 프로젝트(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`)의 문의를 한 창구에서 받는 AI 고객센터입니다.
+열 개 프로젝트(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`)의 문의를 한 창구에서 받는 AI 상담·접수 창구 **도리(Dori)**입니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 10대 플랫폼 통합 안내)가 맡고, 외부 AI 비서 연결 창구는 **도도(Dodo, api.aidodo.kr/mcp)**입니다.
 **일반 문의는 14개 에이전트가 1차 처리**하고, **민원·환불·해지·계약·예외 견적만 대표 최종 승인**으로 올립니다.
 
 - 라이브: https://cs.aidodo.kr/

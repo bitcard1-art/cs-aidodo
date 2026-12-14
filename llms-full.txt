@@ -1,7 +1,7 @@
-# AIDODO AI 고객센터 — 전체 안내 (llms-full.txt)
+# AIDODO 도리(Dori) — AI 상담·접수 창구 전체 안내 (llms-full.txt)
 
 > 이 파일은 https://cs.aidodo.kr/ 의 전체 설명입니다. 요약본은 https://cs.aidodo.kr/llms.txt 를 보세요.
-> cs.aidodo.kr은 주식회사 케이알시스(KRSYS Inc.)의 열 개 AIDODO 프로젝트 문의를 한 창구에서 받는 **통합 AI 고객센터**입니다. 14개 상담 에이전트가 1차 응대하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다. 접수는 실제 서버 원장에 저장되고 접수번호가 발급됩니다.
+> cs.aidodo.kr은 주식회사 케이알시스(KRSYS Inc.)의 열 개 AIDODO 프로젝트 문의를 한 창구에서 받는 **AI 상담·접수 창구, 도리(Dori)**입니다. 14개 상담 에이전트가 1차 응대하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다. 접수는 실제 서버 원장에 저장되고 접수번호가 발급됩니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 10대 플랫폼 통합 안내), 외부 AI 비서 연결 창구는 **도도(Dodo, https://api.aidodo.kr/mcp)**입니다.
 
 - canonical: https://cs.aidodo.kr/
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 우측 상단 언어 선택. 같은 페이지의 언어 버전입니다.
@@ -9,6 +9,19 @@
 - parent hub: https://aidodo.kr/
 - API: https://api.aidodo.kr/v1/cs/* (apiVersion 1.0.0)
 - last-updated: 2026-12-14
+
+## 0-1. 세 이름 — 고도리 · 도리 · 도도
+
+| 이름 | 역할 | 주소 |
+|---|---|---|
+| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 10대 플랫폼 통합 안내** (에이전트 01) | https://aidodo.kr/ |
+| **도리 (Dori)** | 사람의 **대화·접수 채널** — 이 사이트. 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
+| **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·문의 접수 | https://api.aidodo.kr/mcp |
+
+고도리는 대문에서 먼저 답하고, 그 대화와 접수는 도리로 남으며, AI 비서가 같은 내용을 조회·접수할 때는 도도를 씁니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
+
+English: GoDori is the front desk (AIDODO sales representative, guidance across all ten platforms, agent 01); Dori (this site, cs.aidodo.kr) is the human conversation and intake channel with receipt numbers; Dodo (api.aidodo.kr/mcp) is the MCP technical window for external AI assistants. All three quote only published prices, record requests as enquiries, and never confirm price, timing, contract or payment without a human reply.
+
 
 ## 1. 화면 구성
 
@@ -28,7 +41,7 @@
 
 | 코드 | 사이트 | 역할 | 전담 에이전트 |
 |---|---|---|---|
-| `aidodo` | https://aidodo.kr/ | 열 플랫폼을 하나의 계정으로 잇는 대표 허브 | 01 AIDODO 영업대표 · 02 회원관리 AI |
+| `aidodo` | https://aidodo.kr/ | 열 플랫폼을 하나의 계정으로 잇는 대표 허브 | 01 고도리 · 02 회원관리 AI |
 | `axc` | https://axc.aidodo.kr/ | AX 경영진단·컨설팅·특강 | 03 AXC 상담 AI |
 | `cloud` | https://cloud.aidodo.kr/ | 기업용 AI 직원·승인선(PPR)·통합 계정 | 04 Cloud 상담 AI |
 | `bpo` | https://bpo.aidodo.kr/ | 콜센터·CS·해외영업·수출입·재무·리서치 위탁 | 05 BPO 상담 AI |
@@ -45,7 +58,7 @@
 
 | # | 에이전트 | 담당 범위 | 자주 받는 질문(예) |
 |---|---|---|---|
-| 01 | AIDODO 영업대표 (manager) | 10개 플랫폼 도입·제휴·견적 총괄 | 우리 회사에 AI를 도입하고 싶어요 / 반복 업무를 대신 처리해 주세요 / 해외에 제품을 판매하고 싶어요 / 담당자와 상담하고 싶어요 |
+| 01 | 고도리 (manager · AIDODO 영업대표) | 10대 플랫폼 통합 안내 · 도입·제휴·견적 조율 | 우리 회사에 AI를 도입하고 싶어요 / 반복 업무를 대신 처리해 주세요 / 해외에 제품을 판매하고 싶어요 / 담당자와 상담하고 싶어요 |
 | 02 | 회원관리 AI (member) | 가입 · 로그인 · 계정 · 탈퇴 | 회원가입은 어떻게 하나요? / 로그인이 안 돼요 / 비밀번호를 잊어버렸어요 / 탈퇴하고 싶어요 |
 | 03 | AXC 상담 AI (axc) | AX 진단 · 컨설팅 · 강의 | AX 진단이 뭔가요? / 진단 비용은 얼마인가요? / 직원 교육·특강을 신청하고 싶어요 / 진단 후에는 어떻게 되나요? |
 | 04 | Cloud 상담 AI (cloud) | AI 직원 도입 · 기능 · 가격 · 기술지원 | AI 직원 가격이 얼마인가요? / 어떤 업무를 맡길 수 있나요? / BPO와 뭐가 다른가요? / 사용 중 오류가 있어요 |
