@@ -1,0 +1,159 @@
+{
+ "desktop": {
+  "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
+  "meta": {
+   "canonical": "https://cs.aidodo.kr/",
+   "hreflangs": [
+    "ko=https://cs.aidodo.kr/?lang=ko",
+    "en=https://cs.aidodo.kr/?lang=en",
+    "ja=https://cs.aidodo.kr/?lang=ja",
+    "vi=https://cs.aidodo.kr/?lang=vi",
+    "zh=https://cs.aidodo.kr/?lang=zh",
+    "x-default=https://cs.aidodo.kr/"
+   ],
+   "og": [
+    "og:type=website",
+    "og:site_name=AIDODO AI 고객센터",
+    "og:title=AIDODO AI 고객센터 — cs.aidodo.kr",
+    "og:description=열 개 AIDODO 프로젝트의 문의를 한 창구에서. 14개 상담 에이전트가 5개국어로 1차 응대하고, 민원·",
+    "og:url=https://cs.aidodo.kr/",
+    "og:locale=ko_KR",
+    "og:locale:alternate=en_US",
+    "og:locale:alternate=ja_JP",
+    "og:locale:alternate=vi_VN",
+    "og:locale:alternate=zh_CN"
+   ],
+   "jsonld": [
+    [
+     "Organization",
+     "WebSite"
+    ],
+    [
+     "FAQPage",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question"
+    ]
+   ],
+   "faqVisible": {
+    "h2": "자주 묻는 질문",
+    "questions": 8,
+    "answers": 9,
+    "height": 738,
+    "panelPad": "18px 20px"
+   },
+   "h1": 1
+  },
+  "overflow": {
+   "scrollW": 1440,
+   "innerW": 1440,
+   "bad": []
+  },
+  "faqText": "자주 묻는 질문\n\n상담 전에 가장 많이 확인하는 여덟 가지입니다. 아래 문의는 상담 화면에서 바로 물어보셔도 됩니다.\n\nAIDODO AI 고객센터는 무엇을 하나요?\n\n열 개 AIDODO 프로젝트(aidodo · axc · cloud · bpo · b2b · pro · showcase · kamf · pay · geo)의 문의를 한 창구에서 받습니다. 14개 상담 에이전트가 한국어 · 영어 · 일본어 · 베트남어 · 중국어로 1차 응대하고, 범위 밖 질문은 담당 에이전트로 넘깁니다.\n\n상담이 실제로 접수되나요?\n\n네. 이름/회사명 · 연락처 · 분류 · 내용 요약을 넣으시면 서버 원장에 저장되고 접수번호(CS-YYYYMMDD-NNNN)가 발급됩니다. 같은 번호로 처리 상태를 조회할 수 있습니다.\n\n어떤 문의가 대표 승인으로 올라가나요?\n\n민원 · 환불 · 해지 · 계약 · 예외 견적(할인·특가·면제 등)입니다. 그 밖의 안내형 문의는 AI가 1차 처리합니다.\n\n안내하는 가격은 확정 금",
+  "langs": {
+   "en": {
+    "lang": "en",
+    "agent": "Concierge manager"
+   },
+   "ja": {
+    "lang": "ja",
+    "agent": "統合コンシェルジュ"
+   },
+   "vi": {
+    "lang": "vi",
+    "agent": "Điều phối viên"
+   },
+   "zh": {
+    "lang": "zh",
+    "agent": "综合顾问"
+   }
+  }
+ },
+ "mobile": {
+  "title": "AIDODO AI 고객센터 — cs.aidodo.kr",
+  "meta": {
+   "canonical": "https://cs.aidodo.kr/",
+   "hreflangs": [
+    "ko=https://cs.aidodo.kr/?lang=ko",
+    "en=https://cs.aidodo.kr/?lang=en",
+    "ja=https://cs.aidodo.kr/?lang=ja",
+    "vi=https://cs.aidodo.kr/?lang=vi",
+    "zh=https://cs.aidodo.kr/?lang=zh",
+    "x-default=https://cs.aidodo.kr/"
+   ],
+   "og": [
+    "og:type=website",
+    "og:site_name=AIDODO AI 고객센터",
+    "og:title=AIDODO AI 고객센터 — cs.aidodo.kr",
+    "og:description=열 개 AIDODO 프로젝트의 문의를 한 창구에서. 14개 상담 에이전트가 5개국어로 1차 응대하고, 민원·",
+    "og:url=https://cs.aidodo.kr/",
+    "og:locale=ko_KR",
+    "og:locale:alternate=en_US",
+    "og:locale:alternate=ja_JP",
+    "og:locale:alternate=vi_VN",
+    "og:locale:alternate=zh_CN"
+   ],
+   "jsonld": [
+    [
+     "Organization",
+     "WebSite"
+    ],
+    [
+     "FAQPage",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question",
+     "Question"
+    ]
+   ],
+   "faqVisible": {
+    "h2": "자주 묻는 질문",
+    "questions": 8,
+    "answers": 9,
+    "height": 1231,
+    "panelPad": "18px 20px"
+   },
+   "h1": 1
+  },
+  "overflow": {
+   "scrollW": 390,
+   "innerW": 390,
+   "bad": []
+  },
+  "faqText": "자주 묻는 질문\n\n상담 전에 가장 많이 확인하는 여덟 가지입니다. 아래 문의는 상담 화면에서 바로 물어보셔도 됩니다.\n\nAIDODO AI 고객센터는 무엇을 하나요?\n\n열 개 AIDODO 프로젝트(aidodo · axc · cloud · bpo · b2b · pro · showcase · kamf · pay · geo)의 문의를 한 창구에서 받습니다. 14개 상담 에이전트가 한국어 · 영어 · 일본어 · 베트남어 · 중국어로 1차 응대하고, 범위 밖 질문은 담당 에이전트로 넘깁니다.\n\n상담이 실제로 접수되나요?\n\n네. 이름/회사명 · 연락처 · 분류 · 내용 요약을 넣으시면 서버 원장에 저장되고 접수번호(CS-YYYYMMDD-NNNN)가 발급됩니다. 같은 번호로 처리 상태를 조회할 수 있습니다.\n\n어떤 문의가 대표 승인으로 올라가나요?\n\n민원 · 환불 · 해지 · 계약 · 예외 견적(할인·특가·면제 등)입니다. 그 밖의 안내형 문의는 AI가 1차 처리합니다.\n\n안내하는 가격은 확정 금"
+ },
+ "console": [],
+ "pageerrors": [],
+ "net": [],
+ "files": {
+  "llms.txt": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "bytes": 14884
+  },
+  "llms-full.txt": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "bytes": 16628
+  },
+  "sitemap.xml": {
+   "status": 200,
+   "ctype": "application/xml",
+   "bytes": 1042
+  },
+  "robots.txt": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "bytes": 1146
+  }
+ }
+}
