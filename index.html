@@ -940,7 +940,7 @@ function greetingHtml(){
   var s = siteById(state.site);
   var a = agentMeta(state.agent);
   if (state.agent === "manager") {
-    var lead = state.lang==="ko" ? "안녕하세요. 고도리입니다. AIDODO 영업대표로 10대 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수 창구는 도리(Dori), 외부 AI 비서 연결은 기술 창구 도도(Dodo)입니다. "+L(s.greet)+" 하고 싶은 일을 편하게 말씀해 주세요."
+    var lead = state.lang==="ko" ? "안녕하세요. 고도리입니다. AIDODO 영업대표로 10대 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수 창구는 도리(Dori), 외부 AI 비서 연결은 기술 창구 도도(Dodo)입니다. "+L(s.greet)+" 편하게 말씀해 주세요."
       : state.lang==="en" ? "Hello, I'm GoDori, the AIDODO sales representative guiding and coordinating all ten platforms. Human enquiries come through Dori (cs.aidodo.kr); external AI assistants connect through the technical window Dodo (api.aidodo.kr/mcp). "+L(s.greet)+" Tell me what you'd like to do, in your own words."
       : state.lang==="ja" ? "こんにちは。ゴドリです。AIDODO 営業代表として10大プラットフォームの統合案内・調整を担当します。相談・受付は ドリ(Dori)、外部AIは技術窓口 ドド(Dodo)からつながります。"+L(s.greet)+" したいことを自由にお書きください。"
       : state.lang==="zh" ? "您好，我是 高多莉(GoDori)，担任 AIDODO 销售代表，负责 10 大平台的统一说明与协调。咨询受理渠道是 多莉(Dori)，外部 AI 通过技术窗口 多多(Dodo) 接入。"+L(s.greet)+" 请随意说明您想做的事。"
