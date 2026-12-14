@@ -129,7 +129,7 @@ with sync_playwright() as p:
     check("sample: 시범 샘플 고지", ("승인 전" in notice) or ("owner approves" in notice), notice)
     check("sample: GEO 5축", pg.locator("#axes .ax").count() == 5, pg.locator("#axes .ax").count())
     check("sample: 질문 3개", pg.locator("#quick .qbtn").count() == 3, pg.locator("#quick .qbtn").count())
-    check("sample: 연결도 4단", pg.locator("#flow .node").count() == 4, pg.locator("#flow .node").count())
+    check("sample: 혜택 4장", pg.locator("#benefits .bcard").count() == 4, pg.locator("#benefits .bcard").count())
     m = pg.evaluate(MEASURE)
     check("sample: 1440 넘침 0", m["pageOver"] == 0, m)
     pg.screenshot(path=f"{OUT}/10-sample-1440.png", full_page=True)
@@ -179,8 +179,8 @@ with sync_playwright() as p:
     pub_url = SAMPLE_BASE + "?name=전주시청&url=https://www.jeonju.go.kr&type=public&sector=공공·지방자치&geo=전북_전주&lang=ko"
     pg.goto(pub_url, wait_until="load")
     pg.wait_for_timeout(600)
-    dept = pg.inner_text("#flow")
-    check("sample: 공공 연결도(민원 담당 부서)", "민원" in dept, dept[:120])
+    dept = pg.inner_text("#benefits")
+    check("sample: 공공 혜택 카드(민원)", "민원" in dept, dept[:120])
     check("sample: 공공 질문 구성", "민원" in pg.inner_text("#quick"), pg.inner_text("#quick")[:120])
     pg.screenshot(path=f"{OUT}/15-sample-public-1440.png", full_page=True)
 
