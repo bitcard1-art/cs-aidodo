@@ -543,6 +543,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone3:"승인 전까지 이 샘플은 검색에 노출되지 않고 외부에 공개되지 않습니다.",
       mClose:"닫기",
       unitUnseen:"/ 100 · 미인식",
+      srcRate:"호출 잠시 제한", rateLvl:"잠시 후 다시",
+      rateDesc:"실측 엔진 호출이 잠시 몰려 지금은 점수를 받지 못했습니다. 1~2분 뒤 새로고침하면 표시되고, 한 번 측정한 샘플은 캐시로 바로 열립니다.",
       hookCorp:"AI가 우리 회사를 모르면 고객에게는 없는 회사와 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.",
       unseenLvlCorp:"AI 미인식 · 공개 정보 없음",
       unseenNoteCorp:"공개 홈페이지를 찾지 못해 16항목을 읽지 못했습니다. 홈페이지 주소를 넣으면 그 자리에서 실측합니다. 지금은 AI가 인용할 페이지가 없어 <b>0/100</b>입니다.",
@@ -601,6 +603,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         nbMine:"우리 매장",
         nbMoney:"{v} / 100",
         nbLoading:"같은 동네 매장을 불러오는 중입니다…",
+        nbBusy:"지금은 같은 동네 매장 데이터를 받지 못했습니다(실측 호출 한도). 1~2분 뒤 새로고침하면 비교가 표시됩니다.",
         nbEmpty:"같은 동네 매장 데이터를 불러오지 못했습니다. 주소에 지역(시·군·구)을 함께 넣고 다시 열면 비교가 표시됩니다.",
         nbTrophy:"🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세요!",
         nbAhead:"「{name}」({dong}) 매장이 {v}/100으로 우리 매장({mine}/100)보다 앞서 있습니다. 아직 사장님 동의·메뉴·영업시간·예약은 비어 있으니, 지금 등록하면 바로 따라잡고 앞설 수 있습니다.",
@@ -695,6 +698,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone3:"Until approval, this sample stays unindexed and is not public.",
       mClose:"Close",
       unitUnseen:"/ 100 · unseen",
+      srcRate:"Briefly limited", rateLvl:"Try again shortly",
+      rateDesc:"The measurement engine is briefly at its call limit, so no score came back. Refresh in a minute or two and it appears; a sample measured once opens straight from cache.",
       hookCorp:"If AI does not know your company, to customers it is a company that does not exist. Competitors are taking the AI recommendations first, right now.",
       unseenLvlCorp:"Unseen by AI · no public page",
       unseenNoteCorp:"No public website was found, so the sixteen items could not be read. Add the website address and it is measured on the spot. For now there is no page for AI to cite, so <b>0/100</b>.",
@@ -753,6 +758,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         nbMine:"Your store",
         nbMoney:"{v} / 100",
         nbLoading:"Loading stores in your neighbourhood…",
+        nbBusy:"Nearby store data could not be fetched right now (measurement call limit). Refresh in a minute or two and the comparison appears.",
         nbEmpty:"Could not load nearby stores. Open again with the district (city/county) in the address and the comparison appears.",
         nbTrophy:"🏆 First-mover chance in your neighbourhood — most stores in this area are still not connected to AI. Register first and take the No.1 recommendation spot for your neighbourhood!",
         nbAhead:"{name} ({dong}) is ahead of your store ({mine}/100) at {v}/100. Its owner consent, menu, hours and booking are still empty, so registering now lets you catch up and pass it.",
@@ -847,6 +853,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone3:"承認まではこのサンプルは検索に表示されず、外部に公開されません。",
       mClose:"閉じる",
       unitUnseen:"/ 100 · 未認識",
+      srcRate:"呼び出し制限中", rateLvl:"しばらくして再試行",
+      rateDesc:"実測エンジンの呼び出しが一時的に混み合い、いまはスコアを取得できませんでした。1〜2分後に再読み込みすると表示され、一度測定したサンプルはキャッシュからすぐ開きます。",
       hookCorp:"AIが御社を知らないと、お客様には存在しない会社と同じです。今、競合が先にAIのおすすめを取っています。",
       unseenLvlCorp:"AI未認識 · 公開情報なし",
       unseenNoteCorp:"公開ホームページが見つからず、16項目を読めませんでした。URLを入れるとその場で実測します。今はAIが引用できるページがなく<b>0/100</b>です。",
@@ -905,6 +913,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         nbMine:"当店",
         nbMoney:"{v} / 100",
         nbLoading:"近くの店舗を読み込み中…",
+        nbBusy:"いまは同じ地域の店舗データを取得できませんでした（実測の呼び出し制限）。1〜2分後に再読み込みすると比較が表示されます。",
         nbEmpty:"同じ地域の店舗データを取得できませんでした。地域（市・区）を入れて開き直すと比較が表示されます。",
         nbTrophy:"🏆 地元のAI検索を先取りするチャンス — この地域の店舗はまだほとんどAIにつながっていません。誰より先に登録して、地元のおすすめ第1号の座を確保しましょう！",
         nbAhead:"「{name}」（{dong}）は{v}/100で当店（{mine}/100）より先行しています。店主同意・メニュー・営業時間・予約はまだ空いているので、今登録すればすぐ追いつき追い越せます。",
@@ -999,6 +1008,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone3:"Trước khi duyệt, bản mẫu này không được lập chỉ mục và không công khai.",
       mClose:"Đóng",
       unitUnseen:"/ 100 · chưa nhận diện",
+      srcRate:"Tạm giới hạn gọi", rateLvl:"Thử lại sau ít phút",
+      rateDesc:"Công cụ đo đang tạm chạm giới hạn gọi nên chưa có điểm. Tải lại sau 1–2 phút sẽ hiển thị; mẫu đã đo một lần sẽ mở ngay từ bộ nhớ đệm.",
       hookCorp:"Nếu AI không biết công ty bạn, với khách hàng nó cũng như một công ty không tồn tại. Ngay lúc này đối thủ đang giành gợi ý của AI trước.",
       unseenLvlCorp:"AI chưa nhận diện · không có trang công khai",
       unseenNoteCorp:"Không tìm thấy website công khai nên chưa đọc được 16 mục. Nhập địa chỉ website để đo ngay tại chỗ. Hiện chưa có trang để AI trích dẫn nên là <b>0/100</b>.",
@@ -1057,6 +1068,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         nbMine:"Quán của bạn",
         nbMoney:"{v} / 100",
         nbLoading:"Đang tải các quán gần đây…",
+        nbBusy:"Hiện chưa lấy được dữ liệu quán cùng khu (giới hạn gọi đo). Tải lại sau 1–2 phút để xem so sánh.",
         nbEmpty:"Không tải được dữ liệu quán cùng khu. Mở lại kèm quận (thành phố/quận) để xem so sánh.",
         nbTrophy:"🏆 Cơ hội đi trước tại khu của bạn — phần lớn quán trong khu vực này vẫn chưa kết nối với AI. Đăng ký trước để giành vị trí gợi ý số 1 của khu!",
         nbAhead:"{name} ({dong}) đang dẫn trước quán của bạn ({mine}/100) với {v}/100. Đồng ý của chủ quán, thực đơn, giờ mở cửa và đặt bàn vẫn còn trống, nên đăng ký ngay sẽ đuổi kịp và vượt lên.",
@@ -1151,6 +1163,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone3:"审批前该样例不被检索收录，也不对外公开。",
       mClose:"关闭",
       unitUnseen:"/ 100 · 未被识别",
+      srcRate:"调用暂受限", rateLvl:"请稍后重试",
+      rateDesc:"实测引擎调用暂时拥挤，未能取得分数。1–2 分钟后刷新即可显示；已测量过的样例会直接从缓存打开。",
       hookCorp:"AI 不认识贵公司，在客户看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。",
       unseenLvlCorp:"AI 未识别 · 无公开信息",
       unseenNoteCorp:"未找到公开网站，无法读取 16 项。填入网站地址即可当场实测。目前没有可供 AI 引用的页面，因此为 <b>0/100</b>。",
@@ -1209,6 +1223,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         nbMine:"本店",
         nbMoney:"{v} / 100",
         nbLoading:"正在加载同区门店…",
+        nbBusy:"目前未能取得同区门店数据（实测调用受限）。1–2 分钟后刷新即可显示对比。",
         nbEmpty:"未能加载同区门店数据。带上地区（市/区）重新打开即可显示对比。",
         nbTrophy:"🏆 抢先占据本区 AI 搜索的机会——该地区多数门店尚未接入 AI。比他人先登记，抢先占住本区推荐第一号位置！",
         nbAhead:"「{name}」（{dong}）以 {v}/100 领先本店（{mine}/100）。其店主同意、菜单、营业时间与预订仍是空白，现在登记即可追上并反超。",
@@ -1427,8 +1442,20 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     }
     return GEO.monPromise;
   }
-  function geoCacheGet(h){ var c=GEO.cache[h]; return (c && (Date.now()-c.t) < 30*60*1000) ? c.v : null; }
-  function geoCacheSet(h,v){ GEO.cache[h] = {t:Date.now(), v:v}; return v; }
+  var GEO_TTL = 6*60*60*1000;
+  function ssGet(k){
+    try{ var raw=sessionStorage.getItem("ga:"+k); if(!raw) return null; var o=JSON.parse(raw);
+      return (o && (Date.now()-o.t) < GEO_TTL) ? o.v : null; }catch(e){ return null; }
+  }
+  function ssSet(k,v){ try{ sessionStorage.setItem("ga:"+k, JSON.stringify({t:Date.now(), v:v})); }catch(e){} }
+  function geoCacheGet(h){
+    var c=GEO.cache[h];
+    if(c && (Date.now()-c.t) < GEO_TTL) return c.v;
+    var s=ssGet(h);
+    if(s){ GEO.cache[h]={t:Date.now(), v:s}; return s; }
+    return null;
+  }
+  function geoCacheSet(h,v){ GEO.cache[h] = {t:Date.now(), v:v}; ssSet(h,v); return v; }
 
   /* 패밀리 사이트 — 자동 점검 결과(12항목 100점)를 그대로 표시 */
   function geoAuto(host){
@@ -1471,13 +1498,26 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   function readinessZeroItems(){
     return READINESS_KEYS.map(function(k){ return {key:k, got:0, max:READINESS_W[k], status:"fail"}; });
   }
-  function auditPost(body){
+  function auditPost(body, attempt){
+    attempt = attempt || 0;
     return fetch(GEO.api, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)})
       .then(function(r){
         return r.json().then(function(j){
-          if(!r.ok || !j || j.ok === false) throw new Error("audit "+((j&&j.error)||r.status));
+          if(!r.ok || !j || j.ok === false){
+            var e = new Error("audit "+((j&&j.error)||r.status));
+            e.code = r.status;
+            throw e;
+          }
           return j;
         });
+      })
+      .catch(function(e){
+        /* 호출 한도(429)는 잠깐 뒤 한 번만 더 시도한다 — 손님 화면에서 조용히 회복되도록. */
+        if(e && e.code===429 && attempt < 1){
+          return new Promise(function(res){ setTimeout(res, 1600); })
+            .then(function(){ return auditPost(body, attempt+1); });
+        }
+        throw e;
       });
   }
 
@@ -1568,7 +1608,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         });
         return geoCacheSet(key, {status:list.length ? "ok" : "empty", area:area, keyword:kw, list:list, at:j.at});
       })
-      .catch(function(){ return {status:"fail", area:area}; });
+      .catch(function(e){ return {status:(e&&e.code===429)?"rate":"fail", area:area}; });
   }
 
   function geoMeasure(){
@@ -1583,7 +1623,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       return geoLive(state.url, host).catch(function(){ return {status:"fail", host:host}; });
     }
     /* 홈페이지가 없어도 상호·지역이 있으면 등록부(공식 홈페이지·KAMF 매장)에서 실측한다. */
-    if(pretty(state.name).trim()) return geoByName().catch(function(){ return {status:"fail"}; });
+    if(pretty(state.name).trim()) return geoByName().catch(function(e){ return {status:(e&&e.code===429)?"rate":"fail"}; });
     return Promise.resolve({status:"nourl"});
   }
 
@@ -1697,13 +1737,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     var m = kind==="nourl" ? ["srcPending","noUrlDesc"]
           : kind==="unreachable" ? ["srcUnreach","unreachDesc"]
           : kind==="nosite" ? ["srcNoSite","noSiteDesc"]
+          : kind==="rate" ? ["srcRate","rateDesc"]
           : ["srcFail","failDesc"];
     geoText("?");
     el.scoreUnit.textContent = "/ 100 · " + t(m[0]);
     geoRingSet(0);
     el.ring.classList.add("is-wait");
     el.ring.classList.remove("is-low");
-    el.scoreLvl.textContent = t("pendingLvl");
+    el.scoreLvl.textContent = kind==="rate" ? t("rateLvl") : t("pendingLvl");
     setDesc(t(m[1]), false);
     el.geoSrc.className = "src wait";
     el.geoSrc.textContent = t(m[0]);
@@ -1805,7 +1846,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     list.forEach(function(n){ rows += nbRowHtml(n.name, n.dong || n.address || "", n.value, false); });
     var body;
     if(!NB.data){ body = '<p class="nb-msg plain">'+esc(t("nbLoading"))+'</p>'; }
-    else if(!list.length){ body = '<p class="nb-msg plain">'+esc(t("nbEmpty"))+'</p>'; }
+    else if(!list.length){
+      var note = (NB.data.status==="rate"||NB.data.status==="fail"||NB.data.status==="noarea") ? t("nbBusy") : t("nbEmpty");
+      body = '<p class="nb-msg plain">'+esc(note)+'</p>';
+    }
     else {
       var best = list.slice().sort(function(a,b){ return b.value-a.value; })[0];
       var ahead = list.filter(function(n){ return n.value > mine; });
