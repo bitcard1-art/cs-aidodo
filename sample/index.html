@@ -99,13 +99,21 @@ main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
 .score-txt{min-width:0}
 .score-txt .lvl{font-size:13px;font-weight:800;color:var(--accent-ink)}
 .score-txt p{font-size:12.5px;color:var(--muted);margin-top:4px}
-.axes{padding:6px 16px 12px;display:flex;flex-direction:column;gap:9px}
-.ax{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:1px 10px;font-size:12.5px}
-.ax .nm{font-weight:700;color:#2b3a57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ax .v{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-.ax .bar{grid-column:1 / -1;height:6px;background:#eaeff8;border-radius:999px;overflow:hidden}
-.ax .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0e9f8a,#4fd3ba)}
-.ax .bar i.low{background:linear-gradient(90deg,#d97706,#f0b44a)}
+.src{display:inline-block;margin-top:7px;font-size:10.8px;font-weight:800;color:#0b6b5d;background:#e6f7f2;
+  border:1px solid #bfe9df;border-radius:999px;padding:2px 9px;line-height:1.5;max-width:100%}
+.src.wait{color:#7a5a10;background:#fdf6e3;border-color:#eddfb3}
+.ring.is-wait{background:conic-gradient(#cfd9e8 0,#cfd9e8 100%)}
+.axes{padding:4px 16px 12px}
+.axgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+.axgrid .it{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11.5px;
+  border-bottom:1px dashed #eef2f9;padding:2px 0;min-width:0}
+.axgrid .it em{font-style:normal;font-weight:700;color:#43536f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.axgrid .it b{font-weight:800;font-size:11px;color:#0b8f7c;font-variant-numeric:tabular-nums;flex:none}
+.axgrid .it.fail em{color:#8a5a2b}
+.axgrid .it.fail b{color:#c2410c}
+.axgrid .it.part b{color:#b07a10}
+.axsum{font-size:11.5px;font-weight:800;color:#2b3a57;padding:6px 16px 0}
+@media (max-width:520px){.axgrid{grid-template-columns:1fr}}
 .geo-note{margin:0 16px 14px;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;
   padding:9px 11px;font-size:11.8px;color:#4a5876;line-height:1.55}
 .geo-foot{border-top:1px solid var(--line);padding:11px 16px;display:flex;align-items:center;
@@ -297,6 +305,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   <button type="button" data-preset="0">케이알시스</button>
   <button type="button" data-preset="1">코스메카코리아</button>
   <button type="button" data-preset="2">전주시청</button>
+  <button type="button" data-preset="3">AIDODO</button>
 </div>
 
 <main>
@@ -308,16 +317,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         <span class="aside" data-k="geoAside">AI 검색 준비도</span>
       </div>
       <div class="score-wrap">
-        <div class="ring" id="ring" style="--p:60"><div class="val"><b id="scoreVal">—</b><small data-k="scoreUnit">/ 100 예시</small></div></div>
+        <div class="ring is-wait" id="ring" style="--p:0"><div class="val"><b id="scoreVal">—</b><small id="scoreUnit" data-k="scoreUnit">/ 100 실측</small></div></div>
         <div class="score-txt">
           <div class="lvl" id="scoreLvl">—</div>
           <p id="scoreDesc"></p>
+          <span class="src wait" id="geoSrc">—</span>
         </div>
       </div>
       <div class="axes" id="axes"></div>
       <div class="geo-note" id="geoNote"></div>
       <div class="geo-foot">
-        <span class="lbl" data-k="geoFootL">실제 점수는 실측으로만 나옵니다</span>
+        <span class="lbl" data-k="geoFootL">실측 엔진 · geo.aidodo.kr</span>
         <a class="tlink" href="https://geo.aidodo.kr/" target="_blank" rel="noopener noreferrer" id="geoLink" data-k="geoLink">geo.aidodo.kr 실측 진단 ↗</a>
       </div>
     </section>
@@ -389,7 +399,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   var PRESETS = [
     { name:"케이알시스", url:"https://www.krsys.net", type:"corp", sector:"IT·AX 솔루션", geo:"경기 광명", lang:"ko" },
     { name:"코스메카코리아", url:"https://www.cosmecca.com", type:"corp", sector:"제조·화장품", geo:"충북 음성", lang:"ko" },
-    { name:"전주시청", url:"https://www.jeonju.go.kr", type:"public", sector:"공공·지방자치", geo:"전북 전주", lang:"ko" }
+    { name:"전주시청", url:"https://www.jeonju.go.kr", type:"public", sector:"공공·지방자치", geo:"전북 전주", lang:"ko" },
+    { name:"AIDODO", url:"https://aidodo.kr", type:"corp", sector:"AI 매장·고객센터", geo:"서울", lang:"ko" }
   ];
 
   /* ── 사전 ───────────────────────────────────── */
@@ -399,13 +410,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       h1lbl:"AI 고객센터 샘플", kindCorp:"기업", kindPublic:"공공기관",
       metaJoin:" · ", metaBasis:"공개 홈페이지 기준 자동 구성 · 실계약 아님",
       geoT:"GEO 진단 요약", geoAside:"AI 검색 준비도",
-      scoreUnit:"/ 100 예시",
-      lvlHigh:"준비도 양호 (예시)", lvlMid:"보완 여지 있음 (예시)", lvlLow:"개선 폭 큼 (예시)",
+      scoreUnit:"/ 100 실측",
+      lvlHigh:"준비도 양호", lvlMid:"보완 여지 있음", lvlLow:"개선 폭 큼",
       descHigh:"AI가 회사 정보를 인용할 수 있는 기본 구조가 갖춰진 편입니다. 남은 항목을 채우면 인용 가능성이 더 올라갑니다.",
       descMid:"일부 항목이 비어 있어 AI 검색에서 인용되기 어려운 구간이 있습니다. 아래 항목부터 채우는 것이 순서입니다.",
       descLow:"AI 크롤러·구조화 데이터가 거의 없어, 지금은 AI가 이 회사를 잘 모릅니다. 기본 구조부터 세우면 됩니다.",
-      axes:["AI 크롤러 허용(robots)","구조화 데이터(JSON-LD)","제목·메타·H1","llms.txt·사이트맵","FAQ·연락처·다국어"],
-      geoNote:"※ 표시된 수치는 화면 구성을 위한 <b>예시값</b>입니다. 실제 점수는 공개 홈페이지의 16개 항목을 실측해 산출하며, AI가 점수를 만들지 않습니다.",
+      axes:[],
+      measuringLvl:"실측 중…",
+      measuringDesc:"geo.aidodo.kr 실측 엔진이 공개 홈페이지를 직접 읽고 있습니다. 보통 3~5초 걸립니다.",
+      pendingLvl:"측정 대기",
+      noUrlDesc:"홈페이지 주소가 없어 실측하지 못했습니다. 주소를 넣고 다시 열면 실제 점수가 나옵니다.",
+      failDesc:"실측 엔진 응답을 받지 못했습니다. 잠시 뒤 다시 열거나 geo.aidodo.kr에서 직접 진단해 주세요.",
+      unreachDesc:"공개 페이지에 접속하지 못했습니다. 도메인 철자를 확인하거나 geo.aidodo.kr에서 직접 진단해 주세요.",
+      srcAuto:"실측 결과 · 자동 점검 {at}",
+      srcLive:"실측 결과 · {at} 방금 측정",
+      srcMeasuring:"실측 준비 · 읽는 중",
+      srcPending:"실측 준비",
+      srcFail:"실측 응답 없음",
+      srcUnreach:"접속 확인 필요",
+      gradePfx:"{g}등급",
+      itemPass:"{n}개 항목 중 {p}개 통과",
+      geoNotePending:"※ 점수는 실측으로만 표시합니다. 측정 결과가 없어 숫자를 비워 두었습니다.",
+      geoNoteAuto:"※ <b>실측값</b>입니다. geo.aidodo.kr 자동 점검이 {at}에 「{host}」 공개 페이지를 읽어 {n}개 항목으로 계산한 결과이며, 화면에서 숫자를 만들지 않습니다.",
+      geoNoteLive:"※ <b>실측값</b>입니다. geo.aidodo.kr 진단 엔진이 {at}에 「{host}」 공개 페이지를 직접 읽어 {n}개 항목으로 계산했습니다. 읽지 못한 항목은 0점으로 남깁니다.",
       geoFootL:"실제 점수는 실측으로만 나옵니다", geoLink:"geo.aidodo.kr 실측 진단 ↗",
       chatT:"AI 고객센터 시범 응대", chatStatus:"시범 응대 중 · 실제 접수 아님", chatLive:"DEMO",
       chatAgentName:"{name} AI 상담 매니저",
@@ -447,13 +474,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       h1lbl:"AI Customer Centre — Sample", kindCorp:"Company", kindPublic:"Public agency",
       metaJoin:" · ", metaBasis:"Built from the public website · not a contract",
       geoT:"GEO readiness summary", geoAside:"AI search readiness",
-      scoreUnit:"/ 100 sample",
-      lvlHigh:"Reasonably ready (sample)", lvlMid:"Room to improve (sample)", lvlLow:"Large gap (sample)",
+      scoreUnit:"/ 100 measured",
+      lvlHigh:"Reasonably ready", lvlMid:"Room to improve", lvlLow:"Large gap",
       descHigh:"The basics an AI needs to cite your company are mostly in place. Filling the remaining items raises the chance of being quoted.",
       descMid:"Some items are missing, so an AI search engine finds it hard to quote the site. Start with the items below.",
       descLow:"There is almost no crawler access or structured data, so AI systems barely know this company today. Start from the basics.",
-      axes:["Crawler access (robots)","Structured data (JSON-LD)","Title · meta · H1","llms.txt · sitemap","FAQ · contact · languages"],
-      geoNote:"※ The numbers shown are <b>sample values</b> for layout only. The real score is measured on 16 items of the public website — the AI does not invent a score.",
+      axes:[],
+      measuringLvl:"Measuring…",
+      measuringDesc:"The geo.aidodo.kr engine is reading the public site now. This usually takes 3–5 seconds.",
+      pendingLvl:"Awaiting measurement",
+      noUrlDesc:"No website address was given, so there is nothing to measure. Add the address and open this page again for a real score.",
+      failDesc:"No response from the measurement engine. Try again shortly, or run the audit at geo.aidodo.kr.",
+      unreachDesc:"The public page could not be reached. Check the domain spelling, or run the audit at geo.aidodo.kr.",
+      srcAuto:"Measured · automatic scan {at}",
+      srcLive:"Measured · {at}, just now",
+      srcMeasuring:"Preparing · reading",
+      srcPending:"Ready to measure",
+      srcFail:"No measurement response",
+      srcUnreach:"Check the domain",
+      gradePfx:"Grade {g}",
+      itemPass:"{p} of {n} items passed",
+      geoNotePending:"※ Scores appear only from measurement. With no measurement yet, the number is left blank.",
+      geoNoteAuto:"※ These are <b>measured values</b>. The geo.aidodo.kr automatic scan read the public site “{host}” at {at} and scored {n} items. No number here is invented.",
+      geoNoteLive:"※ These are <b>measured values</b>. The geo.aidodo.kr audit engine read “{host}” at {at} and scored {n} items. Items it could not read stay at zero.",
       geoFootL:"A real score only comes from measurement", geoLink:"Measure at geo.aidodo.kr ↗",
       chatT:"AI customer centre — trial response", chatStatus:"Trial mode · nothing is actually filed", chatLive:"DEMO",
       chatAgentName:"{name} AI service manager",
@@ -495,13 +538,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       h1lbl:"AIカスタマーセンター サンプル", kindCorp:"企業", kindPublic:"公共機関",
       metaJoin:" · ", metaBasis:"公開ホームページをもとに自動構成 · 正式契約ではありません",
       geoT:"GEO診断サマリー", geoAside:"AI検索準備度",
-      scoreUnit:"/ 100 例",
-      lvlHigh:"準備は良好（例）", lvlMid:"補完の余地あり（例）", lvlLow:"改善幅が大きい（例）",
+      scoreUnit:"/ 100 実測",
+      lvlHigh:"準備は良好", lvlMid:"補完の余地あり", lvlLow:"改善幅が大きい",
       descHigh:"AIが企業情報を引用できる基本構造はほぼ整っています。残りの項目を埋めると引用されやすくなります。",
       descMid:"一部の項目が欠けており、AI検索で引用されにくい部分があります。下の項目から埋めるのが順序です。",
       descLow:"クローラー許可と構造化データがほとんどなく、現状AIはこの企業をあまり認識していません。基本から整えます。",
-      axes:["クローラー許可(robots)","構造化データ(JSON-LD)","タイトル・メタ・H1","llms.txt・サイトマップ","FAQ・連絡先・多言語"],
-      geoNote:"※ 表示されている数値は画面構成用の<b>例示値</b>です。実際のスコアは公開ホームページの16項目を実測して算出し、AIがスコアを作ることはありません。",
+      axes:[],
+      measuringLvl:"実測中…",
+      measuringDesc:"geo.aidodo.kr の実測エンジンが公開サイトを読み込んでいます。通常3〜5秒です。",
+      pendingLvl:"測定待ち",
+      noUrlDesc:"ホームページのURLがないため実測できません。URLを入れて開き直すと実測スコアが出ます。",
+      failDesc:"実測エンジンから応答がありません。しばらくしてから再度開くか、geo.aidodo.kr で直接診断してください。",
+      unreachDesc:"公開ページに接続できませんでした。ドメインの綴りを確認するか、geo.aidodo.kr で直接診断してください。",
+      srcAuto:"実測結果 · 自動点検 {at}",
+      srcLive:"実測結果 · {at} ただいま測定",
+      srcMeasuring:"実測準備 · 読み込み中",
+      srcPending:"実測準備",
+      srcFail:"実測応答なし",
+      srcUnreach:"接続の確認が必要",
+      gradePfx:"{g}評価",
+      itemPass:"{n}項目中{p}項目合格",
+      geoNotePending:"※ スコアは実測のみ表示します。測定結果がないため数値は空けています。",
+      geoNoteAuto:"※ <b>実測値</b>です。geo.aidodo.kr の自動点検が {at} に「{host}」の公開ページを読み、{n}項目で算出しました。画面で数値を作ることはありません。",
+      geoNoteLive:"※ <b>実測値</b>です。geo.aidodo.kr の診断エンジンが {at} に「{host}」を直接読み、{n}項目で算出しました。読めなかった項目は0点のままです。",
       geoFootL:"実際のスコアは実測でのみ出ます", geoLink:"geo.aidodo.kr で実測診断 ↗",
       chatT:"AIカスタマーセンター 試験対応", chatStatus:"試験対応中 · 実際の受付ではありません", chatLive:"DEMO",
       chatAgentName:"{name} AI担当マネージャー",
@@ -543,13 +602,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       h1lbl:"Trung tâm CSKH AI — Bản mẫu", kindCorp:"Doanh nghiệp", kindPublic:"Cơ quan công quyền",
       metaJoin:" · ", metaBasis:"Dựng tự động từ website công khai · không phải hợp đồng",
       geoT:"Tóm tắt chẩn đoán GEO", geoAside:"Mức sẵn sàng cho tìm kiếm AI",
-      scoreUnit:"/ 100 ví dụ",
-      lvlHigh:"Khá sẵn sàng (ví dụ)", lvlMid:"Còn chỗ cải thiện (ví dụ)", lvlLow:"Cần cải thiện nhiều (ví dụ)",
+      scoreUnit:"/ 100 đo thực tế",
+      lvlHigh:"Mức sẵn sàng tốt", lvlMid:"Còn chỗ cải thiện", lvlLow:"Cần cải thiện nhiều",
       descHigh:"Cấu trúc cơ bản để AI trích dẫn thông tin doanh nghiệp đã khá đầy đủ. Bổ sung các mục còn lại sẽ tăng khả năng được trích dẫn.",
       descMid:"Một số mục còn thiếu nên AI khó trích dẫn. Nên bắt đầu từ các mục bên dưới.",
       descLow:"Gần như chưa có quyền truy cập cho bot và dữ liệu có cấu trúc, nên hiện AI biết rất ít về doanh nghiệp này. Cần dựng từ nền tảng.",
-      axes:["Cho phép bot (robots)","Dữ liệu có cấu trúc (JSON-LD)","Tiêu đề · meta · H1","llms.txt · sitemap","FAQ · liên hệ · đa ngôn ngữ"],
-      geoNote:"※ Các con số hiển thị là <b>giá trị ví dụ</b> để dựng giao diện. Điểm thực tế được đo trên 16 mục của website công khai — AI không tự tạo điểm.",
+      axes:[],
+      measuringLvl:"Đang đo…",
+      measuringDesc:"Công cụ đo của geo.aidodo.kr đang đọc trang công khai. Thường mất 3–5 giây.",
+      pendingLvl:"Chờ đo",
+      noUrlDesc:"Chưa có địa chỉ website nên chưa đo được. Nhập địa chỉ rồi mở lại để có điểm thực tế.",
+      failDesc:"Không nhận được phản hồi từ công cụ đo. Hãy thử lại sau hoặc đo trực tiếp tại geo.aidodo.kr.",
+      unreachDesc:"Không truy cập được trang công khai. Hãy kiểm tra lại tên miền hoặc đo trực tiếp tại geo.aidodo.kr.",
+      srcAuto:"Kết quả đo · quét tự động {at}",
+      srcLive:"Kết quả đo · {at}, vừa đo",
+      srcMeasuring:"Sẵn sàng · đang đọc",
+      srcPending:"Sẵn sàng đo",
+      srcFail:"Không có phản hồi đo",
+      srcUnreach:"Cần kiểm tra tên miền",
+      gradePfx:"Hạng {g}",
+      itemPass:"Đạt {p}/{n} mục",
+      geoNotePending:"※ Điểm chỉ hiển thị khi đã đo. Chưa có kết quả nên ô số để trống.",
+      geoNoteAuto:"※ Đây là <b>giá trị đo thực tế</b>. Bản quét tự động của geo.aidodo.kr đã đọc trang công khai “{host}” lúc {at} và chấm {n} mục. Không có con số nào được tạo trên màn hình.",
+      geoNoteLive:"※ Đây là <b>giá trị đo thực tế</b>. Công cụ đo của geo.aidodo.kr đã đọc “{host}” lúc {at} và chấm {n} mục. Mục không đọc được vẫn 0 điểm.",
       geoFootL:"Điểm thực chỉ có từ đo lường", geoLink:"Đo thực tế tại geo.aidodo.kr ↗",
       chatT:"Trung tâm CSKH AI — phản hồi thử", chatStatus:"Đang phản hồi thử · chưa tiếp nhận thật", chatLive:"DEMO",
       chatAgentName:"Quản lý CSKH AI của {name}",
@@ -591,13 +666,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       h1lbl:"AI 客服中心 样例", kindCorp:"企业", kindPublic:"公共机构",
       metaJoin:" · ", metaBasis:"依据公开网站自动生成 · 非正式合同",
       geoT:"GEO 诊断摘要", geoAside:"AI 搜索准备度",
-      scoreUnit:"/ 100 示例",
-      lvlHigh:"准备度良好（示例）", lvlMid:"仍有改进空间（示例）", lvlLow:"差距较大（示例）",
+      scoreUnit:"/ 100 实测",
+      lvlHigh:"准备度良好", lvlMid:"仍有补强空间", lvlLow:"改善空间较大",
       descHigh:"AI 引用企业信息所需的基本结构已大体具备。补齐剩余项可进一步提高被引用的可能。",
       descMid:"部分项目缺失，AI 搜索难以引用。建议先补齐下列项目。",
       descLow:"几乎没有爬虫许可和结构化数据，目前 AI 对这家企业了解很少。需从基础结构做起。",
-      axes:["爬虫许可(robots)","结构化数据(JSON-LD)","标题·描述·H1","llms.txt·站点地图","FAQ·联系方式·多语言"],
-      geoNote:"※ 显示的数值仅用于界面演示，为<b>示例值</b>。真实分数通过对公开网站 16 个项目实测得出，AI 不会自行编造分数。",
+      axes:[],
+      measuringLvl:"实测中…",
+      measuringDesc:"geo.aidodo.kr 实测引擎正在读取公开网站，通常需要 3–5 秒。",
+      pendingLvl:"等待实测",
+      noUrlDesc:"没有网站地址，无法实测。填入地址后重新打开即可看到真实分数。",
+      failDesc:"未收到实测引擎响应。请稍后重试，或直接在 geo.aidodo.kr 诊断。",
+      unreachDesc:"无法访问公开页面。请检查域名拼写，或直接在 geo.aidodo.kr 诊断。",
+      srcAuto:"实测结果 · 自动扫描 {at}",
+      srcLive:"实测结果 · {at} 刚刚测量",
+      srcMeasuring:"实测准备 · 读取中",
+      srcPending:"实测准备",
+      srcFail:"无实测响应",
+      srcUnreach:"需确认域名",
+      gradePfx:"{g} 级",
+      itemPass:"{n} 项中通过 {p} 项",
+      geoNotePending:"※ 分数只来自实测。尚无测量结果，因此留空。",
+      geoNoteAuto:"※ 以上为<b>实测值</b>。geo.aidodo.kr 自动扫描于 {at} 读取公开网站「{host}」，按 {n} 个项目计算。画面不会编造数字。",
+      geoNoteLive:"※ 以上为<b>实测值</b>。geo.aidodo.kr 诊断引擎于 {at} 直接读取「{host}」，按 {n} 个项目计算；读不到的项目保持 0 分。",
       geoFootL:"真实分数只能来自实测", geoLink:"在 geo.aidodo.kr 实测诊断 ↗",
       chatT:"AI 客服中心 试用应答", chatStatus:"试用应答中 · 非真实受理", chatLive:"DEMO",
       chatAgentName:"{name} AI 客服经理",
@@ -773,24 +864,106 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   // 주소에서는 공백을 _ 로 넘긴다 — 화면에서는 다시 공백으로 읽히게 보여 준다.
   function pretty(v){ return String(v||"").replace(/_/g," "); }
 
-  /* ── GEO 예시값(도메인 시드 기반 · 예시임을 화면에 명시) ── */
-  function seed(str){
-    var h=2166136261;
-    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
-    return (h>>>0);
+  /* ── GEO 실측 ─────────────────────────────────────────────────────
+     · AIDODO 패밀리 10개 사이트: geo.aidodo.kr 자동 점검 결과(data/geo-monitor.json · 매일 06:00 KST)
+     · 그 밖의 도메인: geo.aidodo.kr 진단 엔진(api.aidodo.kr/v1/geo/audit)이 공개 페이지를 직접 읽어 16항목 실측
+     · 읽지 못한 항목은 0점으로 남기고, 점수를 지어내지 않는다. */
+  var GEO = {
+    mon:"https://geo.aidodo.kr/data/geo-monitor.json",
+    api:"https://api.aidodo.kr/v1/geo/audit",
+    family:{"aidodo.kr":"aidodo","pro.aidodo.kr":"pro","b2b.aidodo.kr":"b2b","bpo.aidodo.kr":"bpo","kamf.aidodo.kr":"kamf","cs.aidodo.kr":"cs","cloud.aidodo.kr":"cloud","pay.aidodo.kr":"pay","showcase.aidodo.kr":"showcase","geo.aidodo.kr":"geo"},
+    labels:{
+      robots:{ko:"robots.txt",en:"robots.txt",ja:"robots.txt",vi:"robots.txt",zh:"robots.txt"},
+      crawler:{ko:"AI 크롤러 허용",en:"AI crawlers",ja:"AIクローラー許可",vi:"Bot AI được phép",zh:"允许 AI 爬虫"},
+      ai_crawlers:{ko:"AI 크롤러 허용",en:"AI crawlers",ja:"AIクローラー許可",vi:"Bot AI được phép",zh:"允许 AI 爬虫"},
+      sitemap:{ko:"sitemap.xml",en:"sitemap.xml",ja:"sitemap.xml",vi:"sitemap.xml",zh:"sitemap.xml"},
+      llms:{ko:"llms.txt",en:"llms.txt",ja:"llms.txt",vi:"llms.txt",zh:"llms.txt"},
+      llms_full:{ko:"llms-full.txt",en:"llms-full.txt",ja:"llms-full.txt",vi:"llms-full.txt",zh:"llms-full.txt"},
+      jsonld:{ko:"JSON-LD 구조화",en:"JSON-LD data",ja:"JSON-LD構造化",vi:"Dữ liệu JSON-LD",zh:"JSON-LD 结构化"},
+      jsonld_entity:{ko:"구조화(조직)",en:"Entity data",ja:"構造化（組織）",vi:"Dữ liệu tổ chức",zh:"结构化（组织）"},
+      faq:{ko:"FAQ 구조화",en:"FAQ data",ja:"FAQ構造化",vi:"Dữ liệu FAQ",zh:"FAQ 结构化"},
+      jsonld_faq:{ko:"FAQ 구조화",en:"FAQ data",ja:"FAQ構造化",vi:"Dữ liệu FAQ",zh:"FAQ 结构化"},
+      meta:{ko:"제목·설명·OG",en:"Title · desc · OG",ja:"タイトル・説明・OG",vi:"Tiêu đề · mô tả · OG",zh:"标题 · 描述 · OG"},
+      og:{ko:"공유 미리보기",en:"Open Graph",ja:"OGP",vi:"Open Graph",zh:"Open Graph"},
+      title:{ko:"페이지 제목",en:"Page title",ja:"ページタイトル",vi:"Tiêu đề trang",zh:"页面标题"},
+      description:{ko:"메타 설명",en:"Meta description",ja:"メタ説明",vi:"Mô tả meta",zh:"元描述"},
+      h1:{ko:"대표 제목(H1)",en:"H1 heading",ja:"H1見出し",vi:"Tiêu đề H1",zh:"H1 标题"},
+      canonical:{ko:"canonical",en:"canonical",ja:"canonical",vi:"canonical",zh:"canonical"},
+      body:{ko:"본문 정보량",en:"Body content",ja:"本文情報量",vi:"Lượng nội dung",zh:"正文信息量"},
+      contact:{ko:"연락처·주소",en:"Contact details",ja:"連絡先・住所",vi:"Liên hệ · địa chỉ",zh:"联系方式 · 地址"},
+      lang:{ko:"언어 선언",en:"Language tag",ja:"言語宣言",vi:"Khai báo ngôn ngữ",zh:"语言声明"},
+      hreflang:{ko:"다국어 hreflang",en:"hreflang",ja:"hreflang",vi:"hreflang",zh:"hreflang"}
+    },
+    cache:{}, monPromise:null
+  };
+  var geoTick = 0;
+
+  function geoLabel(k){
+    var L = GEO.labels[k];
+    return L ? (L[state.lang] || L.ko) : k;
   }
-  var AXW=[25,20,20,15,20];
-  function geoValues(){
-    var base = seed((hostOf(state.url)||state.name)+"|"+skey);
-    var vals=[];
-    for(var i=0;i<5;i++){
-      var r=((base>>>(i*5))%100);
-      var v=Math.round(34 + r*0.52);        // 34~86
-      vals.push(Math.max(18,Math.min(88,v)));
+  function geoWhen(iso){
+    if(!iso) return "—";
+    try{
+      var d = new Date(iso);
+      if(isNaN(d.getTime())) return String(iso);
+      var p = function(n){ return n<10 ? "0"+n : ""+n; };
+      return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+    }catch(e){ return String(iso); }
+  }
+  function geoMon(){
+    if(!GEO.monPromise){
+      GEO.monPromise = fetch(GEO.mon+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+        if(!r.ok) throw new Error("monitor "+r.status);
+        return r.json();
+      });
     }
-    var total=0; for(var j=0;j<5;j++) total += vals[j]*AXW[j];
-    total = Math.round(total/100);
-    return {vals:vals,total:total};
+    return GEO.monPromise;
+  }
+  function geoCacheGet(h){ var c=GEO.cache[h]; return (c && (Date.now()-c.t) < 30*60*1000) ? c.v : null; }
+  function geoCacheSet(h,v){ GEO.cache[h] = {t:Date.now(), v:v}; return v; }
+
+  /* 패밀리 사이트 — 자동 점검 결과(12항목 100점)를 그대로 표시 */
+  function geoAuto(host){
+    return geoMon().then(function(d){
+      var s = (d.sites||[]).filter(function(x){ return x.host === host; })[0];
+      if(!s) throw new Error("no site");
+      return geoCacheSet(host, {status:"ok", src:"auto", at:d.generated_at, host:host, score:s.score, grade:s.grade,
+        items:(s.items||[]).map(function(i){ return {key:i.key, got:i.got, max:i.weight, status:i.status}; })});
+    });
+  }
+
+  /* 그 밖의 도메인 — 진단 엔진이 서버에서 직접 읽어 16항목 실측 */
+  function geoLive(url, host){
+    return fetch(GEO.api, {method:"POST", headers:{"content-type":"application/json"},
+      body:JSON.stringify({url_or_name:url, business_type:"company", lang:state.lang})})
+      .then(function(r){
+        return r.json().then(function(j){
+          if(!r.ok || !j || j.ok === false) throw new Error("audit "+((j&&j.error)||r.status));
+          return j;
+        });
+      })
+      .then(function(j){
+        if(j.site && j.site.reachable === false) return {status:"unreachable", host:host};
+        var sc = j.score || {};
+        var items = (sc.breakdown||[]).map(function(b){ return {key:b.key, got:b.points, max:b.max, status:b.status}; });
+        if(!items.length) throw new Error("audit empty");
+        return geoCacheSet(host, {status:"ok", src:"live", at:j.at || new Date().toISOString(),
+          host:(j.site && j.site.url ? hostOf(j.site.url) : host) || host,
+          score:sc.value, grade:sc.grade, items:items});
+      });
+  }
+
+  function geoMeasure(){
+    var host = hostOf(state.url);
+    if(!host) return Promise.resolve({status:"nourl"});
+    var hit = geoCacheGet(host);
+    if(hit) return Promise.resolve(hit);
+    if(GEO.family[host]){
+      return geoAuto(host).catch(function(){ return geoLive(state.url, host); })
+        .catch(function(){ return {status:"fail", host:host}; });
+    }
+    return geoLive(state.url, host).catch(function(){ return {status:"fail", host:host}; });
   }
 
   /* ── 렌더 ───────────────────────────────────── */
@@ -803,6 +976,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     demo:document.getElementById("demoNotice"),
     ring:document.getElementById("ring"),
     scoreVal:document.getElementById("scoreVal"),
+    scoreUnit:document.getElementById("scoreUnit"),
+    geoSrc:document.getElementById("geoSrc"),
     scoreLvl:document.getElementById("scoreLvl"),
     scoreDesc:document.getElementById("scoreDesc"),
     axes:document.getElementById("axes"),
@@ -837,20 +1012,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.host.textContent = state.url ? displayUrl(state.url) + " ↗" : "";
     if(state.url){ el.host.setAttribute("href", state.url); el.host.setAttribute("target","_blank"); }
     else { el.host.removeAttribute("href"); el.host.removeAttribute("target"); }
-    var gv = geoValues();
-    el.scoreVal.textContent = gv.total;
-    el.ring.style.setProperty("--p", gv.total);
-    var lvl = gv.total>=72 ? ["lvlHigh","descHigh"] : gv.total>=52 ? ["lvlMid","descMid"] : ["lvlLow","descLow"];
-    el.scoreLvl.textContent = t(lvl[0]);
-    el.scoreDesc.textContent = t(lvl[1]);
-    var axn = T[state.lang].axes || T.ko.axes;
-    el.axes.innerHTML = axn.map(function(nm,i){
-      var v=gv.vals[i], low=v<50?" low":"";
-      return '<div class="ax"><span class="nm">'+esc(nm)+'</span><span class="v">'+v+'</span>'+
-        '<span class="bar"><i class="'+low.trim()+'" style="width:'+v+'%"></i></span></div>';
-    }).join("");
-    el.geoNote.innerHTML = t("geoNote");
-    el.geoLink.textContent = t("geoLink");
+    renderGeo();
     el.chatAva.textContent = "AI";
     el.chatWho.textContent = t("chatAgentName",{name:pretty(state.name)});
     el.chatInput.placeholder = t("inputPh");
@@ -859,6 +1021,71 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.lang.value = state.lang;
     renderFlow();
     renderChat(true);
+  }
+
+  /* ── GEO 카드 렌더(실측값) ─────────────────────── */
+  function geoRingSet(v){
+    el.ring.style.setProperty("--p", Math.max(0,Math.min(100,Number(v)||0)));
+  }
+  function renderGeoLoading(){
+    el.scoreUnit.textContent = t("scoreUnit");
+    el.scoreVal.textContent = "—";
+    geoRingSet(0);
+    el.ring.classList.add("is-wait");
+    el.scoreLvl.textContent = t("measuringLvl");
+    el.scoreDesc.textContent = t("measuringDesc");
+    el.geoSrc.className = "src wait";
+    el.geoSrc.textContent = t("srcMeasuring");
+    el.axes.innerHTML = "";
+    el.geoNote.innerHTML = t("geoNotePending");
+    el.geoLink.textContent = t("geoLink");
+  }
+  function renderGeoPending(kind){
+    el.scoreUnit.textContent = t("scoreUnit");
+    el.scoreVal.textContent = "—";
+    geoRingSet(0);
+    el.ring.classList.add("is-wait");
+    el.scoreLvl.textContent = t("pendingLvl");
+    el.scoreDesc.textContent = t(kind==="nourl" ? "noUrlDesc" : kind==="unreachable" ? "unreachDesc" : "failDesc");
+    el.geoSrc.className = "src wait";
+    el.geoSrc.textContent = t(kind==="nourl" ? "srcPending" : kind==="unreachable" ? "srcUnreach" : "srcFail");
+    el.axes.innerHTML = "";
+    el.geoNote.innerHTML = t("geoNotePending");
+    el.geoLink.textContent = t("geoLink");
+  }
+  function renderGeoResult(v){
+    var lvl = v.score>=85 ? ["lvlHigh","descHigh"] : v.score>=65 ? ["lvlMid","descMid"] : ["lvlLow","descLow"];
+    var pass = 0;
+    var rows = (v.items||[]).map(function(it){
+      if(it.status==="pass") pass++;
+      var cls = it.status==="pass" ? "ok" : it.status==="partial" ? "part" : "fail";
+      var nm = geoLabel(it.key);
+      return '<span class="it '+cls+'"><em title="'+esc(nm)+'">'+esc(nm)+'</em><b>'+it.got+'/'+it.max+'</b></span>';
+    }).join("");
+    el.scoreUnit.textContent = t("scoreUnit");
+    el.scoreVal.textContent = v.score;
+    geoRingSet(v.score);
+    el.ring.classList.remove("is-wait");
+    el.scoreLvl.textContent = t("gradePfx",{g:v.grade}) + " · " + t(lvl[0]);
+    el.scoreDesc.textContent = t(lvl[1]);
+    el.geoSrc.className = "src";
+    el.geoSrc.textContent = t(v.src==="auto" ? "srcAuto" : "srcLive", {at:geoWhen(v.at)});
+    el.axes.innerHTML = '<div class="axgrid">'+rows+'</div>'+
+      '<p class="axsum">'+esc(t("itemPass",{p:pass,n:(v.items||[]).length}))+'</p>';
+    el.geoNote.innerHTML = t(v.src==="auto" ? "geoNoteAuto" : "geoNoteLive",
+      {host:esc(v.host||""), at:esc(geoWhen(v.at)), n:(v.items||[]).length});
+    el.geoLink.textContent = t("geoLink");
+  }
+  function renderGeo(){
+    var tick = ++geoTick;
+    renderGeoLoading();
+    geoMeasure().then(function(v){
+      if(tick !== geoTick) return;
+      if(v && v.status==="ok") renderGeoResult(v);
+      else renderGeoPending(v ? v.status : "fail");
+    }, function(){
+      if(tick === geoTick) renderGeoPending("fail");
+    });
   }
 
   function renderFlow(){
