@@ -79,7 +79,9 @@ header.top{background:linear-gradient(120deg,#0f1e40,#17305c 55%,#0d2a45);color:
 
 /* ── layout ───────────────────────────────────── */
 main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
-.grid-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.grid-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:stretch}
+.grid-top > .panel{display:flex;flex-direction:column;min-width:0}
+.grid-top > .panel > .chat-log{flex:1 1 auto}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .p-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px 12px;
   align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface)}
@@ -104,6 +106,10 @@ main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
   border:1px solid #bfe9df;border-radius:999px;padding:2px 9px;line-height:1.5;max-width:100%}
 .src.wait{color:#7a5a10;background:#fdf6e3;border-color:#eddfb3}
 .ring.is-wait{background:conic-gradient(#cfd9e8 0,#cfd9e8 100%)}
+.ring.is-low{background:conic-gradient(#e8a13c calc(var(--p) * 1%),#e8edf6 0)}
+.score-txt p.hook{background:var(--warn-bg);border:1px solid var(--warn-line);color:#6b4300;
+  font-weight:700;padding:8px 10px;border-radius:10px;line-height:1.55;margin-top:6px}
+.src.low{color:#8a3f00;background:#fff1e0;border-color:#f0c089}
 .axes{padding:4px 16px 12px}
 .axgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
 .axgrid .it{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11.5px;
@@ -117,6 +123,28 @@ main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
 @media (max-width:520px){.axgrid{grid-template-columns:1fr}}
 .geo-note{margin:0 16px 14px;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;
   padding:9px 11px;font-size:11.8px;color:#4a5876;line-height:1.55}
+/* ── 같은 동네 동종 매장 비교 ──────────────────── */
+.nb{margin:0 16px 14px;border:1px solid #cfe8e2;border-radius:12px;background:#f7fdfb;padding:11px 12px}
+.nb-head{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;margin-bottom:7px}
+.nb-head b{font-size:12.8px}
+.nb-head span{font-size:11.3px;color:var(--muted);font-weight:600}
+.nb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:5px 0}
+.nb-row + .nb-row{border-top:1px dashed #dfeae6}
+.nb-row .nm{font-size:11.8px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-row .nm small{font-weight:600;color:var(--muted);font-size:10.5px}
+.nb-row .v{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:#5a6883}
+.nb-bar{grid-column:1 / -1;height:6px;border-radius:99px;background:#e6eeeb;overflow:hidden}
+.nb-bar i{display:block;height:100%;border-radius:99px;background:#9fb4af;min-width:1px}
+.nb-row.mine .nm{color:#0b6b5d}
+.nb-row.mine .v{color:#06705f}
+.nb-row.mine .nb-bar i{background:var(--accent)}
+.nb-msg{margin-top:8px;font-size:12px;line-height:1.55;border-radius:9px;padding:8px 10px;font-weight:700}
+.nb-msg.hot{background:var(--warn-bg);border:1px solid var(--warn-line);color:#6b4300}
+.nb-msg.trophy{background:linear-gradient(135deg,#e9fbf6,#f4fbff);border:1px solid #9fe0d2;color:#085b4e}
+.nb-msg.plain{background:var(--surface2);border:1px dashed var(--line);color:#6b4300;font-weight:600}
+.nb-first{margin-top:7px;font-size:11.4px;color:#4a5876;line-height:1.55}
+.nb-foot{margin-top:6px;font-size:10.5px;color:#8a97ad}
+html[lang="ko"] .nb-msg,html[lang="ko"] .nb-first{word-break:keep-all;overflow-wrap:break-word}
 .geo-foot{border-top:1px solid var(--line);padding:11px 16px;display:flex;align-items:center;
   justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fbfcff}
 .geo-foot .lbl{font-size:12.5px;font-weight:700;color:#2b3a57}
@@ -325,6 +353,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   <button type="button" data-preset="1">코스메카코리아</button>
   <button type="button" data-preset="2">전주시청</button>
   <button type="button" data-preset="3">AIDODO</button>
+  <button type="button" data-preset="4">익산 서울식당</button>
 </div>
 
 <main>
@@ -345,6 +374,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       </div>
       <div class="axes" id="axes"></div>
       <div class="geo-note" id="geoNote"></div>
+      <!-- 같은 동네 동종 매장 비교 (매장형 전용) -->
+      <div class="nb" id="neighbor" hidden></div>
       <div class="geo-foot">
         <span class="lbl" data-k="geoFootL">실측 엔진 · geo.aidodo.kr</span>
         <a class="tlink" href="https://geo.aidodo.kr/" target="_blank" rel="noopener noreferrer" id="geoLink" data-k="geoLink">geo.aidodo.kr 실측 진단 ↗</a>
@@ -420,7 +451,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     { name:"케이알시스", url:"https://www.krsys.net", type:"corp", sector:"IT·AX 솔루션", geo:"경기 광명", lang:"ko" },
     { name:"코스메카코리아", url:"https://www.cosmecca.com", type:"corp", sector:"제조·화장품", geo:"충북 음성", lang:"ko" },
     { name:"전주시청", url:"https://www.jeonju.go.kr", type:"public", sector:"공공·지방자치", geo:"전북 전주", lang:"ko" },
-    { name:"AIDODO", url:"https://aidodo.kr", type:"corp", sector:"AI 매장·고객센터", geo:"서울", lang:"ko" }
+    { name:"AIDODO", url:"https://aidodo.kr", type:"corp", sector:"AI 매장·고객센터", geo:"서울", lang:"ko" },
+    { name:"서울식당", url:"", type:"store", sector:"한식·외식", geo:"전북_익산", lang:"ko" }
   ];
 
   /* ── 사전 ───────────────────────────────────── */
@@ -510,7 +542,72 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone2:"이 화면은 시연용이므로 실제 전송·저장은 이루어지지 않습니다. AIDODO 담당자가 확인하면 정식 연동 일정과 범위를 안내합니다.",
       mDone3:"승인 전까지 이 샘플은 검색에 노출되지 않고 외부에 공개되지 않습니다.",
       mClose:"닫기",
-      presetLbl:"예시 보기"
+      unitUnseen:"/ 100 · 미인식",
+      hookCorp:"AI가 우리 회사를 모르면 고객에게는 없는 회사와 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.",
+      unseenLvlCorp:"AI 미인식 · 공개 정보 없음",
+      unseenNoteCorp:"공개 홈페이지를 찾지 못해 16항목을 읽지 못했습니다. 홈페이지 주소를 넣으면 그 자리에서 실측합니다. 지금은 AI가 인용할 페이지가 없어 <b>0/100</b>입니다.",
+      presetLbl:"예시 보기",
+      store:{
+        kindStore:"소상공인 매장",
+        demoNotice:"공개 매장 정보·KAMF 디렉토리 기반 시범 샘플 · 사장님 승인 전 대외 비공개 · 공식 제휴 아님",
+        h1lbl:"AI 매장 매니저 샘플",
+        metaBasis:"공개 매장 정보 기준 구성 · 실계약 아님",
+        geoAside:"AI 검색 노출도",
+        chatT:"{name} AI 매장 매니저",
+        chatStatus:"시범 응대 중 · 실제 주문·예약 접수 아님",
+        chatAgentName:"{name} AI 매장 매니저",
+        greet:"안녕하세요. 「{name}」 AI 매장 매니저입니다. 영업시간·주차·메뉴·예약 문의를 24시간 대신 답해 드리는 시범 화면입니다.",
+        q1:"영업시간·주차", q2:"오늘 예약 문의", q3:"대표 메뉴 안내",
+        a1:"지금은 시범 화면이라 「{name}」의 실제 영업시간은 아직 연결되어 있지 않습니다. 정식 연동하면 사장님이 등록한 영업시간·브레이크타임·휴무일·주차 대수를 그대로 안내합니다. 예) 평일 11:00–21:00 · 브레이크 15:00–17:00 · 매주 월요일 휴무 · 주차 매장 앞 2대",
+        a2:"예약 문의를 받아 두었습니다. 다만 지금은 시범 화면이라 실제 접수는 되지 않습니다. 정식 연동하면 날짜·시간·인원이 예약 목록에 바로 쌓이고 사장님 휴대폰으로 알림이 갑니다. 예) 오늘 19:00 · 4명 · 창가 자리 요청",
+        a3:"대표 메뉴는 사장님이 등록한 메뉴판 그대로 안내합니다. 지금은 시범이라 예시로만 보여 드립니다. 예) 대표 메뉴 9,000원 · 2인 세트 23,000원 · 포장 가능",
+        aGeneric:"「{name}」 매장 안내를 맡은 AI 매장 매니저입니다. 지금은 시범 화면이라 실제 매장 정보는 아직 연결되어 있지 않습니다. 정식 연동하면 영업시간·주차·메뉴·예약·단체 문의까지 24시간 5개국어로 답합니다. 궁금한 점을 편하게 적어 주세요.",
+        close:"정식 연동 후에는 이 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다.",
+        nudge:"여기까지가 시범 응대입니다. 정식 연동하면 같은 대화가 예약·문의 접수로 남고 사장님께 바로 알림이 갑니다.",
+        benT:"정식 연동 시 우리 매장이 바로 얻는 4가지",
+        benSub:"개발·홈페이지 없이 가게 QR·지도 링크 하나로 바로 붙습니다",
+        ben1k:"24시간 응대", ben1t:"밤 10시·외국인 손님 문의도 3초 응대", ben1q:"예약 놓침 0건",
+        ben1d:"문 닫은 밤 10시, 외국인 손님이 지도에서 우리 가게를 찾아와도 5개국어로 즉시 답합니다. 영업시간·주차·메뉴 문의를 놓쳐 손님이 옆집으로 가는 일을 막습니다.",
+        ben1c:["24시간 즉시 응대","5개국어","예약 놓침 0건"],
+        ben2k:"무인 접수", ben2t:"단순 문의·예약은 AI가 끝내고, 사장님은 매장 운영에 집중", ben2q:"무인 예약 접수",
+        ben2d:"영업시간·주차·메뉴 질문과 예약 접수는 AI가 마무리합니다. 사장님은 주방·홀에 집중하고, 접수된 예약만 손님 이름·시간·인원으로 확인하세요.",
+        ben2c:["예약 자동 접수","사장님께 알림"],
+        ben3k:"기록·봉일", ben3t:"손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인", ben3q:"TRACE 자동기록",
+        ben3d:"손님의 AI 비서가 대신 묻고 예약하면 그 대화가 자동으로 기록·봉인됩니다. 누가 언제 무엇을 요청했는지 남아 단골 관리와 분쟁 대응이 쉬워집니다.",
+        ben3c:["AI 비서 자동 교신","대화 봉인"],
+        ben4k:"설치·체험", ben4t:"가게 QR·지도 링크 1개면 10초 만에 바로 가동", ben4q:"손님 무료 · 사장님 500원 체험",
+        ben4d:"홈페이지도, 앱 설치도 필요 없습니다. 가게 QR과 지도 링크에 연결하면 10초 만에 열리고, 손님은 무료로, 사장님은 500원 체험으로 먼저 확인하실 수 있습니다.",
+        ben4c:["QR 1개","500원 체험"],
+        benNote:"이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 실제 매장 QR·지도 링크에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+        ctaT:"사장님 승인 한 번이면 정식 연동입니다",
+        ctaLead:"샘플을 보시고 방향이 맞으면 아래 버튼으로 정식 연동을 신청하실 수 있습니다. 사장님 성함과 연락처만 남기면 되고, 연동 일정과 범위는 AIDODO 담당자가 확인해 안내합니다.",
+        ctaBtn:"사장님 승인 및 정식 연동 신청",
+        ctaNext:"지금 승인하시면 {name} 전용 AI 예약·문의 매니저를 바로 열어 드립니다.",
+        mT:"사장님 승인 및 정식 연동 신청",
+        mSum:"<b>{name}</b> · {sector} · {geo}",
+        mName:"사장님 성함", mNamePh:"예) 홍길동", mRole:"직함 (선택)", mRolePh:"예) 대표 / 사장",
+        mAgree:"위 내용으로 정식 연동 검토를 요청합니다. (시범 화면이며 실제 발송은 없습니다)",
+        footNote:"이 페이지는 공개된 매장 정보와 KAMF 디렉토리 정보만으로 구성한 시범 샘플입니다. 상표·로고·제휴 표시를 하지 않으며, 실제 서비스가 아닙니다.",
+        measuringDesc:"KAMF 매장 디렉토리에서 매장을 찾아 7항목을 확인하고 있습니다. 보통 3~5초 걸립니다.",
+        hook:"AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.",
+        unitUnseen:"/ 100 · 미인식",
+        unseenLvl:"AI 미인식 · 미등록 매장",
+        unseenNote:"KAMF 매장 디렉토리에 아직 등록되지 않은 매장입니다. 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약) 중 확인된 항목이 0개라 <b>0/100</b>입니다. 등록하면 이 자리부터 채워집니다.",
+        srcKamf:"KAMF 7항목 실측 · {at}", srcUnseen:"KAMF 디렉토리 미등록",
+        kamfNote:"※ <b>실측값</b>입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.",
+        kamfDesc:"매장 정보와 디렉토리 등록은 확인했습니다. 사장님 동의·홈페이지·메뉴·영업시간·예약을 채우면 AI가 손님에게 우리 매장을 소개할 수 있습니다.",
+        nbT:"같은 동네 동종 매장 AI 노출 비교",
+        nbSub:"KAMF 디렉토리 실측 · {area}",
+        nbMine:"우리 매장",
+        nbMoney:"{v} / 100",
+        nbLoading:"같은 동네 매장을 불러오는 중입니다…",
+        nbEmpty:"같은 동네 매장 데이터를 불러오지 못했습니다. 주소에 지역(시·군·구)을 함께 넣고 다시 열면 비교가 표시됩니다.",
+        nbTrophy:"🏆 우리 동네 AI 검색 선점 기회 — 지금 이 지역 매장 대부분이 AI에 아직 연결되지 않았습니다. 남들보다 먼저 등록해 동네 추천 1호 자리를 선점하세요!",
+        nbAhead:"「{name}」({dong}) 매장이 {v}/100으로 우리 매장({mine}/100)보다 앞서 있습니다. 아직 사장님 동의·메뉴·영업시간·예약은 비어 있으니, 지금 등록하면 바로 따라잡고 앞설 수 있습니다.",
+        nbAheadLow:"이 중 {n}곳은 이름만 등록({v}/100)되어 우리 매장({mine}/100)보다 앞서 있습니다. 동의·메뉴·영업시간·예약까지 개진 매장은 아직 없습니다.",
+        nbFirst:"먼저 등록할수록 AI가 우리 매장의 메뉴·강점·리뷰를 더 빨리 학습해 추천 우선순위를 잡습니다. 경쟁자가 뒤늦게 들어오기 전에 먼저 자리를 선점하세요.",
+        nbFoot:"실측값 · KAMF 디렉토리 7항목 기준 · 등록 전 매장은 0"
+      }
     },
     en:{
       demoNotice:"Auto-generated trial sample from the public website · Not public until the owner approves · No official partnership",
@@ -597,7 +694,72 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone2:"This is a demo screen, so nothing is actually sent or stored. An AIDODO manager will confirm the schedule and scope.",
       mDone3:"Until approval, this sample stays unindexed and is not public.",
       mClose:"Close",
-      presetLbl:"Examples"
+      unitUnseen:"/ 100 · unseen",
+      hookCorp:"If AI does not know your company, to customers it is a company that does not exist. Competitors are taking the AI recommendations first, right now.",
+      unseenLvlCorp:"Unseen by AI · no public page",
+      unseenNoteCorp:"No public website was found, so the sixteen items could not be read. Add the website address and it is measured on the spot. For now there is no page for AI to cite, so <b>0/100</b>.",
+      presetLbl:"Examples",
+      store:{
+        kindStore:"Small business store",
+        demoNotice:"Trial sample from public store information and the KAMF directory · Not public until the owner approves · No official partnership",
+        h1lbl:"AI store manager sample",
+        metaBasis:"Built from public store information · not a contract",
+        geoAside:"AI search visibility",
+        chatT:"{name} AI store manager",
+        chatStatus:"Trial mode · no real orders or bookings",
+        chatAgentName:"{name} AI store manager",
+        greet:"Hello. I am the AI store manager for {name}. This is a trial screen that answers opening hours, parking, menu and booking questions 24/7 on your behalf.",
+        q1:"Hours & parking", q2:"Book a table today", q3:"What's on the menu",
+        a1:"This is still a trial screen, so the real opening hours of {name} are not connected yet. Once live, it answers exactly what the owner registers — hours, break time, closing days and parking spaces. e.g. 11:00–21:00 · break 15:00–17:00 · closed Mondays · 2 parking spaces in front",
+        a2:"I have noted your booking request. This is a trial screen, so nothing is actually booked yet. Once live, the date, time and party size land in the booking list and the owner's phone gets an alert. e.g. today 19:00 · 4 people · window seat",
+        a3:"The menu is answered exactly as the owner registers it. For now this is an example only. e.g. signature dish 9,000 KRW · set for two 23,000 KRW · takeaway available",
+        aGeneric:"I am the AI store manager for {name}. This is a trial screen, so the real store information is not connected yet. Once live, it answers hours, parking, menu, booking and group enquiries 24/7 in five languages. Ask anything.",
+        close:"Once connected, this conversation becomes a booking or enquiry record and the owner is alerted right away.",
+        nudge:"That is the end of the trial answers. Once connected, the same conversation becomes a booking or enquiry record and the owner is alerted right away.",
+        benT:"Four things your store gains the day it goes live",
+        benSub:"No development and no website — one store QR or map link is enough",
+        ben1k:"24/7 replies", ben1t:"Answered in 3 seconds, even at 10 pm or for foreign guests", ben1q:"Zero missed bookings",
+        ben1d:"At 10 pm with the shutters down, a foreign guest who finds you on a map still gets an instant answer in five languages. Hours, parking and menu questions no longer send customers next door.",
+        ben1c:["24/7 instant reply","5 languages","Zero missed bookings"],
+        ben2k:"Hands-free intake", ben2t:"AI finishes routine questions and bookings — you stay on the floor", ben2q:"Bookings taken unmanned",
+        ben2d:"Hours, parking and menu questions and bookings are finished by AI. You keep working the kitchen and the floor and simply check the bookings by name, time and party size.",
+        ben2c:["Bookings auto-taken","Owner alerted"],
+        ben3k:"Record & seal", ben3t:"Talks with the guest's AI assistant are recorded and sealed", ben3q:"TRACE auto-log",
+        ben3d:"When a guest's AI assistant asks and books on their behalf, the conversation is recorded and sealed automatically — who asked what, and when — making regulars and disputes easier to handle.",
+        ben3c:["AI-to-AI conversation","Sealed record"],
+        ben4k:"Setup & trial", ben4t:"One store QR or map link and it runs in 10 seconds", ben4q:"Free for guests · 500 KRW owner trial",
+        ben4d:"No website, no app install. Connect it to your store QR and map link and it opens in 10 seconds — free for guests, and owners can check it first with a 500 KRW trial.",
+        ben4c:["One QR","500 KRW trial"],
+        benNote:"This screen is a trial sample. Once you approve, all four attach to your real store QR and map link; the replies you see now are examples only.",
+        ctaT:"One approval from the owner and it goes live",
+        ctaLead:"If the direction fits, request the live setup with the button below. Only the owner's name and contact are needed; AIDODO confirms the scope and schedule.",
+        ctaBtn:"Owner approval & request live setup",
+        ctaNext:"Approve now and we open {name}'s own AI booking and enquiry manager right away.",
+        mT:"Owner approval & live setup request",
+        mSum:"<b>{name}</b> · {sector} · {geo}",
+        mName:"Owner name", mNamePh:"e.g. Jane Doe", mRole:"Title (optional)", mRolePh:"e.g. Owner / CEO",
+        mAgree:"I would like this reviewed for live setup. (Trial screen — nothing is actually sent.)",
+        footNote:"This page is a trial sample assembled only from public store information and the KAMF directory. No trademark, logo or partnership is implied, and it is not a live service.",
+        measuringDesc:"Looking up the store in the KAMF store directory and checking seven items. This usually takes 3–5 seconds.",
+        hook:"If AI does not know your store, to customers it is the same as a store that does not exist. Competitors are taking the AI recommendations first, right now.",
+        unitUnseen:"/ 100 · unseen",
+        unseenLvl:"Unseen by AI · not listed",
+        unseenNote:"This store is not listed in the KAMF store directory yet. None of the seven items (store info, directory listing, owner consent, website, menu, hours, booking) is confirmed, so the score is <b>0/100</b>. Listing it starts filling this in.",
+        srcKamf:"KAMF 7-item measurement · {at}", srcUnseen:"Not in the KAMF directory",
+        kamfNote:"※ These are <b>measured values</b> based on the seven KAMF directory items (store info, directory listing, owner consent, website, menu, hours, booking). Items not registered score zero.",
+        kamfDesc:"The store information and directory listing are confirmed. Filling owner consent, website, menu, hours and booking lets AI introduce your store to customers.",
+        nbT:"AI visibility of other stores in your neighbourhood",
+        nbSub:"Measured from the KAMF directory · {area}",
+        nbMine:"Your store",
+        nbMoney:"{v} / 100",
+        nbLoading:"Loading stores in your neighbourhood…",
+        nbEmpty:"Could not load nearby stores. Open again with the district (city/county) in the address and the comparison appears.",
+        nbTrophy:"🏆 First-mover chance in your neighbourhood — most stores in this area are still not connected to AI. Register first and take the No.1 recommendation spot for your neighbourhood!",
+        nbAhead:"{name} ({dong}) is ahead of your store ({mine}/100) at {v}/100. Its owner consent, menu, hours and booking are still empty, so registering now lets you catch up and pass it.",
+        nbAheadLow:"{n} of them are listed by name only ({v}/100) and are ahead of your store ({mine}/100). No store has yet filled consent, menu, hours and booking.",
+        nbFirst:"The earlier you register, the faster AI learns your menu, strengths and reviews and sets your recommendation priority. Take the spot before competitors arrive late.",
+        nbFoot:"Measured values · 7 KAMF directory items · unregistered stores score 0"
+      }
     },
     ja:{
       demoNotice:"公開ホームページによる自動生成の試験サンプル · 代表/担当者の承認前は非公開 · 公式提携ではありません",
@@ -684,7 +846,72 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone2:"この画面はデモのため、実際の送信・保存は行われません。AIDODO担当者が確認し、日程と範囲をご案内します。",
       mDone3:"承認まではこのサンプルは検索に表示されず、外部に公開されません。",
       mClose:"閉じる",
-      presetLbl:"例を見る"
+      unitUnseen:"/ 100 · 未認識",
+      hookCorp:"AIが御社を知らないと、お客様には存在しない会社と同じです。今、競合が先にAIのおすすめを取っています。",
+      unseenLvlCorp:"AI未認識 · 公開情報なし",
+      unseenNoteCorp:"公開ホームページが見つからず、16項目を読めませんでした。URLを入れるとその場で実測します。今はAIが引用できるページがなく<b>0/100</b>です。",
+      presetLbl:"例を見る",
+      store:{
+        kindStore:"小規模店舗",
+        demoNotice:"公開店舗情報・KAMFディレクトリによる試験サンプル · 店主の承認前は非公開 · 公式提携ではありません",
+        h1lbl:"AI店舗マネージャー サンプル",
+        metaBasis:"公開店舗情報をもとに構成 · 正式契約ではありません",
+        geoAside:"AI検索露出度",
+        chatT:"{name} AI店舗マネージャー",
+        chatStatus:"試験対応中 · 実際の注文・予約受付ではありません",
+        chatAgentName:"{name} AI店舗マネージャー",
+        greet:"こんにちは。「{name}」のAI店舗マネージャーです。営業時間・駐車場・メニュー・予約のお問い合わせに24時間お答えする試験画面です。",
+        q1:"営業時間・駐車場", q2:"本日の予約", q3:"おすすめメニュー",
+        a1:"現在は試験画面のため、「{name}」の実際の営業時間はまだ接続されていません。正式連携すると、店主が登録した営業時間・休憩時間・定休日・駐車台数をそのまま案内します。例）11:00–21:00 · 休憩 15:00–17:00 · 毎週月曜定休 · 店前2台",
+        a2:"ご予約のご希望を承りました。ただし試験画面のため実際の受付は行われません。正式連携すると日付・時間・人数が予約一覧にたまり、店主の携帯に通知が届きます。例）本日19:00 · 4名 · 窓際希望",
+        a3:"メニューは店主が登録した内容をそのまま案内します。今は試験のため例として表示しています。例）看板メニュー 9,000ウォン · 2人セット 23,000ウォン · テイクアウト可",
+        aGeneric:"「{name}」の店舗案内を担当するAI店舗マネージャーです。現在は試験画面のため、実際の店舗情報はまだ接続されていません。正式連携すると営業時間・駐車場・メニュー・予約・団体の問い合わせまで24時間5言語でお答えします。何でもお書きください。",
+        close:"正式連携後は、この会話が予約・問い合わせとして残り、店主にすぐ通知が届きます。",
+        nudge:"ここまでが試験対応です。正式連携すると同じ会話が予約・問い合わせとして残り、店主にすぐ通知が届きます。",
+        benT:"正式連携した日から、お店がすぐ得る4つ",
+        benSub:"開発もホームページも不要。店のQR・地図リンク1つで付きます",
+        ben1k:"24時間応答", ben1t:"夜10時・外国人客の問い合わせも3秒で応答", ben1q:"予約の取りこぼし0件",
+        ben1d:"閉店後の夜10時でも、地図から見つけた外国のお客様に5言語で即答します。営業時間・駐車場・メニューの問い合わせで、お客様が隣の店に流れるのを防ぎます。",
+        ben1c:["24時間即時応答","5言語","取りこぼし0件"],
+        ben2k:"無人の受付", ben2t:"定型の問い合わせ・予約はAIが完結、店主は店舗運営に集中", ben2q:"無人で予約受付",
+        ben2d:"営業時間・駐車場・メニューの質問と予約受付はAIが終わらせます。店主は厨房とホールに集中し、入った予約だけを名前・時間・人数で確認してください。",
+        ben2c:["予約を自動受付","店主へ通知"],
+        ben3k:"記録・封印", ben3t:"お客様のAI秘書と自動交信し、常連・満足度の記録を封印", ben3q:"TRACE 自動記録",
+        ben3d:"お客様のAI秘書が代わりに尋ねて予約すると、その会話が自動で記録・封印されます。誰がいつ何を依頼したかが残り、常連管理やトラブル対応が容易になります。",
+        ben3c:["AI秘書と自動交信","会話を封印"],
+        ben4k:"設置・体験", ben4t:"店のQR・地図リンク1つで10秒で稼働", ben4q:"お客様無料 · 店主500ウォン体験",
+        ben4d:"ホームページもアプリも不要。店のQRと地図リンクにつなげば10秒で開き、お客様は無料、店主は500ウォンの体験で先に確認できます。",
+        ben4c:["QR1つ","500ウォン体験"],
+        benNote:"この画面は試験サンプルです。承認後、この4つが実際の店のQR・地図リンクに接続され、今ご覧の応対は例としてのみ動作します。",
+        ctaT:"店主の承認ひとつで正式連携です",
+        ctaLead:"方向性が合えば、下のボタンから正式連携をご依頼いただけます。店主のお名前と連絡先だけで結構です。範囲と日程はAIDODO担当者が確認してご案内します。",
+        ctaBtn:"店主承認・正式連携を申し込む",
+        ctaNext:"今すぐ承認いただければ、{name} 専用のAI予約・問い合わせマネージャーをすぐに開きます。",
+        mT:"店主承認・正式連携のお申し込み",
+        mSum:"<b>{name}</b> · {sector} · {geo}",
+        mName:"店主のお名前", mNamePh:"例) 山田 太郎", mRole:"役職（任意）", mRolePh:"例) 代表 / 店主",
+        mAgree:"上記内容で正式連携の検討を依頼します。（試験画面のため実際の送信はありません）",
+        footNote:"このページは公開店舗情報とKAMFディレクトリ情報のみで構成した試験サンプルです。商標・ロゴ・提携表示は行わず、実際のサービスではありません。",
+        measuringDesc:"KAMF店舗ディレクトリで店舗を探し、7項目を確認しています。通常3〜5秒です。",
+        hook:"AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。",
+        unitUnseen:"/ 100 · 未認識",
+        unseenLvl:"AI未認識 · 未登録店舗",
+        unseenNote:"この店舗はまだKAMF店舗ディレクトリに登録されていません。7項目（店舗情報・ディレクトリ・店主同意・ホームページ・メニュー・営業時間・予約）のうち確認できたものは0のため<b>0/100</b>です。登録するとここから埋まります。",
+        srcKamf:"KAMF 7項目実測 · {at}", srcUnseen:"KAMFディレクトリ未登録",
+        kamfNote:"※ <b>実測値</b>です。KAMF店舗ディレクトリの7項目（店舗情報・ディレクトリ・店主同意・ホームページ・メニュー・営業時間・予約）で計算し、未登録の項目は0点です。",
+        kamfDesc:"店舗情報とディレクトリ登録は確認できました。店主同意・ホームページ・メニュー・営業時間・予約を埋めると、AIがお客様にお店を紹介できます。",
+        nbT:"同じ地域の同業店舗のAI露出比較",
+        nbSub:"KAMFディレクトリ実測 · {area}",
+        nbMine:"当店",
+        nbMoney:"{v} / 100",
+        nbLoading:"近くの店舗を読み込み中…",
+        nbEmpty:"同じ地域の店舗データを取得できませんでした。地域（市・区）を入れて開き直すと比較が表示されます。",
+        nbTrophy:"🏆 地元のAI検索を先取りするチャンス — この地域の店舗はまだほとんどAIにつながっていません。誰より先に登録して、地元のおすすめ第1号の座を確保しましょう！",
+        nbAhead:"「{name}」（{dong}）は{v}/100で当店（{mine}/100）より先行しています。店主同意・メニュー・営業時間・予約はまだ空いているので、今登録すればすぐ追いつき追い越せます。",
+        nbAheadLow:"このうち{n}店は名前だけの登録（{v}/100）で当店（{mine}/100）より先行しています。同意・メニュー・営業時間・予約まで整えた店舗はまだありません。",
+        nbFirst:"早く登録するほど、AIは当店のメニュー・強み・口コミを早く学習し、おすすめの優先順位を決めます。競合が後から来る前に先に席を確保しましょう。",
+        nbFoot:"実測値 · KAMFディレクトリ7項目 · 登録前の店舗は0"
+      }
     },
     vi:{
       demoNotice:"Bản mẫu thử tạo tự động từ website công khai · Chưa công khai đến khi đại diện duyệt · Không phải đối tác chính thức",
@@ -771,7 +998,72 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone2:"Đây là màn hình demo nên không có dữ liệu nào được gửi hay lưu. Quản lý AIDODO sẽ xác nhận lịch và phạm vi.",
       mDone3:"Trước khi duyệt, bản mẫu này không được lập chỉ mục và không công khai.",
       mClose:"Đóng",
-      presetLbl:"Xem ví dụ"
+      unitUnseen:"/ 100 · chưa nhận diện",
+      hookCorp:"Nếu AI không biết công ty bạn, với khách hàng nó cũng như một công ty không tồn tại. Ngay lúc này đối thủ đang giành gợi ý của AI trước.",
+      unseenLvlCorp:"AI chưa nhận diện · không có trang công khai",
+      unseenNoteCorp:"Không tìm thấy website công khai nên chưa đọc được 16 mục. Nhập địa chỉ website để đo ngay tại chỗ. Hiện chưa có trang để AI trích dẫn nên là <b>0/100</b>.",
+      presetLbl:"Xem ví dụ",
+      store:{
+        kindStore:"Hộ kinh doanh nhỏ",
+        demoNotice:"Bản mẫu thử từ thông tin cửa hàng công khai và danh bạ KAMF · Chưa công khai đến khi chủ quán duyệt · Không phải đối tác chính thức",
+        h1lbl:"Bản mẫu quản lý cửa hàng AI",
+        metaBasis:"Dựng từ thông tin cửa hàng công khai · không phải hợp đồng",
+        geoAside:"Mức hiện diện trên tìm kiếm AI",
+        chatT:"{name} — Quản lý cửa hàng AI",
+        chatStatus:"Đang trả lời thử · chưa nhận đơn hay đặt bàn thật",
+        chatAgentName:"Quản lý cửa hàng AI của {name}",
+        greet:"Xin chào. Tôi là quản lý cửa hàng AI của {name}. Đây là màn hình thử trả lời thay bạn 24/7 các câu hỏi về giờ mở cửa, chỗ đỗ xe, thực đơn và đặt bàn.",
+        q1:"Giờ mở cửa & đỗ xe", q2:"Đặt bàn hôm nay", q3:"Thực đơn chính",
+        a1:"Đây vẫn là màn hình thử nên giờ mở cửa thật của {name} chưa được kết nối. Khi kết nối chính thức, hệ thống trả lời đúng những gì chủ quán đăng ký — giờ mở cửa, giờ nghỉ, ngày đóng cửa và số chỗ đỗ xe. Ví dụ: 11:00–21:00 · nghỉ 15:00–17:00 · thứ Hai đóng cửa · 2 chỗ đỗ trước cửa",
+        a2:"Tôi đã ghi nhận yêu cầu đặt bàn. Tuy nhiên đây là màn hình thử nên chưa có đặt bàn thật. Khi kết nối, ngày, giờ và số người sẽ vào danh sách đặt bàn và điện thoại chủ quán nhận thông báo. Ví dụ: hôm nay 19:00 · 4 người · bàn cạnh cửa sổ",
+        a3:"Thực đơn được trả lời đúng như chủ quán đăng ký. Hiện chỉ là ví dụ. Ví dụ: món chính 9.000 KRW · set 2 người 23.000 KRW · có mang về",
+        aGeneric:"Tôi là quản lý cửa hàng AI phụ trách hướng dẫn cho {name}. Đây là màn hình thử nên thông tin cửa hàng thật chưa được kết nối. Khi kết nối, hệ thống trả lời 24/7 bằng 5 ngôn ngữ về giờ mở cửa, đỗ xe, thực đơn, đặt bàn và đoàn đông. Cứ hỏi thoải mái.",
+        close:"Sau khi kết nối chính thức, cuộc trò chuyện này thành phiếu đặt bàn hoặc yêu cầu và chủ quán được báo ngay.",
+        nudge:"Đến đây là hết phần trả lời thử. Khi kết nối, cuộc trò chuyện này thành phiếu đặt bàn hoặc yêu cầu và chủ quán được báo ngay.",
+        benT:"Bốn điều cửa hàng nhận được ngay khi kết nối chính thức",
+        benSub:"Không cần phát triển, không cần website — chỉ một mã QR hoặc link bản đồ",
+        ben1k:"Trả lời 24/7", ben1t:"10 giờ đêm hay khách nước ngoài cũng trả lời trong 3 giây", ben1q:"Không mất lượt đặt bàn",
+        ben1d:"10 giờ đêm, khi cửa hàng đã đóng, khách nước ngoài tìm thấy bạn trên bản đồ vẫn được trả lời ngay bằng 5 ngôn ngữ. Câu hỏi về giờ mở cửa, đỗ xe, thực đơn không còn khiến khách sang quán bên cạnh.",
+        ben1c:["Trả lời 24/7","5 ngôn ngữ","Không mất lượt"],
+        ben2k:"Nhận khách tự động", ben2t:"AI xử lý câu hỏi và đặt bàn đơn giản, chủ quán tập trung bán hàng", ben2q:"Nhận đặt bàn không cần người",
+        ben2d:"Câu hỏi về giờ, đỗ xe, thực đơn và việc đặt bàn do AI hoàn tất. Chủ quán giữ sức cho bếp và sàn, chỉ cần xem phiếu đặt bàn với tên, giờ và số người.",
+        ben2c:["Tự nhận đặt bàn","Báo chủ quán"],
+        ben3k:"Ghi nhận · niêm phong", ben3t:"Tự trao đổi với trợ lý AI của khách, niêm phong hồ sơ khách quen", ben3q:"TRACE tự ghi",
+        ben3d:"Khi trợ lý AI của khách hỏi và đặt bàn thay khách, cuộc trao đổi được ghi và niêm phong tự động — ai hỏi gì, khi nào — giúp chăm khách quen và xử lý tranh chấp dễ dàng.",
+        ben3c:["AI giao tiếp AI","Niêm phong hội thoại"],
+        ben4k:"Cài đặt · trải nghiệm", ben4t:"Một mã QR hoặc link bản đồ, chạy ngay trong 10 giây", ben4q:"Khách miễn phí · chủ quán dùng thử 500 KRW",
+        ben4d:"Không cần website, không cần cài app. Gắn vào mã QR và link bản đồ của quán là mở trong 10 giây — khách miễn phí, chủ quán xem trước bằng gói dùng thử 500 KRW.",
+        ben4c:["Một mã QR","Dùng thử 500 KRW"],
+        benNote:"Đây là bản mẫu thử. Sau khi duyệt, cả bốn sẽ gắn vào mã QR và link bản đồ thật của quán; phản hồi bạn thấy hiện chỉ là ví dụ.",
+        ctaT:"Chỉ một lần duyệt của chủ quán là kết nối chính thức",
+        ctaLead:"Nếu hướng đi phù hợp, quý vị có thể yêu cầu kết nối chính thức bằng nút bên dưới. Chỉ cần tên và liên hệ của chủ quán; AIDODO sẽ xác nhận phạm vi và lịch.",
+        ctaBtn:"Chủ quán duyệt & yêu cầu kết nối",
+        ctaNext:"Duyệt ngay, chúng tôi mở ngay quản lý đặt bàn và tư vấn AI riêng cho {name}.",
+        mT:"Chủ quán duyệt & yêu cầu kết nối chính thức",
+        mSum:"<b>{name}</b> · {sector} · {geo}",
+        mName:"Tên chủ quán", mNamePh:"Ví dụ: Nguyễn Văn A", mRole:"Chức vụ (không bắt buộc)", mRolePh:"Ví dụ: Giám đốc",
+        mAgree:"Tôi muốn được xem xét kết nối chính thức với nội dung trên. (Màn hình thử — không gửi thật.)",
+        footNote:"Trang này là bản mẫu thử dựng chỉ từ thông tin cửa hàng công khai và danh bạ KAMF. Không thể hiện nhãn hiệu, logo hay quan hệ đối tác, và không phải dịch vụ thật.",
+        measuringDesc:"Đang tìm cửa hàng trong danh bạ KAMF và kiểm tra 7 mục. Thường mất 3–5 giây.",
+        hook:"Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay lúc này đối thủ đang giành được gợi ý của AI trước.",
+        unitUnseen:"/ 100 · chưa nhận diện",
+        unseenLvl:"AI chưa nhận diện · chưa đăng ký",
+        unseenNote:"Cửa hàng chưa được đăng ký trong danh bạ KAMF. Không có mục nào trong 7 mục (thông tin quán, danh bạ, đồng ý của chủ quán, website, thực đơn, giờ mở cửa, đặt bàn) được xác nhận nên điểm là <b>0/100</b>. Đăng ký sẽ bắt đầu điền vào đây.",
+        srcKamf:"Đo 7 mục KAMF · {at}", srcUnseen:"Chưa có trong danh bạ KAMF",
+        kamfNote:"※ Đây là <b>giá trị đo thực tế</b> theo 7 mục của danh bạ KAMF (thông tin quán, danh bạ, đồng ý của chủ quán, website, thực đơn, giờ mở cửa, đặt bàn). Mục chưa đăng ký tính 0 điểm.",
+        kamfDesc:"Thông tin quán và đăng ký danh bạ đã được xác nhận. Điền đồng ý của chủ quán, website, thực đơn, giờ mở cửa và đặt bàn để AI giới thiệu quán với khách.",
+        nbT:"So sánh mức hiện diện AI của các quán cùng khu",
+        nbSub:"Đo từ danh bạ KAMF · {area}",
+        nbMine:"Quán của bạn",
+        nbMoney:"{v} / 100",
+        nbLoading:"Đang tải các quán gần đây…",
+        nbEmpty:"Không tải được dữ liệu quán cùng khu. Mở lại kèm quận (thành phố/quận) để xem so sánh.",
+        nbTrophy:"🏆 Cơ hội đi trước tại khu của bạn — phần lớn quán trong khu vực này vẫn chưa kết nối với AI. Đăng ký trước để giành vị trí gợi ý số 1 của khu!",
+        nbAhead:"{name} ({dong}) đang dẫn trước quán của bạn ({mine}/100) với {v}/100. Đồng ý của chủ quán, thực đơn, giờ mở cửa và đặt bàn vẫn còn trống, nên đăng ký ngay sẽ đuổi kịp và vượt lên.",
+        nbAheadLow:"{n} quán trong số đó mới chỉ đăng ký tên ({v}/100) và đang trước quán của bạn ({mine}/100). Chưa có quán nào điền đủ đồng ý, thực đơn, giờ mở cửa và đặt bàn.",
+        nbFirst:"Đăng ký càng sớm, AI càng nhanh học thực đơn, điểm mạnh và đánh giá của quán để xếp ưu tiên gợi ý. Hãy giữ chỗ trước khi đối thủ đến muộn.",
+        nbFoot:"Giá trị đo thực tế · 7 mục danh bạ KAMF · quán chưa đăng ký tính 0"
+      }
     },
     zh:{
       demoNotice:"依据公开网站自动生成的试用样例 · 代表/负责人批准前不对外公开 · 非官方合作",
@@ -858,7 +1150,72 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       mDone2:"本画面为演示，不会实际发送或保存。AIDODO 负责人确认后会告知日程与范围。",
       mDone3:"审批前该样例不被检索收录，也不对外公开。",
       mClose:"关闭",
-      presetLbl:"查看示例"
+      unitUnseen:"/ 100 · 未被识别",
+      hookCorp:"AI 不认识贵公司，在客户看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。",
+      unseenLvlCorp:"AI 未识别 · 无公开信息",
+      unseenNoteCorp:"未找到公开网站，无法读取 16 项。填入网站地址即可当场实测。目前没有可供 AI 引用的页面，因此为 <b>0/100</b>。",
+      presetLbl:"查看示例",
+      store:{
+        kindStore:"小微门店",
+        demoNotice:"依据公开门店信息与 KAMF 目录的试用样例 · 店主批准前不对外公开 · 非官方合作",
+        h1lbl:"AI 门店经理 样例",
+        metaBasis:"依据公开门店信息生成 · 非正式合同",
+        geoAside:"AI 搜索曝光度",
+        chatT:"{name} AI 门店经理",
+        chatStatus:"试用应答中 · 非真实接单或预订",
+        chatAgentName:"{name} AI 门店经理",
+        greet:"您好。我是「{name}」的 AI 门店经理。这是为您 24 小时代答营业时间、停车、菜单与预订咨询的试用画面。",
+        q1:"营业时间 · 停车", q2:"今天预订咨询", q3:"招牌菜单介绍",
+        a1:"目前是试用画面，「{name}」的真实营业时间尚未接入。正式接入后，会按店主登记的内容回答营业时间、休息时段、休息日与车位数。例）11:00–21:00 · 休息 15:00–17:00 · 每周一休息 · 店前 2 个车位",
+        a2:"已记下您的预订咨询。但目前是试用画面，不会真实接单。正式接入后，日期、时间与人数会直接进入预订列表，并推送到店主手机。例）今天 19:00 · 4 位 · 靠窗",
+        a3:"菜单按店主登记的原样回答，现在仅作示例。例）招牌菜 9,000 韩元 · 双人套餐 23,000 韩元 · 可打包",
+        aGeneric:"我是负责「{name}」门店咨询的 AI 门店经理。目前是试用画面，真实门店信息尚未接入。正式接入后，营业时间、停车、菜单、预订与团体咨询都能用 5 种语言 24 小时回答。请随意提问。",
+        close:"正式接入后，这段对话会留存为预订或咨询记录，并立即通知店主。",
+        nudge:"以上为试用应答。正式接入后，同一段对话会成为预订或咨询记录，并立即通知店主。",
+        benT:"正式接入当天，门店立刻得到的 4 件事",
+        benSub:"无需开发、无需网站——一个门店二维码或地图链接即可",
+        ben1k:"24 小时应答", ben1t:"晚上 10 点、外国客人的咨询也 3 秒应答", ben1q:"不丢一单预订",
+        ben1d:"晚上 10 点门店已打烊，外国客人从地图找到您也能用 5 种语言即时得到回答。营业时间、停车、菜单咨询不再把客人送到隔壁。",
+        ben1c:["24 小时即时应答","5 种语言","不丢预订"],
+        ben2k:"无人接单", ben2t:"常规咨询与预订由 AI 完成，店主专注门店运营", ben2q:"无人接单",
+        ben2d:"营业时间、停车、菜单问题与预订由 AI 完成。店主专心后厨与前台，只需查看客人姓名、时间与人数的预订记录。",
+        ben2c:["自动接单","店主即时通知"],
+        ben3k:"记录 · 封存", ben3t:"与客人 AI 助理自动沟通，封存常客与满意度记录", ben3q:"TRACE 自动留档",
+        ben3d:"客人的 AI 助理代为询问并预订时，对话会自动记录并封存——谁在何时提出什么要求——便于常客管理与争议处理。",
+        ben3c:["AI 与 AI 沟通","对话封存"],
+        ben4k:"安装 · 体验", ben4t:"一个门店二维码或地图链接，10 秒即可启动", ben4q:"客人免费 · 店主 500 韩元体验",
+        ben4d:"不需要网站，也不需要安装 App。接到门店二维码与地图链接上，10 秒即可打开；客人免费，店主可先用 500 韩元体验确认。",
+        ben4c:["一个二维码","500 韩元体验"],
+        benNote:"本画面为试用样例。审批后，这四项会接到真实门店二维码与地图链接；现在看到的应答仅为示例。",
+        ctaT:"店主审批一次即可正式接入",
+        ctaLead:"若方向合适，可通过下方按钮申请正式接入。只需留下店主姓名与联系方式，AIDODO 负责人会确认范围与日程。",
+        ctaBtn:"店主审批并申请正式接入",
+        ctaNext:"现在审批，我们立即为 {name} 打开专属 AI 预订与咨询经理。",
+        mT:"店主审批与正式接入申请",
+        mSum:"<b>{name}</b> · {sector} · {geo}",
+        mName:"店主姓名", mNamePh:"例) 张伟", mRole:"职务（选填）", mRolePh:"例) 代表 / 店主",
+        mAgree:"同意以上内容并申请正式接入评估。（试用画面，不会实际发送。）",
+        footNote:"本页仅用公开门店信息与 KAMF 目录生成试用样例。不标示商标、标志或合作关系，也不是真实服务。",
+        measuringDesc:"正在 KAMF 门店目录中查找门店并核对 7 项，通常需要 3–5 秒。",
+        hook:"AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。",
+        unitUnseen:"/ 100 · 未被识别",
+        unseenLvl:"AI 未识别 · 未登记门店",
+        unseenNote:"该门店尚未登记在 KAMF 门店目录中。7 个项目（门店信息、目录登记、店主同意、网站、菜单、营业时间、预订）中确认项为 0，因此为 <b>0/100</b>。登记后会从这里开始填补。",
+        srcKamf:"KAMF 7 项实测 · {at}", srcUnseen:"未登记于 KAMF 目录",
+        kamfNote:"※ 以上为<b>实测值</b>，按 KAMF 门店目录 7 个项目（门店信息、目录登记、店主同意、网站、菜单、营业时间、预订）计算，未登记项目计 0 分。",
+        kamfDesc:"已确认门店信息与目录登记。补齐店主同意、网站、菜单、营业时间与预订后，AI 就能把门店介绍给客人。",
+        nbT:"同区同类门店 AI 曝光对比",
+        nbSub:"KAMF 目录实测 · {area}",
+        nbMine:"本店",
+        nbMoney:"{v} / 100",
+        nbLoading:"正在加载同区门店…",
+        nbEmpty:"未能加载同区门店数据。带上地区（市/区）重新打开即可显示对比。",
+        nbTrophy:"🏆 抢先占据本区 AI 搜索的机会——该地区多数门店尚未接入 AI。比他人先登记，抢先占住本区推荐第一号位置！",
+        nbAhead:"「{name}」（{dong}）以 {v}/100 领先本店（{mine}/100）。其店主同意、菜单、营业时间与预订仍是空白，现在登记即可追上并反超。",
+        nbAheadLow:"其中 {n} 家仅登记名称（{v}/100），领先本店（{mine}/100）。目前还没有门店补齐店主同意、菜单、营业时间与预订。",
+        nbFirst:"越早登记，AI 越早学习本店的菜单、优势与评价，从而确定推荐优先级。趁竞争对手尚未进场，先占住位置。",
+        nbFoot:"实测值 · KAMF 目录 7 项 · 未登记门店为 0"
+      }
     }
   };
 
@@ -972,19 +1329,20 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   var state = {
     name: clean(qs.get("name"),60),
     url: normUrl(qs.get("url")),
-    type: qs.get("type")==="public" ? "public" : "corp",
+    type: (function(v){ v=String(v||"").toLowerCase(); return (v==="public"||v==="store") ? v : "corp"; })(qs.get("type")),
     sector: clean(qs.get("sector"),40),
     geo: clean(qs.get("geo"),40),
     lang: (function(l){ l=(l||"").toLowerCase(); return T[l]?l:"ko"; })(qs.get("lang")||"ko")
   };
   if(!state.name){ var p=PRESETS[0]; state.name=p.name; state.url=p.url; state.type=p.type; state.sector=p.sector; state.geo=p.geo; }
-  if(!state.sector) state.sector = state.type==="public" ? "공공·지방자치" : "기업 일반";
+  if(!state.sector) state.sector = state.type==="public" ? "공공·지방자치" : state.type==="store" ? "소상공인 매장" : "기업 일반";
   if(!state.geo) state.geo = state.type==="public" ? "대한민국" : "대한민국";
   var skey = sectorKey(state.sector + " " + state.name);
   if(state.type==="public") skey = "public";
 
   function tv(k){
     var L = T[state.lang] || T.ko;
+    if(state.type==="store" && L.store && L.store[k]!=null) return L.store[k];
     if(state.type==="public" && L.pubO && L.pubO[k]!=null) return L.pubO[k];
     if(L[k]!=null) return L[k];
     return T.ko[k];
@@ -1034,7 +1392,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       body:{ko:"본문 정보량",en:"Body content",ja:"本文情報量",vi:"Lượng nội dung",zh:"正文信息量"},
       contact:{ko:"연락처·주소",en:"Contact details",ja:"連絡先・住所",vi:"Liên hệ · địa chỉ",zh:"联系方式 · 地址"},
       lang:{ko:"언어 선언",en:"Language tag",ja:"言語宣言",vi:"Khai báo ngôn ngữ",zh:"语言声明"},
-      hreflang:{ko:"다국어 hreflang",en:"hreflang",ja:"hreflang",vi:"hreflang",zh:"hreflang"}
+      hreflang:{ko:"다국어 hreflang",en:"hreflang",ja:"hreflang",vi:"hreflang",zh:"hreflang"},
+      store_info:{ko:"매장 정보(주소·업종)",en:"Store info",ja:"店舗情報",vi:"Thông tin quán",zh:"门店信息"},
+      directory:{ko:"KAMF 디렉토리 등록",en:"KAMF listing",ja:"KAMFディレクトリ登録",vi:"Danh bạ KAMF",zh:"KAMF 目录登记"},
+      consent:{ko:"사장님 동의",en:"Owner consent",ja:"店主同意",vi:"Đồng ý của chủ quán",zh:"店主同意"},
+      website:{ko:"홈페이지",en:"Website",ja:"ホームページ",vi:"Website",zh:"网站"},
+      menu:{ko:"메뉴 등록",en:"Menu",ja:"メニュー登録",vi:"Thực đơn",zh:"菜单登记"},
+      hours:{ko:"영업시간 등록",en:"Opening hours",ja:"営業時間登録",vi:"Giờ mở cửa",zh:"营业时间登记"},
+      booking:{ko:"예약 접수",en:"Booking",ja:"予約受付",vi:"Đặt bàn",zh:"预订接待"}
     },
     cache:{}, monPromise:null
   };
@@ -1097,16 +1462,129 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       });
   }
 
+  /* ── 이름만 있는 매장·기업 — 상호(또는 지역+상호)로 등록부를 조회한다 ───────
+     · KAMF 매장이면 kamf_readiness(7항목) 실측값을 그대로 쓴다.
+     · 등록 전 매장은 지어내지 않고 7항목 0점 · AI 미인식으로 정직하게 표시한다. */
+  var READINESS_W = {store_info:20,directory:15,consent:20,website:15,menu:10,hours:10,booking:10};
+  var READINESS_KEYS = ["store_info","directory","consent","website","menu","hours","booking"];
+
+  function readinessZeroItems(){
+    return READINESS_KEYS.map(function(k){ return {key:k, got:0, max:READINESS_W[k], status:"fail"}; });
+  }
+  function auditPost(body){
+    return fetch(GEO.api, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)})
+      .then(function(r){
+        return r.json().then(function(j){
+          if(!r.ok || !j || j.ok === false) throw new Error("audit "+((j&&j.error)||r.status));
+          return j;
+        });
+      });
+  }
+
+  /* 주소는 geo.aidodo.kr 과 같은 관례를 따른다 — 시·군·구(마지막 토큰) + 상호.
+     ("전북 익산" 처럼 도+시를 붙이면 디렉토리 조회가 되지 않고, "익산 서울식당" 은 찾는다.) */
+  function district(){
+    var toks = pretty(state.geo).split(/[\s_]+/).filter(function(x){ return !!x; });
+    return toks.length ? toks[toks.length-1] : "";
+  }
+  function geoByName(){
+    var q = state.type==="store"
+      ? (district()+" "+pretty(state.name)).trim()
+      : pretty(state.name).trim();
+    var key = "n:"+q.toLowerCase();
+    var hit = geoCacheGet(key);
+    if(hit) return Promise.resolve(hit);
+    return auditPost({url_or_name:q, business_type:(state.type==="store"?"store":"company"), lang:state.lang})
+      .then(function(j){
+        var sc = j.score || {};
+        var kr = j.kamf_readiness || null;
+        var res = j.resolution || {};
+        var matches = j.directory_matches || [];
+        if(sc.available && sc.value != null && (sc.breakdown||[]).length){
+          return geoCacheSet(key, {status:"ok", src:"live", at:j.at || new Date().toISOString(),
+            host:hostOf((j.site && j.site.url) || "") || (res.area || ""),
+            score:sc.value, grade:sc.grade,
+            items:(sc.breakdown||[]).map(function(b){ return {key:b.key, got:b.points, max:b.max, status:b.status}; }),
+            name:j.name || q, area:res.area || "", address:res.address || "", matches:matches});
+        }
+        if(state.type==="store" && kr && kr.available && kr.value != null){
+          return geoCacheSet(key, {status:"kamf", src:"kamf", at:j.at || new Date().toISOString(),
+            value:kr.value, grade:kr.grade,
+            items:(kr.items||[]).map(function(i){
+              return {key:i.key, got:(i.status==="pass" ? (READINESS_W[i.key]||0) : 0), max:READINESS_W[i.key]||0, status:i.status};
+            }),
+            name:res.name || j.name || q, area:res.area || "", address:res.address || "", matches:matches});
+        }
+        return geoCacheSet(key, {status:"unseen", at:j.at || new Date().toISOString(),
+          name:j.name || q, area:res.area || "",
+          note:(state.lang==="ko" ? res.directory_note_ko : res.directory_note_en) || "",
+          items:readinessZeroItems(), matches:matches});
+      });
+  }
+
+  /* ── 같은 동네 동종 매장 — KAMF 디렉토리에서 실제로 조회된 매장만 쓴다 ─────
+     · 점수는 api 의 7항목 가중치(매장정보20·디렉토리15·동의20·홈페이지15·메뉴10·영업시간10·예약10)로
+       실제 조회된 필드만 가지고 계산한다. 메뉴·영업시간·예약은 사장님 연결 전이므로 0점이다. */
+  var NB = {data:null};
+
+  function storeKeyword(){
+    var s = String((state.sector||"")+" "+(state.name||"")).toLowerCase();
+    if(/카페|커피|cafe|coffee|喫茶/.test(s)) return "카페";
+    if(/주점|술|호프|이자카야|bar|pub|居酒屋/.test(s)) return "주점";
+    if(/미용|헤어|네일|hair|nail|salon|美容/.test(s)) return "미용";
+    if(/마트|편의|소매|mart|convenience|retail/.test(s)) return "마트";
+    if(/분식|김밥|떡볶이|snack/.test(s)) return "분식";
+    if(/치킨|닭|chicken/.test(s)) return "치킨";
+    if(/베이커리|빵|제과|bakery|bread/.test(s)) return "빵";
+    return "식당";
+  }
+  function neighborScore(m){
+    var got = 0, pass = 0;
+    if(m.store_name && m.address){ got += READINESS_W.store_info; pass++; }
+    if(m.kamf_registered){ got += READINESS_W.directory; pass++; }
+    if(m.consent && m.consent.registered){ got += READINESS_W.consent; pass++; }
+    if(m.website){ got += READINESS_W.website; pass++; }
+    return {value:got, pass:pass};
+  }
+  function geoNeighbors(){
+    if(state.type!=="store") return Promise.resolve(null);
+    var area = district();
+    if(!area) return Promise.resolve({status:"noarea"});
+    var kw = storeKeyword();
+    var key = "d:"+area.toLowerCase()+"|"+kw;
+    var hit = geoCacheGet(key);
+    if(hit) return Promise.resolve(hit);
+    return auditPost({url_or_name:(area+" "+kw).trim(), business_type:"store", lang:state.lang})
+      .then(function(j){
+        var mine = String(pretty(state.name)).replace(/\s+/g,"");
+        var ms = (j.directory_matches||[]).filter(function(m){
+          return String(m.store_name||"").replace(/\s+/g,"") !== mine;
+        });
+        var apiFirst = j.kamf_readiness;
+        var list = ms.slice(0,3).map(function(m,i){
+          var s = neighborScore(m);
+          if(i===0 && apiFirst && apiFirst.available && apiFirst.value!=null) s.value = apiFirst.value;
+          return {name:m.store_name, dong:m.dong||"", address:m.address||"", value:s.value, pass:s.pass};
+        });
+        return geoCacheSet(key, {status:list.length ? "ok" : "empty", area:area, keyword:kw, list:list, at:j.at});
+      })
+      .catch(function(){ return {status:"fail", area:area}; });
+  }
+
   function geoMeasure(){
     var host = hostOf(state.url);
-    if(!host) return Promise.resolve({status:"nourl"});
-    var hit = geoCacheGet(host);
-    if(hit) return Promise.resolve(hit);
-    if(GEO.family[host]){
-      return geoAuto(host).catch(function(){ return geoLive(state.url, host); })
-        .catch(function(){ return {status:"fail", host:host}; });
+    if(host){
+      var hit = geoCacheGet(host);
+      if(hit) return Promise.resolve(hit);
+      if(GEO.family[host]){
+        return geoAuto(host).catch(function(){ return geoLive(state.url, host); })
+          .catch(function(){ return {status:"fail", host:host}; });
+      }
+      return geoLive(state.url, host).catch(function(){ return {status:"fail", host:host}; });
     }
-    return geoLive(state.url, host).catch(function(){ return {status:"fail", host:host}; });
+    /* 홈페이지가 없어도 상호·지역이 있으면 등록부(공식 홈페이지·KAMF 매장)에서 실측한다. */
+    if(pretty(state.name).trim()) return geoByName().catch(function(){ return {status:"fail"}; });
+    return Promise.resolve({status:"nourl"});
   }
 
   /* ── 렌더 ───────────────────────────────────── */
@@ -1125,6 +1603,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     scoreDesc:document.getElementById("scoreDesc"),
     axes:document.getElementById("axes"),
     geoNote:document.getElementById("geoNote"),
+    neighbor:document.getElementById("neighbor"),
+    chatT:document.querySelector('#chatH [data-k="chatT"]'),
     geoLink:document.getElementById("geoLink"),
     chatAva:document.getElementById("chatAva"),
     chatWho:document.getElementById("chatWho"),
@@ -1141,14 +1621,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
 
   function renderShell(){
     document.documentElement.lang = state.lang;
-    document.title = pretty(state.name||"AIDODO") + " AI 고객센터 샘플 · AIDODO";
+    document.title = pretty(state.name||"AIDODO") + (state.type==="store" ? " AI 매장 매니저 샘플 · AIDODO" : " AI 고객센터 샘플 · AIDODO");
     document.querySelectorAll("[data-k]").forEach(function(n){
       var k=n.getAttribute("data-k");
-      if(k==="geoLink") return;
+      if(k==="geoLink" || k==="chatT") return;
       n.textContent = t(k);
     });
     el.name.textContent = pretty(state.name);
-    el.kind.textContent = state.type==="public" ? t("kindPublic") : t("kindCorp");
+    el.kind.textContent = state.type==="public" ? t("kindPublic") : state.type==="store" ? t("kindStore") : t("kindCorp");
     el.sector.textContent = pretty(state.sector);
     el.sector.hidden = !state.sector;
     el.geo.textContent = pretty(state.geo);
@@ -1158,6 +1638,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     else { el.host.removeAttribute("href"); el.host.removeAttribute("target"); }
     renderGeo();
     el.chatAva.textContent = "AI";
+    if(el.chatT) el.chatT.textContent = t("chatT", {name:pretty(state.name)});
     el.chatWho.textContent = t("chatAgentName",{name:pretty(state.name)});
     el.chatInput.placeholder = t("inputPh");
     el.ctaLead.textContent = t("ctaLead");
@@ -1166,19 +1647,46 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.lang.value = state.lang;
     renderBenefits();
     renderChat(true);
+    loadNeighbors();
   }
 
   /* ── GEO 카드 렌더(실측값) ─────────────────────── */
   function geoRingSet(v){
     el.ring.style.setProperty("--p", Math.max(0,Math.min(100,Number(v)||0)));
   }
+  function geoNum(v){
+    el.scoreVal.textContent = String(v);
+    el.scoreVal.classList.remove("is-txt");
+  }
+  function geoText(txt){
+    el.scoreVal.textContent = txt;
+    el.scoreVal.classList.add("is-txt");
+  }
+  function setDesc(text, hook){
+    el.scoreDesc.textContent = text;
+    el.scoreDesc.classList.toggle("hook", !!hook);
+  }
+  function geoItems(items){
+    var pass = 0;
+    var rows = (items||[]).map(function(it){
+      if(it.status==="pass") pass++;
+      var cls = it.status==="pass" ? "ok" : it.status==="partial" ? "part" : "fail";
+      var nm = geoLabel(it.key);
+      return '<span class="it '+cls+'"><em title="'+esc(nm)+'">'+esc(nm)+'</em><b>'+it.got+'/'+it.max+'</b></span>';
+    }).join("");
+    el.axes.innerHTML = items && items.length
+      ? '<div class="axgrid">'+rows+'</div><p class="axsum">'+esc(t("itemPass",{p:pass,n:items.length}))+'</p>'
+      : "";
+    return pass;
+  }
   function renderGeoLoading(){
     el.scoreUnit.textContent = t("scoreUnit");
-    el.scoreVal.textContent = "—";
+    geoText("—");
     geoRingSet(0);
     el.ring.classList.add("is-wait");
+    el.ring.classList.remove("is-low");
     el.scoreLvl.textContent = t("measuringLvl");
-    el.scoreDesc.textContent = t("measuringDesc");
+    setDesc(t("measuringDesc"), false);
     el.geoSrc.className = "src wait";
     el.geoSrc.textContent = t("srcMeasuring");
     el.axes.innerHTML = "";
@@ -1186,39 +1694,77 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.geoLink.textContent = t("geoLink");
   }
   function renderGeoPending(kind){
-    el.scoreUnit.textContent = t("scoreUnit");
-    el.scoreVal.textContent = "—";
+    var m = kind==="nourl" ? ["srcPending","noUrlDesc"]
+          : kind==="unreachable" ? ["srcUnreach","unreachDesc"]
+          : kind==="nosite" ? ["srcNoSite","noSiteDesc"]
+          : ["srcFail","failDesc"];
+    geoText("?");
+    el.scoreUnit.textContent = "/ 100 · " + t(m[0]);
     geoRingSet(0);
     el.ring.classList.add("is-wait");
+    el.ring.classList.remove("is-low");
     el.scoreLvl.textContent = t("pendingLvl");
-    el.scoreDesc.textContent = t(kind==="nourl" ? "noUrlDesc" : kind==="unreachable" ? "unreachDesc" : kind==="nosite" ? "noSiteDesc" : "failDesc");
+    setDesc(t(m[1]), false);
     el.geoSrc.className = "src wait";
-    el.geoSrc.textContent = t(kind==="nourl" ? "srcPending" : kind==="unreachable" ? "srcUnreach" : kind==="nosite" ? "srcNoSite" : "srcFail");
+    el.geoSrc.textContent = t(m[0]);
     el.axes.innerHTML = "";
     el.geoNote.innerHTML = t("geoNotePending");
     el.geoLink.textContent = t("geoLink");
   }
   function renderGeoResult(v){
-    var lvl = v.score>=85 ? ["lvlHigh","descHigh"] : v.score>=65 ? ["lvlMid","descMid"] : ["lvlLow","descLow"];
-    var pass = 0;
-    var rows = (v.items||[]).map(function(it){
-      if(it.status==="pass") pass++;
-      var cls = it.status==="pass" ? "ok" : it.status==="partial" ? "part" : "fail";
-      var nm = geoLabel(it.key);
-      return '<span class="it '+cls+'"><em title="'+esc(nm)+'">'+esc(nm)+'</em><b>'+it.got+'/'+it.max+'</b></span>';
-    }).join("");
+    var hook = Number(v.score) < 60;
+    var lvl = v.score>=85 ? ["lvlHigh","descHigh"] : v.score>=60 ? ["lvlMid","descMid"] : ["lvlLow","descLow"];
+    geoNum(v.score);
     el.scoreUnit.textContent = t("scoreUnit");
-    el.scoreVal.textContent = v.score;
     geoRingSet(v.score);
     el.ring.classList.remove("is-wait");
-    el.scoreLvl.textContent = t("gradePfx",{g:v.grade}) + " · " + t(lvl[0]);
-    el.scoreDesc.textContent = t(lvl[1]);
-    el.geoSrc.className = "src";
+    el.ring.classList.toggle("is-low", hook);
+    el.scoreLvl.textContent = t("gradePfx",{g:v.grade||"—"}) + " · " + t(lvl[0]);
+    if(hook && (state.type==="store" || state.type==="corp")) setDesc(t(state.type==="store" ? "hook" : "hookCorp"), true);
+    else setDesc(t(lvl[1]), false);
+    el.geoSrc.className = "src" + (hook ? " low" : "");
     el.geoSrc.textContent = t(v.src==="auto" ? "srcAuto" : "srcLive", {at:geoWhen(v.at)});
-    el.axes.innerHTML = '<div class="axgrid">'+rows+'</div>'+
-      '<p class="axsum">'+esc(t("itemPass",{p:pass,n:(v.items||[]).length}))+'</p>';
+    geoItems(v.items);
     el.geoNote.innerHTML = t(v.src==="auto" ? "geoNoteAuto" : "geoNoteLive",
       {host:esc(v.host||""), at:esc(geoWhen(v.at)), n:(v.items||[]).length});
+    el.geoLink.textContent = t("geoLink");
+  }
+  /* KAMF 매장 — 홈페이지 없이 7항목 실측값 */
+  function renderGeoKamf(v){
+    var low = Number(v.value) < 60;
+    geoNum(v.value);
+    el.scoreUnit.textContent = t("scoreUnit");
+    geoRingSet(v.value);
+    el.ring.classList.remove("is-wait");
+    el.ring.classList.toggle("is-low", low);
+    el.scoreLvl.textContent = t("gradePfx",{g:v.grade||"—"}) + " · " +
+      (v.value>=85 ? t("lvlHigh") : v.value>=70 ? t("lvlMid") : t("lvlLow"));
+    setDesc(low ? t("hook") : t("kamfDesc"), low);
+    el.geoSrc.className = "src" + (low ? " low" : "");
+    el.geoSrc.textContent = t("srcKamf", {at:geoWhen(v.at)});
+    geoItems(v.items);
+    el.geoNote.innerHTML = t("kamfNote") + (v.address ? "<br>📍 "+esc(v.address) : "");
+    el.geoLink.textContent = t("geoLink");
+  }
+  /* 등록 전 매장·기업 — 빈 칸 대신 0/100 과 AI 미인식 상태를 분명하게 */
+  function renderGeoUnseen(v){
+    var isStore = state.type==="store";
+    geoNum(0);
+    el.scoreUnit.textContent = t("unitUnseen");
+    geoRingSet(0);
+    el.ring.classList.remove("is-wait");
+    el.ring.classList.add("is-low");
+    el.scoreLvl.textContent = isStore ? t("unseenLvl") : t("unseenLvlCorp");
+    setDesc(isStore ? t("hook") : t("hookCorp"), true);
+    el.geoSrc.className = "src low";
+    el.geoSrc.textContent = isStore ? t("srcUnseen") : t("srcNoSite");
+    if(isStore){
+      geoItems(v.items && v.items.length ? v.items : readinessZeroItems());
+      el.geoNote.innerHTML = t("unseenNote") + (v.note ? "<br>"+esc(v.note) : "");
+    } else {
+      el.axes.innerHTML = "";
+      el.geoNote.innerHTML = t("unseenNoteCorp") + (v.note ? "<br>"+esc(v.note) : "");
+    }
     el.geoLink.textContent = t("geoLink");
   }
   function renderGeo(){
@@ -1227,10 +1773,58 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     geoMeasure().then(function(v){
       if(tick !== geoTick) return;
       if(v && v.status==="ok") renderGeoResult(v);
+      else if(v && v.status==="kamf") renderGeoKamf(v);
+      else if(v && v.status==="unseen") renderGeoUnseen(v);
       else renderGeoPending(v ? v.status : "fail");
+      ownValue = (v && v.status==="ok") ? Number(v.score)||0
+               : (v && v.status==="kamf") ? Number(v.value)||0
+               : (v && v.status==="unseen") ? 0 : null;
+      renderNeighborCard();
     }, function(){
-      if(tick === geoTick) renderGeoPending("fail");
+      if(tick === geoTick){ renderGeoPending("fail"); ownValue = null; renderNeighborCard(); }
     });
+  }
+
+  /* ── 같은 동네 동종 매장 비교 카드 ─────────────── */
+  var ownValue = null;
+  function nbRowHtml(name, dong, value, mine){
+    var pct = Math.max(0, Math.min(100, Number(value)||0));
+    return '<div class="nb-row'+(mine?" mine":"")+'">'+
+      '<span class="nm">'+esc(name)+(dong?" <small>"+esc(dong)+"</small>":"")+'</span>'+
+      '<span class="v">'+esc(t("nbMoney",{v:pct,n:0}))+'</span>'+
+      '<span class="nb-bar"><i style="width:'+pct+'%"></i></span></div>';
+  }
+  function renderNeighborCard(){
+    if(state.type!=="store" || !el.neighbor) return;
+    el.neighbor.hidden = false;
+    var head = '<div class="nb-head"><b>📍 '+esc(t("nbT"))+'</b>'+
+      ((NB.data && NB.data.area) ? '<span>'+esc(t("nbSub",{area:NB.data.area}))+'</span>' : '')+'</div>';
+    var mine = ownValue==null ? 0 : ownValue;
+    var rows = nbRowHtml(t("nbMine")+" · "+pretty(state.name), pretty(state.geo), mine, true);
+    var list = (NB.data && NB.data.list) || [];
+    list.forEach(function(n){ rows += nbRowHtml(n.name, n.dong || n.address || "", n.value, false); });
+    var body;
+    if(!NB.data){ body = '<p class="nb-msg plain">'+esc(t("nbLoading"))+'</p>'; }
+    else if(!list.length){ body = '<p class="nb-msg plain">'+esc(t("nbEmpty"))+'</p>'; }
+    else {
+      var best = list.slice().sort(function(a,b){ return b.value-a.value; })[0];
+      var ahead = list.filter(function(n){ return n.value > mine; });
+      if(best.value >= 60){
+        body = '<p class="nb-msg hot">'+esc(t("nbAhead",{name:best.name,dong:best.dong||best.address||"",v:best.value,mine:mine}))+'</p>';
+      } else {
+        body = '<p class="nb-msg trophy">'+esc(t("nbTrophy"))+'</p>'+
+          (ahead.length ? '<p class="nb-msg hot">'+esc(t("nbAheadLow",{n:ahead.length,v:ahead[0].value,mine:mine}))+'</p>' : '');
+      }
+    }
+    el.neighbor.innerHTML = head + '<div class="nb-rows">'+rows+'</div>' + body +
+      '<p class="nb-first">'+esc(t("nbFirst"))+'</p>' +
+      '<div class="nb-foot">'+esc(t("nbFoot"))+'</div>';
+  }
+  function loadNeighbors(){
+    if(state.type!=="store") return;
+    NB.data = null;
+    renderNeighborCard();
+    geoNeighbors().then(function(d){ NB.data = d || {status:"fail"}; renderNeighborCard(); });
   }
 
   /* ── 정식 연동 시 바로 얻는 4가지 ───────────────── */
@@ -1254,6 +1848,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.benNote.textContent = t("benNote");
   }
 
+  var STORE_QUICK = ["store_hours","store_booking","store_menu"];
   var greeted=false;
   function renderChat(reset){
     if(reset) greeted=false;
@@ -1262,7 +1857,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       addBot(t("greet",{name:"<b>"+esc(pretty(state.name))+"</b>"}));
       greeted=true;
     }
-    el.quick.innerHTML = (SECTOR_INTENTS[skey]||SECTOR_INTENTS.generic).map(function(id){
+    var ids = state.type==="store" ? STORE_QUICK : (SECTOR_INTENTS[skey]||SECTOR_INTENTS.generic);
+    el.quick.innerHTML = ids.map(function(id){
       return '<button class="qbtn" type="button" data-intent="'+id+'">'+esc(intentLabel(id))+'</button>';
     }).join("");
     if(!el.chatLog.children.length) addBot(t("greet",{name:"<b>"+esc(state.name)+"</b>"}));
@@ -1283,11 +1879,20 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   function addUser(text){ bubble(esc(text), "user", ""); }
 
   function intentLabel(id){
+    if(state.type==="store"){
+      if(id==="store_booking") return t("q2");
+      if(id==="store_menu") return t("q3");
+      return t("q1");
+    }
     if(skey==="public" && id==="info" && T[state.lang].infoPublic) return T[state.lang].infoPublic;
     return (INTENTS[id]||INTENTS.info).q[state.lang];
   }
 
   function answerFor(intentId){
+    if(state.type==="store"){
+      var key = intentId==="store_hours" ? "a1" : intentId==="store_booking" ? "a2" : intentId==="store_menu" ? "a3" : "aGeneric";
+      return '<p>'+esc(t(key,{name:pretty(state.name)}))+'</p><p style="color:#5a6883">'+esc(t("close"))+'</p>';
+    }
     var line = (SECTOR_LINES[skey]||SECTOR_LINES.generic)[state.lang] || SECTOR_LINES.generic.ko;
     var it = INTENTS[intentId] || INTENTS.info;
     var body = (skey==="public" && it.aPublic) ? it.aPublic[state.lang] : (it.a[state.lang] || it.a.ko);
@@ -1319,7 +1924,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   }
 
   function detectIntent(text){
-    var x=(text||"").toLowerCase();
+    var x=String(text||"").toLowerCase();
+    if(state.type==="store"){
+      if(/예약|자리|인원|방문|단체|booking|reserve|table|予約|đặt bàn|预订/.test(x)) return "store_booking";
+      if(/메뉴|추천|뭐|먹|가격|음식|포장|menu|price|dish|food|メニュー|thực đơn|món|菜单|价格/.test(x)) return "store_menu";
+      if(/영업|시간|주차|몇\s*시|오픈|문\s*닫|휴무|hour|open|parking|close|営業|駐車|giờ|đỗ xe|mở cửa|营业|停车/.test(x)) return "store_hours";
+      return "store_other";
+    }
     for(var i=0;i<KEYWORDS.length;i++){
       var list=KEYWORDS[i][1];
       for(var j=0;j<list.length;j++){ if(x.indexOf(list[j])>=0) return KEYWORDS[i][0]; }
