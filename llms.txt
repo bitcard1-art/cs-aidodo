@@ -148,9 +148,9 @@ English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-154
 
 ## 11. 이 사이트의 GEO 파일
 
-- https://cs.aidodo.kr/llms.txt · https://cs.aidodo.kr/llms-full.txt
-- https://cs.aidodo.kr/robots.txt · https://cs.aidodo.kr/sitemap.xml
-- JSON-LD(Organization · WebSite · FAQPage)는 https://cs.aidodo.kr/ 페이지 안에 있습니다.
+- [llms.txt](https://cs.aidodo.kr/llms.txt) · [llms-full.txt](https://cs.aidodo.kr/llms-full.txt)
+- [robots.txt](https://cs.aidodo.kr/robots.txt) · [sitemap.xml](https://cs.aidodo.kr/sitemap.xml)
+- JSON-LD(Organization · WebSite · FAQPage)는 [상담 화면](https://cs.aidodo.kr/) 안에 있습니다.
 
 English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap.xml and inline JSON-LD (Organization, WebSite, FAQPage).
 

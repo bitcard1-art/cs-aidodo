@@ -43,8 +43,8 @@
    "faqVisible": {
     "h2": "자주 묻는 질문",
     "questions": 8,
-    "answers": 9,
-    "height": 738,
+    "answers": 11,
+    "height": 792,
     "panelPad": "18px 20px"
    },
    "h1": 1
@@ -118,8 +118,8 @@
    "faqVisible": {
     "h2": "자주 묻는 질문",
     "questions": 8,
-    "answers": 9,
-    "height": 1231,
+    "answers": 11,
+    "height": 1235,
     "panelPad": "18px 20px"
    },
    "h1": 1
