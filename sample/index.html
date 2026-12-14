@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>AIDODO AI 고객센터 샘플 — cs.aidodo.kr/sample</title>
+<meta name="description" content="공개 홈페이지 정보를 바탕으로 미리 구성한 도입 전 시범 샘플입니다. 대표·담당자 승인 전에는 대외 비공개이며 공식 제휴가 아닙니다.">
+<meta property="og:title" content="AIDODO AI 고객센터 샘플">
+<meta property="og:description" content="공개 홈페이지 기반 자동 생성 시범 샘플 · 승인 전 대외 비공개">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#eef1f7; --surface:#fff; --surface2:#f5f7fc; --ink:#111f3c; --muted:#5a6883;
+  --line:#d9dfec; --navy:#0f1e40; --navy2:#17305c; --accent:#0e9f8a; --accent-ink:#06705f;
+  --accent-soft:#e6f7f3; --violet:#4c3b8f; --violet-soft:#eeebfa;
+  --warn:#8a5a00; --warn-bg:#fff7e6; --warn-line:#f2c14e;
+  --radius:16px; --shadow:0 10px 26px rgba(15,30,64,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans Kr","Segoe UI",Roboto,sans-serif;
+  line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+a{color:var(--accent-ink)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+p{margin:0}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ── 시범 샘플 고지 바 ─────────────────────────── */
+.demo-bar{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:var(--warn);
+  padding:10px 20px;font-size:12.5px;line-height:1.5}
+.demo-bar-in{max-width:1200px;margin:0 auto;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.demo-tag{display:inline-flex;align-items:center;gap:6px;background:#8a5a00;color:#fff;font-weight:800;
+  font-size:11px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;flex:none}
+.demo-bar b{font-weight:800}
+.demo-bar .sep{color:#c99a3c}
+
+/* ── header ───────────────────────────────────── */
+header.top{background:linear-gradient(120deg,#0f1e40,#17305c 55%,#0d2a45);color:#fff;padding:18px 0 26px}
+.top-inner{max-width:1200px;margin:0 auto;padding:0 20px}
+.brand-row{display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand-id{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#c6d2e8}
+.brand-id .dot{width:22px;height:22px;border-radius:7px;background:var(--accent);display:inline-flex;
+  align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#04302a}
+.lang-pick{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.4);
+  border-radius:10px;padding:0 8px;min-height:38px;background:rgba(255,255,255,.1)}
+.lang-pick span[aria-hidden]{font-size:13px;line-height:1}
+.lang-pick select{min-height:36px;border:0;background:transparent;color:#fff;padding:0 20px 0 2px;font-weight:700;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 4px center}
+.lang-pick select option{color:#111f3c}
+.org{margin-top:18px}
+.org .kind{display:inline-flex;align-items:center;gap:6px;background:rgba(94,234,212,.14);
+  border:1px solid rgba(94,234,212,.45);color:#a7f3e6;font-size:11.5px;font-weight:800;
+  padding:3px 10px;border-radius:999px;letter-spacing:.02em}
+.org h1{margin-top:10px;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em}
+.org h1 .lbl{color:#5eead4}
+.org .meta{margin-top:10px;display:flex;gap:7px 9px;flex-wrap:wrap;align-items:center}
+.org .meta .mtag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#dbe6f7;max-width:100%}
+.org .meta .mbasis{color:#9fb2d2;font-size:12.5px}
+.org .meta a{color:#a7f3e6;text-decoration:none;font-size:12.5px}
+.org .meta a:hover{text-decoration:underline}
+.preset-bar{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.preset-bar[hidden]{display:none}
+.preset-bar .plbl{font-size:11.5px;font-weight:800;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
+.preset-bar button{border:1px solid var(--line);background:#fff;color:#33415c;border-radius:999px;
+  padding:4px 11px;font-size:12px;font-weight:700}
+.preset-bar button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.preset-bar button[aria-pressed="true"]{background:#0f1e40;border-color:#0f1e40;color:#fff}
+
+/* ── layout ───────────────────────────────────── */
+main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
+.grid-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.p-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px 12px;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface)}
+.p-head h2{font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.p-head .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+  border-radius:6px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;flex:none}
+.p-head .aside{font-size:12px;color:var(--muted)}
+
+/* ── GEO 카드 ─────────────────────────────────── */
+.score-wrap{padding:15px 16px 4px;display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:92px;height:92px;flex:none;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--p) * 1%),#e8edf6 0);display:grid;place-items:center}
+.ring::after{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+.ring .val{position:relative;z-index:1;text-align:center;line-height:1.1}
+.ring .val b{display:block;font-size:23px;letter-spacing:-.03em}
+.ring .val small{font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.score-txt{min-width:0}
+.score-txt .lvl{font-size:13px;font-weight:800;color:var(--accent-ink)}
+.score-txt p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.axes{padding:6px 16px 12px;display:flex;flex-direction:column;gap:9px}
+.ax{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:1px 10px;font-size:12.5px}
+.ax .nm{font-weight:700;color:#2b3a57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax .v{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ax .bar{grid-column:1 / -1;height:6px;background:#eaeff8;border-radius:999px;overflow:hidden}
+.ax .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0e9f8a,#4fd3ba)}
+.ax .bar i.low{background:linear-gradient(90deg,#d97706,#f0b44a)}
+.geo-note{margin:0 16px 14px;background:var(--surface2);border:1px dashed var(--line);border-radius:10px;
+  padding:9px 11px;font-size:11.8px;color:#4a5876;line-height:1.55}
+.geo-foot{border-top:1px solid var(--line);padding:11px 16px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fbfcff}
+.geo-foot .lbl{font-size:12.5px;font-weight:700;color:#2b3a57}
+.tlink{font-size:12.5px;font-weight:800;text-decoration:none;color:var(--accent-ink);white-space:nowrap}
+.tlink:hover{text-decoration:underline}
+
+/* ── 채팅 ─────────────────────────────────────── */
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.ava{width:40px;height:40px;border-radius:12px;background:var(--violet-soft);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.chat-head .who{min-width:0}
+.chat-head .who b{display:block;font-size:14px}
+.chat-head .who span{font-size:12px;color:var(--muted)}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px}
+.live i{width:6px;height:6px;border-radius:50%;background:#d97706;display:inline-block}
+.chat-log{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:400px;
+  overflow-y:auto;background:linear-gradient(#fbfcff,#f6f9fd)}
+.msg{display:flex;gap:8px;max-width:94%;min-width:0}
+.msg .mia{width:30px;height:30px;border-radius:9px;background:var(--violet-soft);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;
+  padding:11px 14px;font-size:14px;min-width:0;box-shadow:0 2px 6px rgba(15,30,64,.04)}
+.bubble p + p{margin-top:7px}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg.user .bubble{background:#0f1e40;color:#eaf0fb;border-color:transparent;border-radius:14px 4px 14px 14px}
+.msg.user .mia{background:var(--accent-soft);color:var(--accent-ink)}
+.tagp{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:1px 7px;
+  border-radius:999px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);margin-bottom:6px}
+.typing{display:inline-flex;gap:4px;padding:3px 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:#93a1ba;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:11px 16px;border-top:1px solid var(--line);background:#fff}
+.qbtn{border:1px solid var(--line);background:var(--surface2);color:#22304c;border-radius:999px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;text-align:left;max-width:100%}
+.qbtn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.qbtn[disabled]{opacity:.55;cursor:default}
+.input-row{display:flex;gap:8px;padding:11px 16px 14px;border-top:1px solid var(--line);background:#fff}
+.input-row .btn{flex:none;white-space:nowrap}
+.input-row input{flex:1 1 auto;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;background:#fff;color:var(--ink)}
+.input-row input:focus{outline:2px solid rgba(14,159,138,.35);outline-offset:1px;border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;
+  padding:9px 14px;font-weight:700;font-size:13.5px;min-height:42px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn.ghost{background:#fff}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:12.5px}
+
+/* ── 연결도 ───────────────────────────────────── */
+.flow{padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.node{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfcff;position:relative;min-width:0}
+.node .st{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#7a88a0}
+.node h4{font-size:13.5px;margin-top:5px}
+.node p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.node .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.node .c{font-size:10.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:999px;padding:2px 8px}
+.node.entry{border-color:#bfd3f5;background:#f4f8ff}
+.node.hub{border-color:var(--accent);background:#f1fbf9}
+.node.trace{background:var(--navy);border-color:var(--navy);color:#eaf0fb}
+.node.trace .st{color:#8ea3c6}
+.node.trace p{color:#c6d2e8}
+.node.trace .c{background:rgba(94,234,212,.16);color:#a7f3e6}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+  color:#9aa8c0;font-weight:800;font-size:13px;background:var(--surface);z-index:1}
+.flow-note{border-top:1px solid var(--line);padding:11px 16px;font-size:12px;color:var(--muted);background:#fbfcff}
+
+/* ── 승인 CTA ─────────────────────────────────── */
+.cta{margin-top:18px;border-radius:18px;background:linear-gradient(120deg,#0f1e40,#17305c 60%,#0d2a45);
+  color:#fff;padding:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta .txt{min-width:0;flex:1 1 320px}
+.cta h2{font-size:clamp(18px,2.4vw,22px);letter-spacing:-.02em}
+.cta p{margin-top:7px;color:#c6d2e8;font-size:13.5px;max-width:640px}
+.cta .side{display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:none}
+.btn-cta{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:12px;
+  padding:13px 20px;font-weight:800;font-size:15px;min-height:50px;box-shadow:0 8px 20px rgba(14,159,138,.28)}
+.btn-cta:hover{background:#0b8a77;border-color:#0b8a77}
+.cta .side small{color:#9fb2d2;font-size:11.5px}
+
+/* ── footer ───────────────────────────────────── */
+footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:8px}
+.foot-in{max-width:1200px;margin:0 auto;display:flex;gap:10px 24px;justify-content:space-between;
+  flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.7}
+.foot-in b{color:#2b3a57}
+
+/* ── 모달 ─────────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(9,20,40,.55);z-index:60;display:flex;
+  align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto;
+  box-shadow:0 26px 60px rgba(9,20,40,.35)}
+.modal-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.modal-head h3{font-size:16px}
+.modal-head .x{margin-left:auto;border:0;background:transparent;font-size:21px;line-height:1;color:var(--muted);padding:2px 6px}
+.modal-body{padding:16px 18px}
+.modal-foot{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;
+  flex-wrap:wrap;background:#fbfcff}
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12px;font-weight:800;color:#485772;margin-bottom:5px}
+.fld input,.fld textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 11px;background:#fff;color:var(--ink)}
+.fld input:focus,.fld textarea:focus{outline:2px solid rgba(14,159,138,.32);outline-offset:1px;border-color:var(--accent)}
+.fld .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.fld.err input{border-color:#d64545;background:#fff6f6}
+.errmsg{display:none;font-size:11.5px;color:#b42323;font-weight:700;margin-top:4px}
+.fld.err .errmsg{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;
+  font-size:12.5px;color:#3a4a68;margin-bottom:14px;line-height:1.6}
+.summary b{color:var(--ink)}
+.done-ic{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;margin-bottom:12px}
+.receipt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:800;
+  background:#f1fbf9;border:1px dashed var(--accent);border-radius:10px;padding:11px 13px;text-align:center;
+  letter-spacing:.04em;margin:12px 0;color:var(--accent-ink)}
+.done p{font-size:13px;color:#3a4a68;line-height:1.65}
+.done p + p{margin-top:8px}
+
+@media (max-width:900px){
+  .grid-top{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr}
+  .node:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-11px;transform:translateX(-50%)}
+  .flow{gap:14px}
+}
+@media (max-width:560px){
+  body{font-size:14.5px}
+  main{padding:16px 14px 34px}
+  .top-inner,.demo-bar{padding-left:14px;padding-right:14px}
+  .demo-bar{font-size:12px}
+  .cta{padding:18px}
+  .btn-cta{width:100%;text-align:center}
+  .cta .side{width:100%}
+  .two{grid-template-columns:1fr}
+  .chat-log{max-height:none;min-height:200px}
+  .score-wrap{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .typing i{animation:none}
+}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<!-- 필수 고지 · 시범 샘플 배지 -->
+<div class="demo-bar" role="note">
+  <div class="demo-bar-in">
+    <span class="demo-tag">시범 샘플</span>
+    <span id="demoNotice" data-k="demoNotice">공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="brand-id"><span class="dot">AI</span> AIDODO · cs.aidodo.kr</div>
+      <label class="lang-pick" for="langSelect">
+        <span aria-hidden="true">🌐</span>
+        <select id="langSelect" aria-label="언어 선택 · Language">
+          <option value="ko">KO</option>
+          <option value="en">EN</option>
+          <option value="ja">JA</option>
+          <option value="vi">VI</option>
+          <option value="zh">ZH</option>
+        </select>
+      </label>
+    </div>
+    <div class="org">
+      <span class="kind" id="kindChip">기업</span>
+      <h1><span id="orgName">—</span> <span class="lbl" data-k="h1lbl">AI 고객센터 샘플</span></h1>
+      <div class="meta">
+        <span class="mtag" id="orgSector" hidden></span>
+        <span class="mtag" id="orgGeo" hidden></span>
+        <span class="mbasis" data-k="metaBasis">공개 홈페이지 기준 자동 구성 · 실계약 아님</span>
+        <a id="orgHost" rel="noopener noreferrer nofollow"></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="preset-bar" id="presetBar" role="group" aria-label="예시 보기" hidden>
+  <span class="plbl" data-k="presetLbl">예시 보기</span>
+  <button type="button" data-preset="0">케이알시스</button>
+  <button type="button" data-preset="1">코스메카코리아</button>
+  <button type="button" data-preset="2">전주시청</button>
+</div>
+
+<main>
+  <div class="grid-top">
+    <!-- ① GEO 진단 요약 -->
+    <section class="panel" aria-labelledby="geoH">
+      <div class="p-head">
+        <h2 id="geoH"><span class="num">1</span> <span data-k="geoT">GEO 진단 요약</span></h2>
+        <span class="aside" data-k="geoAside">AI 검색 준비도</span>
+      </div>
+      <div class="score-wrap">
+        <div class="ring" id="ring" style="--p:60"><div class="val"><b id="scoreVal">—</b><small data-k="scoreUnit">/ 100 예시</small></div></div>
+        <div class="score-txt">
+          <div class="lvl" id="scoreLvl">—</div>
+          <p id="scoreDesc"></p>
+        </div>
+      </div>
+      <div class="axes" id="axes"></div>
+      <div class="geo-note" id="geoNote"></div>
+      <div class="geo-foot">
+        <span class="lbl" data-k="geoFootL">실제 점수는 실측으로만 나옵니다</span>
+        <a class="tlink" href="https://geo.aidodo.kr/" target="_blank" rel="noopener noreferrer" id="geoLink" data-k="geoLink">geo.aidodo.kr 실측 진단 ↗</a>
+      </div>
+    </section>
+
+    <!-- ② AI 고객센터 시범 응대 -->
+    <section class="panel" aria-labelledby="chatH">
+      <div class="p-head" style="border-bottom:0;padding-bottom:0;background:transparent">
+        <h2 id="chatH"><span class="num">2</span> <span data-k="chatT">AI 고객센터 시범 응대</span></h2>
+      </div>
+      <div class="chat-head">
+        <div class="ava" id="chatAva">—</div>
+        <div class="who">
+          <b id="chatWho">—</b>
+          <span data-k="chatStatus">시범 응대 중 · 실제 접수 아님</span>
+        </div>
+        <span class="live"><i></i><span data-k="chatLive">DEMO</span></span>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="input-row" id="chatForm" autocomplete="off">
+        <label class="sr" for="chatInput" data-k="inputLabel">질문 입력</label>
+        <input id="chatInput" type="text" placeholder="—" maxlength="200">
+        <button class="btn primary" type="submit" data-k="send">보내기</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ③ 연결도 -->
+  <section class="panel" style="margin-top:18px" aria-labelledby="flowH">
+    <div class="p-head">
+      <h2 id="flowH"><span class="num">3</span> <span data-k="flowT">KAMF 정문 · 내부 에이전트 연결도</span></h2>
+      <span class="aside" data-k="flowAside">정식 연동 시 이 흐름으로 붙습니다</span>
+    </div>
+    <div class="flow" id="flow"></div>
+    <div class="flow-note" id="flowNote"></div>
+  </section>
+
+  <!-- ④ 원클릭 전환 -->
+  <section class="cta" aria-labelledby="ctaH">
+    <div class="txt">
+      <h2 id="ctaH" data-k="ctaT">대표 승인 한 번이면 정식 연동입니다</h2>
+      <p id="ctaLead"></p>
+    </div>
+    <div class="side">
+      <button class="btn-cta" id="applyBtn" type="button" data-k="ctaBtn">대표 승인 및 정식 연동 신청</button>
+      <small data-k="ctaNote">승인 전까지 이 샘플은 검색에 노출되지 않습니다(noindex).</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <b>AIDODO · 주식회사 케이알시스</b> · <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a> ·
+      <a href="https://geo.aidodo.kr/" target="_blank" rel="noopener noreferrer">geo.aidodo.kr</a> ·
+      <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener noreferrer">kamf.aidodo.kr</a>
+    </div>
+    <div id="footNote"></div>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 프리셋 ─────────────────────────────────── */
+  var PRESETS = [
+    { name:"케이알시스", url:"https://www.krsys.net", type:"corp", sector:"IT·AX 솔루션", geo:"경기 광명", lang:"ko" },
+    { name:"코스메카코리아", url:"https://www.cosmecca.com", type:"corp", sector:"제조·화장품", geo:"충북 음성", lang:"ko" },
+    { name:"전주시청", url:"https://www.jeonju.go.kr", type:"public", sector:"공공·지방자치", geo:"전북 전주", lang:"ko" }
+  ];
+
+  /* ── 사전 ───────────────────────────────────── */
+  var T = {
+    ko:{
+      demoNotice:"공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님",
+      h1lbl:"AI 고객센터 샘플", kindCorp:"기업", kindPublic:"공공기관",
+      metaJoin:" · ", metaBasis:"공개 홈페이지 기준 자동 구성 · 실계약 아님",
+      geoT:"GEO 진단 요약", geoAside:"AI 검색 준비도",
+      scoreUnit:"/ 100 예시",
+      lvlHigh:"준비도 양호 (예시)", lvlMid:"보완 여지 있음 (예시)", lvlLow:"개선 폭 큼 (예시)",
+      descHigh:"AI가 회사 정보를 인용할 수 있는 기본 구조가 갖춰진 편입니다. 남은 항목을 채우면 인용 가능성이 더 올라갑니다.",
+      descMid:"일부 항목이 비어 있어 AI 검색에서 인용되기 어려운 구간이 있습니다. 아래 항목부터 채우는 것이 순서입니다.",
+      descLow:"AI 크롤러·구조화 데이터가 거의 없어, 지금은 AI가 이 회사를 잘 모릅니다. 기본 구조부터 세우면 됩니다.",
+      axes:["AI 크롤러 허용(robots)","구조화 데이터(JSON-LD)","제목·메타·H1","llms.txt·사이트맵","FAQ·연락처·다국어"],
+      geoNote:"※ 표시된 수치는 화면 구성을 위한 <b>예시값</b>입니다. 실제 점수는 공개 홈페이지의 16개 항목을 실측해 산출하며, AI가 점수를 만들지 않습니다.",
+      geoFootL:"실제 점수는 실측으로만 나옵니다", geoLink:"geo.aidodo.kr 실측 진단 ↗",
+      chatT:"AI 고객센터 시범 응대", chatStatus:"시범 응대 중 · 실제 접수 아님", chatLive:"DEMO",
+      chatAgentName:"{name} AI 상담 매니저",
+      greet:"안녕하세요. 「{name}」 AI 상담 매니저입니다. 공개 홈페이지를 바탕으로 만든 <b>시범 응대 화면</b>이고, 실제 접수는 아직 연결되어 있지 않습니다. 아래 질문을 눌러 보시면 정식 연동 시 어떤 응대가 되는지 바로 확인하실 수 있습니다.",
+      inputLabel:"질문 입력", inputPh:"궁금한 점을 입력해 보세요", send:"보내기",
+      mockTag:"시범 응답",
+      close:"정식 연동 후에는 이 대화가 접수번호로 남고 담당자에게 배정됩니다.",
+      nudge:"여기까지가 시범 응대입니다. 정식 연동하면 같은 대화가 접수번호로 남고 담당자에게 배정됩니다.",
+      flowT:"KAMF 정문 · 내부 에이전트 연결도", flowAside:"정식 연동 시 이 흐름으로 붙습니다",
+      n1st:"정문", n1t:"KAMF 정문", n1d:"홈페이지·검색·방문·전화 어디로 들어와도 같은 창구로 모입니다.", n1c:["홈페이지","AI 검색","방문·전화"],
+      n2st:"1차 응대", n2t:"AI 고객센터", n2d:"업종·기관 맥락으로 1차 응대하고, 예외만 사람에게 올립니다.", n2c:["5개국어","24시간","1차 처리"],
+      n3st:"내부", n3t:"{dept}", n3d:"{deptDesc}", n3c:["배정","처리 기한"],
+      n4st:"기록", n4t:"TRACE 기록", n4d:"누가·언제·무엇을 처리했는지 남겨 감사와 재현이 됩니다.", n4c:["감사","재현","승인 이력"],
+      deptCorp:"영업기획 · 수주", deptCorpDesc:"견적·납기·계약처럼 판단이 필요한 건만 담당자에게 배정됩니다.",
+      deptPublic:"민원 담당 부서", deptPublicDesc:"민원·서류·방문 건을 담당 부서로 넘기고 처리 기한을 답니다.",
+      flowNote:"샘플 단계에서는 ③④가 예시로만 표시됩니다. 승인 후 담당 부서와 TRACE 원장이 이 자리에 실제로 연결됩니다.",
+      ctaT:"대표 승인 한 번이면 정식 연동입니다",
+      ctaLead:"샘플을 보시고 방향이 맞으면 아래 버튼으로 정식 연동을 신청하실 수 있습니다. 담당자·연락처만 남기면 되고, 연동 일정과 범위는 AIDODO 담당자가 확인해 안내합니다.",
+      ctaBtn:"대표 승인 및 정식 연동 신청",
+      ctaNote:"승인 전까지 이 샘플은 검색에 노출되지 않습니다(noindex).",
+      footNote:"이 페이지는 공개된 홈페이지 정보만으로 자동 구성한 시범 샘플입니다. 상표·로고·제휴 표시를 하지 않으며, 실제 서비스가 아닙니다.",
+      mT:"대표 승인 및 정식 연동 신청",
+      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
+      mName:"담당자명", mNamePh:"예) 홍길동", mRole:"직함 (선택)", mRolePh:"예) 대표 / 이사",
+      mContact:"연락처 (전화 또는 이메일)", mContactPh:"010-0000-0000 또는 name@company.com",
+      mMemo:"메모 (선택)", mMemoPh:"궁금한 점이나 원하는 연동 범위",
+      mAgree:"위 내용으로 정식 연동 검토를 요청합니다. (시범 화면이며 실제 발송은 없습니다)",
+      mCancel:"취소", mSubmit:"신청 접수",
+      mErrName:"담당자명을 입력해 주세요.", mErrContact:"연락처를 전화번호나 이메일 형식으로 입력해 주세요.", mErrAgree:"확인 항목에 체크해 주세요.",
+      mDoneT:"정식 연동 신청이 접수되었습니다",
+      mDone1:"담당자 <b>{who}</b> · {contact}",
+      mDone2:"이 화면은 시연용이므로 실제 전송·저장은 이루어지지 않습니다. AIDODO 담당자가 확인하면 정식 연동 일정과 범위를 안내합니다.",
+      mDone3:"승인 전까지 이 샘플은 검색에 노출되지 않고 외부에 공개되지 않습니다.",
+      mClose:"닫기",
+      presetLbl:"예시 보기"
+    },
+    en:{
+      demoNotice:"Auto-generated trial sample from the public website · Not public until the owner approves · No official partnership",
+      h1lbl:"AI Customer Centre — Sample", kindCorp:"Company", kindPublic:"Public agency",
+      metaJoin:" · ", metaBasis:"Built from the public website · not a contract",
+      geoT:"GEO readiness summary", geoAside:"AI search readiness",
+      scoreUnit:"/ 100 sample",
+      lvlHigh:"Reasonably ready (sample)", lvlMid:"Room to improve (sample)", lvlLow:"Large gap (sample)",
+      descHigh:"The basics an AI needs to cite your company are mostly in place. Filling the remaining items raises the chance of being quoted.",
+      descMid:"Some items are missing, so an AI search engine finds it hard to quote the site. Start with the items below.",
+      descLow:"There is almost no crawler access or structured data, so AI systems barely know this company today. Start from the basics.",
+      axes:["Crawler access (robots)","Structured data (JSON-LD)","Title · meta · H1","llms.txt · sitemap","FAQ · contact · languages"],
+      geoNote:"※ The numbers shown are <b>sample values</b> for layout only. The real score is measured on 16 items of the public website — the AI does not invent a score.",
+      geoFootL:"A real score only comes from measurement", geoLink:"Measure at geo.aidodo.kr ↗",
+      chatT:"AI customer centre — trial response", chatStatus:"Trial mode · nothing is actually filed", chatLive:"DEMO",
+      chatAgentName:"{name} AI service manager",
+      greet:"Hello. I am the AI service manager for {name}. This is a <b>trial screen</b> built from your public website, and no live intake is connected yet. Tap a question below to see how the conversation would run once connected.",
+      inputLabel:"Your question", inputPh:"Type a question", send:"Send",
+      mockTag:"Trial answer",
+      close:"Once connected, this conversation is recorded with a case number and assigned to a manager.",
+      nudge:"That is the end of the trial answers. Once connected, this same conversation becomes a case number assigned to a manager.",
+      flowT:"KAMF front door · internal agent routing", flowAside:"How it connects after approval",
+      n1st:"FRONT DOOR", n1t:"KAMF front door", n1d:"Website, search, visit or phone — every entry lands in the same window.", n1c:["Website","AI search","Visit · phone"],
+      n2st:"FIRST RESPONSE", n2t:"AI customer centre", n2d:"Answers in the context of your industry, and escalates only the exceptions.", n2c:["5 languages","24/7","First response"],
+      n3st:"INTERNAL", n3t:"{dept}", n3d:"{deptDesc}", n3c:["Assignment","Due date"],
+      n4st:"RECORD", n4t:"TRACE log", n4d:"Who did what and when — auditable and reproducible.", n4c:["Audit","Replay","Approvals"],
+      deptCorp:"Sales planning · orders", deptCorpDesc:"Only decisions such as quotes, lead times and contracts are routed to a manager.",
+      deptPublic:"Complaint department", deptPublicDesc:"Complaints, documents and visits are routed to the department with a due date.",
+      flowNote:"Steps 3 and 4 are examples in this sample. After approval, your own departments and the TRACE ledger connect here.",
+      ctaT:"One approval from the owner and it goes live",
+      ctaLead:"If the direction fits, request the live setup with the button below. Only a contact name and number are needed; AIDODO confirms the scope and schedule.",
+      ctaBtn:"Owner approval & request live setup",
+      ctaNote:"Until approved, this sample is not indexed (noindex).",
+      footNote:"This page is a trial sample assembled only from public website information. No trademark, logo or partnership is implied, and it is not a live service.",
+      mT:"Owner approval & live setup request",
+      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
+      mName:"Contact name", mNamePh:"e.g. Jane Doe", mRole:"Title (optional)", mRolePh:"e.g. CEO / Director",
+      mContact:"Phone or email", mContactPh:"+82 10-0000-0000 or name@company.com",
+      mMemo:"Note (optional)", mMemoPh:"Questions or the scope you want",
+      mAgree:"I would like this reviewed for live setup. (Trial screen — nothing is actually sent.)",
+      mCancel:"Cancel", mSubmit:"Submit request",
+      mErrName:"Please enter a contact name.", mErrContact:"Please enter a valid phone number or email.", mErrAgree:"Please tick the confirmation box.",
+      mDoneT:"Your live setup request is received",
+      mDone1:"Contact <b>{who}</b> · {contact}",
+      mDone2:"This is a demo screen, so nothing is actually sent or stored. An AIDODO manager will confirm the schedule and scope.",
+      mDone3:"Until approval, this sample stays unindexed and is not public.",
+      mClose:"Close",
+      presetLbl:"Examples"
+    },
+    ja:{
+      demoNotice:"公開ホームページによる自動生成の試験サンプル · 代表/担当者の承認前は非公開 · 公式提携ではありません",
+      h1lbl:"AIカスタマーセンター サンプル", kindCorp:"企業", kindPublic:"公共機関",
+      metaJoin:" · ", metaBasis:"公開ホームページをもとに自動構成 · 正式契約ではありません",
+      geoT:"GEO診断サマリー", geoAside:"AI検索準備度",
+      scoreUnit:"/ 100 例",
+      lvlHigh:"準備は良好（例）", lvlMid:"補完の余地あり（例）", lvlLow:"改善幅が大きい（例）",
+      descHigh:"AIが企業情報を引用できる基本構造はほぼ整っています。残りの項目を埋めると引用されやすくなります。",
+      descMid:"一部の項目が欠けており、AI検索で引用されにくい部分があります。下の項目から埋めるのが順序です。",
+      descLow:"クローラー許可と構造化データがほとんどなく、現状AIはこの企業をあまり認識していません。基本から整えます。",
+      axes:["クローラー許可(robots)","構造化データ(JSON-LD)","タイトル・メタ・H1","llms.txt・サイトマップ","FAQ・連絡先・多言語"],
+      geoNote:"※ 表示されている数値は画面構成用の<b>例示値</b>です。実際のスコアは公開ホームページの16項目を実測して算出し、AIがスコアを作ることはありません。",
+      geoFootL:"実際のスコアは実測でのみ出ます", geoLink:"geo.aidodo.kr で実測診断 ↗",
+      chatT:"AIカスタマーセンター 試験対応", chatStatus:"試験対応中 · 実際の受付ではありません", chatLive:"DEMO",
+      chatAgentName:"{name} AI担当マネージャー",
+      greet:"こんにちは。「{name}」のAI担当マネージャーです。公開ホームページをもとに作成した<b>試験対応の画面</b>で、実際の受付はまだ接続されていません。下の質問を押すと、正式連携時の対応イメージをご確認いただけます。",
+      inputLabel:"ご質問", inputPh:"ご質問を入力してください", send:"送信",
+      mockTag:"試験回答",
+      close:"正式連携後は、この会話が受付番号として残り、担当者に割り当てられます。",
+      nudge:"ここまでが試験対応です。正式連携すると同じ会話が受付番号として残り、担当者に割り当てられます。",
+      flowT:"KAMF 正面入口 · 内部エージェント連携図", flowAside:"正式連携時の流れ",
+      n1st:"入口", n1t:"KAMF 正面入口", n1d:"ホームページ・検索・来訪・電話、どこから入っても同じ窓口に集まります。", n1c:["ホームページ","AI検索","来訪・電話"],
+      n2st:"一次対応", n2t:"AIカスタマーセンター", n2d:"業種・機関の文脈で一次対応し、例外だけ人に回します。", n2c:["5言語","24時間","一次処理"],
+      n3st:"内部", n3t:"{dept}", n3d:"{deptDesc}", n3c:["割当","処理期限"],
+      n4st:"記録", n4t:"TRACE記録", n4d:"誰がいつ何を処理したかを残し、監査と再現ができます。", n4c:["監査","再現","承認履歴"],
+      deptCorp:"営業企画・受注", deptCorpDesc:"見積・納期・契約など判断が必要な案件だけ担当者に割り当てます。",
+      deptPublic:"住民対応部署", deptPublicDesc:"苦情・書類・来訪案件を担当部署に回し、処理期限を付けます。",
+      flowNote:"サンプル段階では③④は例としてのみ表示されます。承認後、担当部署とTRACE台帳がここに実際に接続されます。",
+      ctaT:"代表の承認ひとつで正式連携です",
+      ctaLead:"方向性が合えば、下のボタンから正式連携をご依頼いただけます。担当者名と連絡先だけで結構です。範囲と日程はAIDODO担当者が確認してご案内します。",
+      ctaBtn:"代表承認・正式連携を申し込む",
+      ctaNote:"承認まではこのサンプルは検索に表示されません(noindex)。",
+      footNote:"このページは公開ホームページの情報のみで自動構成した試験サンプルです。商標・ロゴ・提携表示は行わず、実際のサービスではありません。",
+      mT:"代表承認・正式連携のお申し込み",
+      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
+      mName:"ご担当者名", mNamePh:"例) 山田 太郎", mRole:"役職（任意）", mRolePh:"例) 代表 / 部長",
+      mContact:"連絡先（電話またはメール）", mContactPh:"+82 10-0000-0000 または name@company.com",
+      mMemo:"メモ（任意）", mMemoPh:"ご質問や希望する連携範囲",
+      mAgree:"上記内容で正式連携の検討を依頼します。（試験画面のため実際の送信はありません）",
+      mCancel:"キャンセル", mSubmit:"申し込む",
+      mErrName:"ご担当者名を入力してください。", mErrContact:"電話番号またはメール形式で連絡先を入力してください。", mErrAgree:"確認項目にチェックしてください。",
+      mDoneT:"正式連携のお申し込みを受け付けました",
+      mDone1:"担当 <b>{who}</b> · {contact}",
+      mDone2:"この画面はデモのため、実際の送信・保存は行われません。AIDODO担当者が確認し、日程と範囲をご案内します。",
+      mDone3:"承認まではこのサンプルは検索に表示されず、外部に公開されません。",
+      mClose:"閉じる",
+      presetLbl:"例を見る"
+    },
+    vi:{
+      demoNotice:"Bản mẫu thử tạo tự động từ website công khai · Chưa công khai đến khi đại diện duyệt · Không phải đối tác chính thức",
+      h1lbl:"Trung tâm CSKH AI — Bản mẫu", kindCorp:"Doanh nghiệp", kindPublic:"Cơ quan công quyền",
+      metaJoin:" · ", metaBasis:"Dựng tự động từ website công khai · không phải hợp đồng",
+      geoT:"Tóm tắt chẩn đoán GEO", geoAside:"Mức sẵn sàng cho tìm kiếm AI",
+      scoreUnit:"/ 100 ví dụ",
+      lvlHigh:"Khá sẵn sàng (ví dụ)", lvlMid:"Còn chỗ cải thiện (ví dụ)", lvlLow:"Cần cải thiện nhiều (ví dụ)",
+      descHigh:"Cấu trúc cơ bản để AI trích dẫn thông tin doanh nghiệp đã khá đầy đủ. Bổ sung các mục còn lại sẽ tăng khả năng được trích dẫn.",
+      descMid:"Một số mục còn thiếu nên AI khó trích dẫn. Nên bắt đầu từ các mục bên dưới.",
+      descLow:"Gần như chưa có quyền truy cập cho bot và dữ liệu có cấu trúc, nên hiện AI biết rất ít về doanh nghiệp này. Cần dựng từ nền tảng.",
+      axes:["Cho phép bot (robots)","Dữ liệu có cấu trúc (JSON-LD)","Tiêu đề · meta · H1","llms.txt · sitemap","FAQ · liên hệ · đa ngôn ngữ"],
+      geoNote:"※ Các con số hiển thị là <b>giá trị ví dụ</b> để dựng giao diện. Điểm thực tế được đo trên 16 mục của website công khai — AI không tự tạo điểm.",
+      geoFootL:"Điểm thực chỉ có từ đo lường", geoLink:"Đo thực tế tại geo.aidodo.kr ↗",
+      chatT:"Trung tâm CSKH AI — phản hồi thử", chatStatus:"Đang phản hồi thử · chưa tiếp nhận thật", chatLive:"DEMO",
+      chatAgentName:"Quản lý CSKH AI của {name}",
+      greet:"Xin chào. Tôi là quản lý CSKH AI của {name}. Đây là <b>màn hình phản hồi thử</b> dựng từ website công khai, chưa kết nối tiếp nhận thật. Hãy bấm một câu hỏi bên dưới để xem cách trả lời khi kết nối chính thức.",
+      inputLabel:"Câu hỏi", inputPh:"Nhập câu hỏi của bạn", send:"Gửi",
+      mockTag:"Trả lời thử",
+      close:"Sau khi kết nối chính thức, cuộc trò chuyện này được lưu thành mã tiếp nhận và giao cho người phụ trách.",
+      nudge:"Đến đây là hết phần phản hồi thử. Khi kết nối chính thức, cuộc trò chuyện này sẽ thành mã tiếp nhận và được giao cho người phụ trách.",
+      flowT:"Cửa chính KAMF · sơ đồ nối agent nội bộ", flowAside:"Luồng sau khi được duyệt",
+      n1st:"CỬA CHÍNH", n1t:"Cửa chính KAMF", n1d:"Website, tìm kiếm, khách đến hay gọi điện — mọi lối vào đều về cùng một cửa sổ.", n1c:["Website","Tìm kiếm AI","Đến · gọi"],
+      n2st:"PHẢN HỒI ĐẦU", n2t:"Trung tâm CSKH AI", n2d:"Phản hồi theo bối cảnh ngành nghề, chỉ chuyển ngoại lệ cho người.", n2c:["5 ngôn ngữ","24/7","Xử lý đầu"],
+      n3st:"NỘI BỘ", n3t:"{dept}", n3d:"{deptDesc}", n3c:["Phân công","Hạn xử lý"],
+      n4st:"GHI NHẬN", n4t:"Nhật ký TRACE", n4d:"Ai làm gì, khi nào — kiểm toán và tái hiện được.", n4c:["Kiểm toán","Tái hiện","Lịch sử duyệt"],
+      deptCorp:"Kế hoạch kinh doanh · đơn hàng", deptCorpDesc:"Chỉ các việc cần quyết định như báo giá, tiến độ, hợp đồng mới chuyển cho người phụ trách.",
+      deptPublic:"Bộ phận tiếp dân", deptPublicDesc:"Khiếu nại, giấy tờ, lịch đến được chuyển tới bộ phận phụ trách kèm hạn xử lý.",
+      flowNote:"Ở bước mẫu, mục ③④ chỉ là ví dụ. Sau khi duyệt, bộ phận và sổ TRACE được nối thật vào đây.",
+      ctaT:"Chỉ một lần duyệt của đại diện là kết nối chính thức",
+      ctaLead:"Nếu hướng đi phù hợp, quý vị có thể yêu cầu kết nối chính thức bằng nút bên dưới. Chỉ cần tên và liên hệ của người phụ trách; AIDODO sẽ xác nhận phạm vi và lịch.",
+      ctaBtn:"Đại diện duyệt & yêu cầu kết nối chính thức",
+      ctaNote:"Trước khi duyệt, bản mẫu này không được lập chỉ mục (noindex).",
+      footNote:"Trang này là bản mẫu thử dựng chỉ từ thông tin website công khai. Không thể hiện nhãn hiệu, logo hay quan hệ đối tác, và không phải dịch vụ thật.",
+      mT:"Đại diện duyệt & yêu cầu kết nối chính thức",
+      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
+      mName:"Tên người phụ trách", mNamePh:"Ví dụ: Nguyễn Văn A", mRole:"Chức vụ (không bắt buộc)", mRolePh:"Ví dụ: Giám đốc",
+      mContact:"Điện thoại hoặc email", mContactPh:"+82 10-0000-0000 hoặc name@company.com",
+      mMemo:"Ghi chú (không bắt buộc)", mMemoPh:"Câu hỏi hoặc phạm vi muốn kết nối",
+      mAgree:"Tôi muốn được xem xét kết nối chính thức với nội dung trên. (Màn hình thử — không gửi thật.)",
+      mCancel:"Hủy", mSubmit:"Gửi yêu cầu",
+      mErrName:"Vui lòng nhập tên người phụ trách.", mErrContact:"Vui lòng nhập số điện thoại hoặc email hợp lệ.", mErrAgree:"Vui lòng tích ô xác nhận.",
+      mDoneT:"Đã tiếp nhận yêu cầu kết nối chính thức",
+      mDone1:"Người phụ trách <b>{who}</b> · {contact}",
+      mDone2:"Đây là màn hình demo nên không có dữ liệu nào được gửi hay lưu. Quản lý AIDODO sẽ xác nhận lịch và phạm vi.",
+      mDone3:"Trước khi duyệt, bản mẫu này không được lập chỉ mục và không công khai.",
+      mClose:"Đóng",
+      presetLbl:"Xem ví dụ"
+    },
+    zh:{
+      demoNotice:"依据公开网站自动生成的试用样例 · 代表/负责人批准前不对外公开 · 非官方合作",
+      h1lbl:"AI 客服中心 样例", kindCorp:"企业", kindPublic:"公共机构",
+      metaJoin:" · ", metaBasis:"依据公开网站自动生成 · 非正式合同",
+      geoT:"GEO 诊断摘要", geoAside:"AI 搜索准备度",
+      scoreUnit:"/ 100 示例",
+      lvlHigh:"准备度良好（示例）", lvlMid:"仍有改进空间（示例）", lvlLow:"差距较大（示例）",
+      descHigh:"AI 引用企业信息所需的基本结构已大体具备。补齐剩余项可进一步提高被引用的可能。",
+      descMid:"部分项目缺失，AI 搜索难以引用。建议先补齐下列项目。",
+      descLow:"几乎没有爬虫许可和结构化数据，目前 AI 对这家企业了解很少。需从基础结构做起。",
+      axes:["爬虫许可(robots)","结构化数据(JSON-LD)","标题·描述·H1","llms.txt·站点地图","FAQ·联系方式·多语言"],
+      geoNote:"※ 显示的数值仅用于界面演示，为<b>示例值</b>。真实分数通过对公开网站 16 个项目实测得出，AI 不会自行编造分数。",
+      geoFootL:"真实分数只能来自实测", geoLink:"在 geo.aidodo.kr 实测诊断 ↗",
+      chatT:"AI 客服中心 试用应答", chatStatus:"试用应答中 · 非真实受理", chatLive:"DEMO",
+      chatAgentName:"{name} AI 客服经理",
+      greet:"您好。我是 {name} 的 AI 客服经理。这是依据公开网站制作的<b>试用应答画面</b>，尚未接入真实受理。点击下面的问题即可查看正式接入后的应答方式。",
+      inputLabel:"您的提问", inputPh:"请输入问题", send:"发送",
+      mockTag:"试用应答",
+      close:"正式接入后，这段对话会留存为受理编号并分配给负责人。",
+      nudge:"以上为试用应答。正式接入后，同一段对话会成为受理编号并分配给负责人。",
+      flowT:"KAMF 正门 · 内部智能体连接图", flowAside:"正式接入后的流程",
+      n1st:"入口", n1t:"KAMF 正门", n1d:"网站、搜索、来访或来电，任何入口都汇到同一个窗口。", n1c:["网站","AI 搜索","来访·来电"],
+      n2st:"首次应答", n2t:"AI 客服中心", n2d:"按行业与机构语境先应答，只把例外交给人工。", n2c:["5 种语言","24 小时","首次处理"],
+      n3st:"内部", n3t:"{dept}", n3d:"{deptDesc}", n3c:["分派","办理时限"],
+      n4st:"记录", n4t:"TRACE 记录", n4d:"谁在何时处理了什么，可供审计与复现。", n4c:["审计","复现","审批记录"],
+      deptCorp:"营业企划 · 接单", deptCorpDesc:"只有报价、交期、合同等需要判断的事项才分配给负责人。",
+      deptPublic:"信访承办部门", deptPublicDesc:"投诉、材料、来访事项转给承办部门并附办理时限。",
+      flowNote:"样例阶段 ③④ 仅为示例。审批后，承办部门与 TRACE 台账将实际接入此处。",
+      ctaT:"代表审批一次即可正式接入",
+      ctaLead:"若方向合适，可通过下方按钮申请正式接入。只需留下负责人与联系方式，AIDODO 负责人会确认范围与日程。",
+      ctaBtn:"代表审批并申请正式接入",
+      ctaNote:"审批前该样例不会被检索收录(noindex)。",
+      footNote:"本页仅用公开网站信息自动生成的试用样例。不标示商标、标志或合作关系，也不是真实服务。",
+      mT:"代表审批与正式接入申请",
+      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
+      mName:"负责人姓名", mNamePh:"例) 张伟", mRole:"职务（选填）", mRolePh:"例) 代表 / 部长",
+      mContact:"联系方式（电话或邮箱）", mContactPh:"+82 10-0000-0000 或 name@company.com",
+      mMemo:"备注（选填）", mMemoPh:"疑问或希望的接入范围",
+      mAgree:"同意以上内容并申请正式接入评估。（试用画面，不会实际发送。）",
+      mCancel:"取消", mSubmit:"提交申请",
+      mErrName:"请填写负责人姓名。", mErrContact:"请填写有效的电话或邮箱。", mErrAgree:"请勾选确认项。",
+      mDoneT:"已收到正式接入申请",
+      mDone1:"负责人 <b>{who}</b> · {contact}",
+      mDone2:"本画面为演示，不会实际发送或保存。AIDODO 负责人确认后会告知日程与范围。",
+      mDone3:"审批前该样例不被检索收录，也不对外公开。",
+      mClose:"关闭",
+      presetLbl:"查看示例"
+    }
+  };
+
+  /* ── 업종별 한 줄 맥락 ─────────────────────────── */
+  var SECTOR_LINES = {
+    manufacturing:{ko:"제조·부품 분야는 사양과 수량에 따라 조건이 달라집니다.",en:"In manufacturing, conditions depend on specification and quantity.",ja:"製造・部品分野は仕様と数量によって条件が変わります。",vi:"Trong sản xuất, điều kiện phụ thuộc vào thông số và số lượng.",zh:"制造与零部件行业，条件随规格和数量而变化。"},
+    food:{ko:"식품·유통 분야는 유통기한·보관 조건·최소 주문 수량이 기준이 됩니다.",en:"In food and retail, shelf life, storage and minimum order quantity set the terms.",ja:"食品・流通分野は賞味期限・保管条件・最小発注数量が基準になります。",vi:"Trong thực phẩm và bán lẻ, hạn dùng, điều kiện bảo quản và số lượng đặt tối thiểu là căn cứ.",zh:"食品与流通行业以保质期、储存条件和最小订货量为准。"},
+    it:{ko:"IT·서비스 분야는 도입 범위와 연동 대상 시스템이 비용과 일정을 가릅니다.",en:"In IT and services, scope and the systems to integrate decide cost and schedule.",ja:"IT・サービス分野は導入範囲と連携対象システムが費用と日程を左右します。",vi:"Trong IT và dịch vụ, phạm vi triển khai và hệ thống cần kết nối quyết định chi phí và tiến độ.",zh:"IT 与服务行业，导入范围和需对接的系统决定费用与工期。"},
+    finance:{ko:"금융 분야는 상품 약관과 본인 확인 절차가 먼저 확인되어야 합니다.",en:"In finance, product terms and identity verification come first.",ja:"金融分野は商品約款と本人確認手続きの確認が先になります。",vi:"Trong tài chính, điều khoản sản phẩm và xác minh danh tính phải được kiểm tra trước.",zh:"金融行业需先确认产品条款与实名验证流程。"},
+    medical:{ko:"의료·바이오 분야는 인허가와 진료·연구 일정을 먼저 확인해야 합니다.",en:"In medical and bio, approvals and clinical or research schedules are checked first.",ja:"医療・バイオ分野は許認可と診療・研究日程の確認が先です。",vi:"Trong y tế và sinh học, cần kiểm tra giấy phép và lịch khám hoặc nghiên cứu trước.",zh:"医疗与生物行业需先确认许可与诊疗、研究日程。"},
+    tourism:{ko:"관광·숙박 분야는 성수기·객실·인원 조건에 따라 안내가 달라집니다.",en:"In tourism and lodging, answers depend on season, rooms and party size.",ja:"観光・宿泊分野は繁忙期・客室・人数の条件で案内が変わります。",vi:"Trong du lịch và lưu trú, hướng dẫn phụ thuộc mùa cao điểm, phòng và số người.",zh:"旅游与住宿行业，说明随旺季、房型与人数条件而不同。"},
+    construction:{ko:"건설·물류 분야는 현장 조건과 운송 구간이 일정을 좌우합니다.",en:"In construction and logistics, site conditions and routes drive the schedule.",ja:"建設・物流分野は現場条件と輸送区間が日程を左右します。",vi:"Trong xây dựng và logistics, điều kiện công trường và chặng vận chuyển quyết định tiến độ.",zh:"建设与物流行业，现场条件与运输区间决定工期。"},
+    public:{ko:"공공기관 문의는 담당 부서와 처리 기한이 정해져 있어 그 기준으로 안내합니다.",en:"For public agencies, the responsible department and the statutory deadline set the answer.",ja:"公共機関のお問い合わせは担当部署と処理期限が定められており、その基準で案内します。",vi:"Với cơ quan công quyền, bộ phận phụ trách và thời hạn xử lý đã được quy định nên hướng dẫn theo đó.",zh:"公共机构咨询有指定的承办部门与办理时限，据此说明。"},
+    generic:{ko:"문의 내용에 따라 담당 부서가 달라집니다.",en:"The responsible team depends on what you ask.",ja:"お問い合わせ内容により担当部署が変わります。",vi:"Bộ phận phụ trách tùy theo nội dung câu hỏi.",zh:"办理部门视咨询内容而定。"}
+  };
+
+  /* ── 의도별 응답 ──────────────────────────────── */
+  var INTENTS = {
+    info:{ q:{ko:"제품·서비스 문의",en:"Product & service",ja:"製品・サービスについて",vi:"Sản phẩm & dịch vụ",zh:"产品与服务"},
+      a:{ko:"제품·서비스 구성과 도입 방식은 공개된 자료 범위에서 안내드릴 수 있습니다. 구체 사양·재고·계약 조건은 담당자가 확인한 뒤 회신드립니다.",
+         en:"I can explain the product and service structure and how adoption works, within the public material. Specific specifications, stock and contract terms are confirmed by the responsible manager.",
+         ja:"製品・サービスの構成と導入方法は公開情報の範囲でご案内できます。具体的な仕様・在庫・契約条件は担当者が確認のうえご連絡します。",
+         vi:"Tôi có thể giải thích cấu trúc sản phẩm, dịch vụ và cách triển khai trong phạm vi thông tin công khai. Thông số, tồn kho và điều kiện hợp đồng sẽ do người phụ trách xác nhận.",
+         zh:"产品与服务构成、导入方式可在公开资料范围内说明。具体规格、库存与合同条件由负责人确认后回复。"} },
+    quote:{ q:{ko:"견적·가격",en:"Quote & price",ja:"見積・価格",vi:"Báo giá",zh:"报价与价格"},
+      a:{ko:"견적은 수량·사양·납기 조건을 받은 뒤 담당자가 산출합니다. 공개된 표기 금액이 있더라도 확정 견적은 아니며, 조건을 확인한 뒤 회신드립니다.",
+         en:"Quotes are calculated by the responsible manager once quantity, specification and delivery conditions are known. Any public price is not a firm quote; we reply after confirming the conditions.",
+         ja:"お見積りは数量・仕様・納期条件をいただいた後、担当者が算出します。公開されている金額は確定見積ではなく、条件確認後にご連絡します。",
+         vi:"Báo giá do người phụ trách tính sau khi có số lượng, thông số và điều kiện giao hàng. Giá công khai không phải báo giá chính thức; chúng tôi phản hồi sau khi xác nhận điều kiện.",
+         zh:"报价由负责人在取得数量、规格与交期条件后核算。公开标注金额不构成正式报价，确认条件后再回复。"} },
+    delivery:{ q:{ko:"납기·일정",en:"Lead time",ja:"納期・日程",vi:"Tiến độ giao hàng",zh:"交期与日程"},
+      a:{ko:"납기·일정은 물량과 재고 상황에 따라 달라집니다. 희망 납기일을 알려주시면 가능 여부와 대안 일정을 확인해 회신드립니다.",
+         en:"Lead times depend on volume and stock. Tell us your target date and we will confirm feasibility and an alternative schedule.",
+         ja:"納期・日程は数量と在庫状況により変わります。ご希望日をお知らせいただければ、可否と代替日程を確認してご連絡します。",
+         vi:"Tiến độ phụ thuộc vào khối lượng và tồn kho. Vui lòng cho biết ngày mong muốn, chúng tôi sẽ xác nhận khả năng và lịch thay thế.",
+         zh:"交期取决于数量与库存情况。告知希望日期后，我们将确认可行性与替代日程并回复。"} },
+    as:{ q:{ko:"A/S·하자·교환",en:"After-sales & defects",ja:"アフターサービス・不具合",vi:"Bảo hành & lỗi",zh:"售后与不良"},
+      a:{ko:"A/S·하자·교환은 접수 후 확인 절차를 거칩니다. 구매 시기·제품 정보·증상을 알려주시면 처리 가능 범위를 안내드립니다.",
+         en:"After-sales, defects and exchanges go through a verification step after intake. Purchase date, product details and symptoms let us explain the available handling.",
+         ja:"アフターサービス・不具合・交換は受付後に確認手続きを行います。購入時期・製品情報・症状をお知らせいただければ対応範囲をご案内します。",
+         vi:"Bảo hành, lỗi và đổi trả cần bước xác minh sau khi tiếp nhận. Cho biết thời điểm mua, thông tin sản phẩm và hiện tượng để chúng tôi hướng dẫn phạm vi xử lý.",
+         zh:"售后、不良与更换在受理后需经核实流程。请提供购买时间、产品信息与现象，我们将说明可处理范围。"} },
+    partner:{ q:{ko:"제휴·공동사업",en:"Partnership",ja:"提携・共同事業",vi:"Hợp tác",zh:"合作"},
+      a:{ko:"제휴·공동사업 제안은 담당 부서에서 검토합니다. 제안 개요·목적·기간을 간단히 적어 주시면 검토 후 회신드립니다.",
+         en:"Partnership and joint-business proposals are reviewed by the relevant team. A short outline of scope, purpose and timing is enough to start.",
+         ja:"提携・共同事業のご提案は担当部署で検討します。概要・目的・期間を簡単にお書きいただければ検討後ご連絡します。",
+         vi:"Đề xuất hợp tác, liên doanh do bộ phận phụ trách xem xét. Tóm tắt phạm vi, mục tiêu và thời gian là đủ để bắt đầu.",
+         zh:"合作与共同事业提案由相关部门评审。简要说明范围、目的与时间即可开始。"} },
+    complaint:{ q:{ko:"민원·불편 접수",en:"Complaint",ja:"苦情・ご不便",vi:"Khiếu nại",zh:"投诉与不便"},
+      a:{ko:"민원·불편 사항은 접수 후 담당 부서가 확인하고 처리 결과를 회신합니다. 발생 일시·장소·내용을 적어 주시면 확인이 빠릅니다.",
+         en:"Complaints are checked by the responsible department after intake and the outcome is reported back. Date, place and details speed up the check.",
+         ja:"苦情・ご不便は受付後、担当部署が確認し処理結果をご連絡します。発生日時・場所・内容をお書きいただくと確認が早くなります。",
+         vi:"Khiếu nại sẽ được bộ phận phụ trách kiểm tra sau khi tiếp nhận và phản hồi kết quả. Thời gian, địa điểm và nội dung giúp kiểm tra nhanh hơn.",
+         zh:"投诉与不便事项在受理后由负责部门核实并回复处理结果。写明时间、地点与内容可加快确认。"} },
+    visit:{ q:{ko:"방문·예약·담당 부서",en:"Visit & appointment",ja:"来訪・予約・担当部署",vi:"Thăm & đặt lịch",zh:"来访、预约与承办部门"},
+      a:{ko:"방문·예약·담당 부서 안내는 가능한 일정 범위에서 안내드립니다. 희망 일시와 목적을 알려주시면 담당자 일정을 확인해 회신드립니다.",
+         en:"Visits, appointments and department routing are guided within available schedules. Tell us the preferred date and purpose and we will check the manager's calendar.",
+         ja:"ご来訪・ご予約・担当部署のご案内は可能な日程の範囲で行います。ご希望日時と目的をお知らせいただければ担当者の予定を確認してご連絡します。",
+         vi:"Thăm, đặt lịch và đầu mối phụ trách được hướng dẫn trong phạm vi lịch trống. Cho biết thời gian và mục đích, chúng tôi sẽ kiểm tra lịch người phụ trách.",
+         zh:"来访、预约与承办部门指引在可安排日程范围内进行。请告知希望时间与目的，我们将核对负责人日程后回复。"} }
+  };
+
+  var SECTOR_INTENTS = {
+    manufacturing:["info","quote","delivery"],
+    food:["info","quote","delivery"],
+    it:["info","quote","partner"],
+    finance:["info","visit","complaint"],
+    medical:["visit","info","complaint"],
+    tourism:["visit","info","partner"],
+    construction:["info","quote","delivery"],
+    public:["complaint","visit","info"],
+    generic:["info","quote","partner"]
+  };
+
+  var KEYWORDS = [
+    ["quote",["견적","가격","단가","비용","얼마","price","quote","cost","見積","価格","料金","báo giá","giá","chi phí","报价","价格","费用"]],
+    ["delivery",["납기","일정","언제","출고","배송","delivery","lead","schedule","shipping","納期","日程","いつ","giao","tiến độ","vận chuyển","交期","日程","发货"]],
+    ["as",["as","a/s","수리","하자","교환","반품","고장","repair","defect","exchange","return","修理","不具合","交換","sửa","lỗi","đổi trả","维修","不良","更换"]],
+    ["complaint",["민원","불편","항의","신고","complaint","민원","苦情","khiếu nại","投诉","不便"]],
+    ["visit",["방문","예약","담당","부서","담당자","visit","appointment","meeting","来訪","予約","担当","thăm","đặt lịch","来访","预约","承办"]],
+    ["partner",["제휴","협업","공동","파트너","partner","partnership","提携","hợp tác","合作","伙伴"]]
+  ];
+
+  function sectorKey(s){
+    var x=(s||"").toLowerCase();
+    if(/시청|도청|구청|군청|의회|교육청|공단|공사|협회|재단|진흥원|박물관|도서관|정부|부처|경찰|소방|공공|자치|ministry|city|municipal|government|council|agency|association|authority/.test(x)) return "public";
+    if(/화장품|식품|식음|유통|도소매|소매|외식|카페|농|수산|축산|food|retail|cosmetic|beverage|restaurant/.test(x)) return "food";
+    if(/금융|은행|보험|증권|자산|핀테크|finance|bank|insurance|securit/.test(x)) return "finance";
+    if(/의료|병원|제약|바이오|의약|헬스|medical|hospital|pharma|bio|clinic|health/.test(x)) return "medical";
+    if(/관광|숙박|호텔|리조트|여행|tourism|hotel|resort|travel/.test(x)) return "tourism";
+    if(/건설|건축|토목|물류|운송|창고|construction|logistic|transport|freight/.test(x)) return "construction";
+    if(/제조|부품|기계|금속|화학|전자|반도체|자동차|조선|manufactur|machinery|metal|chem|electronic|semiconductor|auto/.test(x)) return "manufacturing";
+    if(/it|소프트|sw|saas|플랫폼|정보|통신|ai|데이터|software|platform|telecom|information|digital/.test(x)) return "it";
+    return "generic";
+  }
+
+  /* ── 상태 ───────────────────────────────────── */
+  var qs = new URLSearchParams(location.search);
+  function clean(v,n){ return String(v==null?"":v).replace(/[\u0000-\u001f\u007f]/g,"").slice(0,n||120).trim(); }
+  function normUrl(u){
+    u = clean(u,300);
+    if(!u) return "";
+    if(!/^https?:\/\//i.test(u)) u = "https://" + u;
+    return u;
+  }
+  var state = {
+    name: clean(qs.get("name"),60),
+    url: normUrl(qs.get("url")),
+    type: qs.get("type")==="public" ? "public" : "corp",
+    sector: clean(qs.get("sector"),40),
+    geo: clean(qs.get("geo"),40),
+    lang: (function(l){ l=(l||"").toLowerCase(); return T[l]?l:"ko"; })(qs.get("lang")||"ko")
+  };
+  if(!state.name){ var p=PRESETS[0]; state.name=p.name; state.url=p.url; state.type=p.type; state.sector=p.sector; state.geo=p.geo; }
+  if(!state.sector) state.sector = state.type==="public" ? "공공·지방자치" : "기업 일반";
+  if(!state.geo) state.geo = state.type==="public" ? "대한민국" : "대한민국";
+  var skey = sectorKey(state.sector + " " + state.name);
+  if(state.type==="public") skey = "public";
+
+  function t(k, vars){
+    var s = (T[state.lang] && T[state.lang][k]) || T.ko[k] || k;
+    if(vars) for(var key in vars) s = s.split("{"+key+"}").join(vars[key]);
+    return s;
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function hostOf(u){
+    try{ return new URL(u).host.replace(/^www\./,""); }catch(e){ return ""; }
+  }
+  function displayUrl(u){ return String(u||"").replace(/^https?:\/\//,"").replace(/\/$/,""); }
+  // 주소에서는 공백을 _ 로 넘긴다 — 화면에서는 다시 공백으로 읽히게 보여 준다.
+  function pretty(v){ return String(v||"").replace(/_/g," "); }
+
+  /* ── GEO 예시값(도메인 시드 기반 · 예시임을 화면에 명시) ── */
+  function seed(str){
+    var h=2166136261;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+    return (h>>>0);
+  }
+  var AXW=[25,20,20,15,20];
+  function geoValues(){
+    var base = seed((hostOf(state.url)||state.name)+"|"+skey);
+    var vals=[];
+    for(var i=0;i<5;i++){
+      var r=((base>>>(i*5))%100);
+      var v=Math.round(34 + r*0.52);        // 34~86
+      vals.push(Math.max(18,Math.min(88,v)));
+    }
+    var total=0; for(var j=0;j<5;j++) total += vals[j]*AXW[j];
+    total = Math.round(total/100);
+    return {vals:vals,total:total};
+  }
+
+  /* ── 렌더 ───────────────────────────────────── */
+  var el = {
+    name:document.getElementById("orgName"),
+    sector:document.getElementById("orgSector"),
+    geo:document.getElementById("orgGeo"),
+    host:document.getElementById("orgHost"),
+    kind:document.getElementById("kindChip"),
+    demo:document.getElementById("demoNotice"),
+    ring:document.getElementById("ring"),
+    scoreVal:document.getElementById("scoreVal"),
+    scoreLvl:document.getElementById("scoreLvl"),
+    scoreDesc:document.getElementById("scoreDesc"),
+    axes:document.getElementById("axes"),
+    geoNote:document.getElementById("geoNote"),
+    geoLink:document.getElementById("geoLink"),
+    chatAva:document.getElementById("chatAva"),
+    chatWho:document.getElementById("chatWho"),
+    chatLog:document.getElementById("chatLog"),
+    quick:document.getElementById("quick"),
+    chatInput:document.getElementById("chatInput"),
+    flow:document.getElementById("flow"),
+    flowNote:document.getElementById("flowNote"),
+    ctaLead:document.getElementById("ctaLead"),
+    footNote:document.getElementById("footNote"),
+    lang:document.getElementById("langSelect")
+  };
+
+  function renderShell(){
+    document.documentElement.lang = state.lang;
+    document.title = pretty(state.name||"AIDODO") + " AI 고객센터 샘플 · AIDODO";
+    document.querySelectorAll("[data-k]").forEach(function(n){
+      var k=n.getAttribute("data-k");
+      if(k==="geoLink") return;
+      n.textContent = t(k);
+    });
+    el.name.textContent = pretty(state.name);
+    el.kind.textContent = state.type==="public" ? t("kindPublic") : t("kindCorp");
+    el.sector.textContent = pretty(state.sector);
+    el.sector.hidden = !state.sector;
+    el.geo.textContent = pretty(state.geo);
+    el.geo.hidden = !state.geo;
+    el.host.textContent = state.url ? displayUrl(state.url) + " ↗" : "";
+    if(state.url){ el.host.setAttribute("href", state.url); el.host.setAttribute("target","_blank"); }
+    else { el.host.removeAttribute("href"); el.host.removeAttribute("target"); }
+    var gv = geoValues();
+    el.scoreVal.textContent = gv.total;
+    el.ring.style.setProperty("--p", gv.total);
+    var lvl = gv.total>=72 ? ["lvlHigh","descHigh"] : gv.total>=52 ? ["lvlMid","descMid"] : ["lvlLow","descLow"];
+    el.scoreLvl.textContent = t(lvl[0]);
+    el.scoreDesc.textContent = t(lvl[1]);
+    var axn = T[state.lang].axes || T.ko.axes;
+    el.axes.innerHTML = axn.map(function(nm,i){
+      var v=gv.vals[i], low=v<50?" low":"";
+      return '<div class="ax"><span class="nm">'+esc(nm)+'</span><span class="v">'+v+'</span>'+
+        '<span class="bar"><i class="'+low.trim()+'" style="width:'+v+'%"></i></span></div>';
+    }).join("");
+    el.geoNote.innerHTML = t("geoNote");
+    el.geoLink.textContent = t("geoLink");
+    el.chatAva.textContent = "AI";
+    el.chatWho.textContent = t("chatAgentName",{name:pretty(state.name)});
+    el.chatInput.placeholder = t("inputPh");
+    el.ctaLead.textContent = t("ctaLead");
+    el.footNote.textContent = t("footNote");
+    el.lang.value = state.lang;
+    renderFlow();
+    renderChat(true);
+  }
+
+  function renderFlow(){
+    var dept = state.type==="public" ? "deptPublic" : "deptCorp";
+    var nodes = [
+      {cls:"entry", st:t("n1st"), ti:t("n1t"), d:t("n1d"), c:"n1c"},
+      {cls:"hub", st:t("n2st"), ti:t("n2t"), d:t("n2d"), c:"n2c"},
+      {cls:"", st:t("n3st"), ti:t(dept), d:t(dept+"Desc"), c:"n3c"},
+      {cls:"trace", st:t("n4st"), ti:t("n4t"), d:t("n4d"), c:"n4c"}
+    ];
+    el.flow.innerHTML = nodes.map(function(n){
+      var chips = (T[state.lang][n.c]||[]).map(function(c){ return '<span class="c">'+esc(c)+'</span>'; }).join("");
+      return '<div class="node '+n.cls+'"><div class="st">'+esc(n.st)+'</div>'+
+        '<h4>'+esc(n.ti)+'</h4>'+
+        '<p>'+esc(n.d)+'</p><div class="chips">'+chips+'</div></div>';
+    }).join("");
+    el.flowNote.textContent = t("flowNote");
+  }
+
+  var greeted=false;
+  function renderChat(reset){
+    if(reset) greeted=false;
+    el.chatLog.innerHTML = "";
+    if(!greeted){
+      addBot(t("greet",{name:"<b>"+esc(pretty(state.name))+"</b>"}));
+      greeted=true;
+    }
+    el.quick.innerHTML = (SECTOR_INTENTS[skey]||SECTOR_INTENTS.generic).map(function(id){
+      return '<button class="qbtn" type="button" data-intent="'+id+'">'+esc(INTENTS[id].q[state.lang])+'</button>';
+    }).join("");
+    if(!el.chatLog.children.length) addBot(t("greet",{name:"<b>"+esc(state.name)+"</b>"}));
+  }
+
+  function bubble(html, who, tag){
+    var wrap=document.createElement("div");
+    wrap.className = who==="user" ? "msg user" : "msg";
+    wrap.innerHTML = '<div class="mia">'+(who==="user"?"YOU":"AI")+'</div>'+
+      '<div class="bubble">'+(tag?'<span class="tagp">'+esc(tag)+'</span>':"")+html+'</div>';
+    el.chatLog.appendChild(wrap);
+    el.chatLog.scrollTop = el.chatLog.scrollHeight;
+    return wrap;
+  }
+  function addBot(html){
+    return bubble(html, "bot", t("mockTag"));
+  }
+  function addUser(text){ bubble(esc(text), "user", ""); }
+
+  function answerFor(intentId){
+    var line = (SECTOR_LINES[skey]||SECTOR_LINES.generic)[state.lang] || SECTOR_LINES.generic.ko;
+    var body = (INTENTS[intentId]||INTENTS.info).a[state.lang] || INTENTS.info.a.ko;
+    return '<p>'+esc(line)+'</p><p>'+esc(body)+'</p><p style="color:#5a6883">'+esc(t("close"))+'</p>';
+  }
+
+  var typing=false, asked=0;
+  function respond(intentId){
+    if(typing) return;
+    typing=true;
+    var holder=document.createElement("div");
+    holder.className="msg";
+    holder.innerHTML='<div class="mia">AI</div><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+    el.chatLog.appendChild(holder);
+    el.chatLog.scrollTop = el.chatLog.scrollHeight;
+    setTimeout(function(){
+      holder.remove();
+      addBot(answerFor(intentId));
+      asked++;
+      if(asked===2){
+        var n=document.createElement("div");
+        n.className="msg";
+        n.innerHTML='<div class="mia">AI</div><div class="bubble" style="background:#f1fbf9;border-color:#bfe9df">'+esc(t("nudge"))+'</div>';
+        el.chatLog.appendChild(n);
+        el.chatLog.scrollTop = el.chatLog.scrollHeight;
+      }
+      typing=false;
+    }, 700);
+  }
+
+  function detectIntent(text){
+    var x=(text||"").toLowerCase();
+    for(var i=0;i<KEYWORDS.length;i++){
+      var list=KEYWORDS[i][1];
+      for(var j=0;j<list.length;j++){ if(x.indexOf(list[j])>=0) return KEYWORDS[i][0]; }
+    }
+    return "info";
+  }
+
+  /* ── 승인 모달 ─────────────────────────────── */
+  function openModal(){
+    var root=document.getElementById("modalRoot");
+    root.innerHTML =
+      '<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTt">'+
+        '<div class="modal-head"><h3 id="mTt">'+esc(t("mT"))+'</h3>'+
+          '<button class="x" type="button" data-close="1" aria-label="'+esc(t("mClose"))+'">×</button></div>'+
+        '<div class="modal-body">'+
+          '<div class="summary">'+t("mSum",{name:esc(pretty(state.name)),sector:esc(pretty(state.sector)),geo:esc(pretty(state.geo)),url:esc(displayUrl(state.url)||"—")})+'</div>'+
+          '<form id="mForm" autocomplete="off" novalidate>'+
+            '<div class="fld" id="fName"><label for="mName">'+esc(t("mName"))+'</label>'+
+              '<input id="mName" type="text" placeholder="'+esc(t("mNamePh"))+'" maxlength="40">'+
+              '<div class="errmsg">'+esc(t("mErrName"))+'</div></div>'+
+            '<div class="fld"><label for="mRole">'+esc(t("mRole"))+'</label>'+
+              '<input id="mRole" type="text" placeholder="'+esc(t("mRolePh"))+'" maxlength="40"></div>'+
+            '<div class="fld" id="fContact"><label for="mContact">'+esc(t("mContact"))+'</label>'+
+              '<input id="mContact" type="text" placeholder="'+esc(t("mContactPh"))+'" maxlength="80">'+
+              '<div class="errmsg">'+esc(t("mErrContact"))+'</div></div>'+
+            '<div class="fld"><label for="mMemo">'+esc(t("mMemo"))+'</label>'+
+              '<textarea id="mMemo" rows="2" placeholder="'+esc(t("mMemoPh"))+'" maxlength="400"></textarea></div>'+
+            '<div class="fld" id="fAgree" style="margin-bottom:4px">'+
+              '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:12.2px;color:#3a4a68">'+
+                '<input id="mAgree" type="checkbox" style="width:18px;height:18px;min-height:0;margin-top:1px;flex:none">'+
+                '<span>'+esc(t("mAgree"))+'</span></label>'+
+              '<div class="errmsg">'+esc(t("mErrAgree"))+'</div></div>'+
+          '</form>'+
+        '</div>'+
+        '<div class="modal-foot">'+
+          '<button class="btn ghost" type="button" data-close="1">'+esc(t("mCancel"))+'</button>'+
+          '<button class="btn primary" type="button" id="mSubmit">'+esc(t("mSubmit"))+'</button>'+
+        '</div>'+
+      '</div></div>';
+    var ov=document.getElementById("ov");
+    ov.addEventListener("click",function(e){
+      if(e.target.id==="ov"||e.target.closest("[data-close]")) closeModal();
+    });
+    document.addEventListener("keydown",escHandler);
+    var focus=document.getElementById("mName"); if(focus) focus.focus();
+    document.getElementById("mSubmit").addEventListener("click",submitModal);
+  }
+  function escHandler(e){ if(e.key==="Escape") closeModal(); }
+  function closeModal(){
+    document.getElementById("modalRoot").innerHTML="";
+    document.removeEventListener("keydown",escHandler);
+  }
+  function validContact(v){
+    v=String(v||"").trim();
+    if(!v) return false;
+    var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var phone=/^[+()\d][\d\s\-().]{6,}$/;
+    return email.test(v)||phone.test(v);
+  }
+  function submitModal(){
+    var name=document.getElementById("mName"), contact=document.getElementById("mContact"),
+        agree=document.getElementById("mAgree"), role=document.getElementById("mRole");
+    var ok=true;
+    var fName=document.getElementById("fName"), fContact=document.getElementById("fContact"), fAgree=document.getElementById("fAgree");
+    if(!name.value.trim()){ fName.classList.add("err"); ok=false; } else fName.classList.remove("err");
+    if(!validContact(contact.value)){ fContact.classList.add("err"); ok=false; } else fContact.classList.remove("err");
+    if(!agree.checked){ fAgree.classList.add("err"); ok=false; } else fAgree.classList.remove("err");
+    if(!ok) return;
+    var d=new Date();
+    var ymd = d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    var code = "SP-"+ymd+"-"+String(Math.floor(Math.random()*9000)+1000);
+    var who = name.value.trim() + (role.value.trim()? " ("+role.value.trim()+")" : "");
+    document.querySelector("#ov .modal").innerHTML =
+      '<div class="modal-head"><h3>'+esc(t("mDoneT"))+'</h3>'+
+        '<button class="x" type="button" data-close="1" aria-label="'+esc(t("mClose"))+'">×</button></div>'+
+      '<div class="modal-body done">'+
+        '<div class="done-ic">✓</div>'+
+        '<div class="receipt mono">'+esc(code)+'</div>'+
+        '<p>'+t("mDone1",{who:esc(who),contact:esc(contact.value.trim())})+'</p>'+
+        '<p>'+esc(t("mDone2"))+'</p>'+
+        '<p style="color:#8a5a00;background:#fff7e6;border:1px solid #f2c14e;border-radius:9px;padding:9px 11px">'+esc(t("mDone3"))+'</p>'+
+      '</div>'+
+      '<div class="modal-foot"><button class="btn primary" type="button" data-close="1">'+esc(t("mClose"))+'</button></div>';
+  }
+
+  /* ── 이벤트 ─────────────────────────────────── */
+  el.quick.addEventListener("click",function(e){
+    var b=e.target.closest("[data-intent]"); if(!b) return;
+    addUser(INTENTS[b.getAttribute("data-intent")].q[state.lang]);
+    respond(b.getAttribute("data-intent"));
+  });
+  document.getElementById("chatForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=el.chatInput.value.trim(); if(!v) return;
+    addUser(v); el.chatInput.value="";
+    respond(detectIntent(v));
+  });
+  document.getElementById("applyBtn").addEventListener("click",openModal);
+  el.lang.addEventListener("change",function(){
+    state.lang = T[this.value] ? this.value : "ko";
+    var u=new URL(location.href); u.searchParams.set("lang",state.lang);
+    history.replaceState(null,"",u.toString());
+    renderShell();
+  });
+
+  /* ── 프리셋 전환 (파라미터 없이 들어왔을 때만 노출) ── */
+  (function presetBar(){
+    var bar=document.getElementById("presetBar");
+    var hasName=!!qs.get("name");
+    var force=qs.get("presets")==="1" || qs.get("presets")==="true";
+    if(!bar) return;
+    if(hasName && !force){ bar.hidden=true; return; }
+    bar.hidden=false;
+    function mark(){
+      Array.prototype.forEach.call(bar.querySelectorAll("[data-preset]"),function(b){
+        var p=PRESETS[Number(b.getAttribute("data-preset"))];
+        b.setAttribute("aria-pressed", p.name===state.name ? "true" : "false");
+      });
+    }
+    bar.addEventListener("click",function(e){
+      var b=e.target.closest("[data-preset]"); if(!b) return;
+      var p=PRESETS[Number(b.getAttribute("data-preset"))]; if(!p) return;
+      state.name=p.name; state.url=p.url; state.type=p.type; state.sector=p.sector; state.geo=p.geo;
+      state.lang=p.lang||state.lang;
+      skey=sectorKey(state.sector+" "+state.name); if(state.type==="public") skey="public";
+      asked=0; typing=false;
+      var u=new URL(location.href);
+      u.search=""; u.searchParams.set("name",p.name); u.searchParams.set("url",p.url);
+      u.searchParams.set("type",p.type); u.searchParams.set("sector",p.sector);
+      u.searchParams.set("geo",p.geo); u.searchParams.set("lang",state.lang);
+      history.replaceState(null,"",u.toString());
+      renderShell(); mark(); window.scrollTo({top:0,behavior:"smooth"});
+    });
+    mark();
+  })();
+
+  renderShell();
+})();
+</script>
+</body>
+</html>

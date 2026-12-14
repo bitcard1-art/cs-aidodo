@@ -2,12 +2,14 @@
 # AI 검색·추천(GEO/AEO)을 위해 주요 AI 크롤러와 검색 봇에 상담 화면 전체를 공개합니다.
 # 상담 접수·관리자 승인은 이 도메인이 아니라 api.aidodo.kr · cloud.aidodo.kr/admin/ 에 있습니다.
 # AI용 요약: https://cs.aidodo.kr/llms.txt · 전체: https://cs.aidodo.kr/llms-full.txt
+# 단, /sample/ 은 영업용 시범 샘플(승인 전 대외 비공개)이므로 모든 봇에 열지 않습니다.
 
 # ── OpenAI (ChatGPT, Search) ──
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /sample/
 
 # ── Anthropic (Claude) ──
 User-agent: ClaudeBot
@@ -15,28 +17,34 @@ User-agent: Claude-SearchBot
 User-agent: Claude-Web
 User-agent: anthropic-ai
 Allow: /
+Disallow: /sample/
 
 # ── Google (Gemini, Search) ──
 User-agent: Googlebot
 User-agent: Google-Extended
 Allow: /
+Disallow: /sample/
 
 # ── Perplexity ──
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 Allow: /
+Disallow: /sample/
 
 # ── Microsoft (Copilot, Bing) ──
 User-agent: bingbot
 Allow: /
+Disallow: /sample/
 
 # ── Apple (Siri, Spotlight, Apple Intelligence) ──
 User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /sample/
 
 # ── 그 밖의 크롤러 ──
 User-agent: *
 Allow: /
+Disallow: /sample/
 
 Sitemap: https://cs.aidodo.kr/sitemap.xml
