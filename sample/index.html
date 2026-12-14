@@ -422,12 +422,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       noUrlDesc:"홈페이지 주소가 없어 실측하지 못했습니다. 주소를 넣고 다시 열면 실제 점수가 나옵니다.",
       failDesc:"실측 엔진 응답을 받지 못했습니다. 잠시 뒤 다시 열거나 geo.aidodo.kr에서 직접 진단해 주세요.",
       unreachDesc:"공개 페이지에 접속하지 못했습니다. 도메인 철자를 확인하거나 geo.aidodo.kr에서 직접 진단해 주세요.",
+      noSiteDesc:"이 이름으로 공개 홈페이지를 찾지 못했습니다. 홈페이지 주소를 함께 넣으면 바로 실측합니다.",
       srcAuto:"실측 결과 · 자동 점검 {at}",
       srcLive:"실측 결과 · {at} 방금 측정",
       srcMeasuring:"실측 준비 · 읽는 중",
       srcPending:"실측 준비",
       srcFail:"실측 응답 없음",
       srcUnreach:"접속 확인 필요",
+      srcNoSite:"주소 필요",
       gradePfx:"{g}등급",
       itemPass:"{n}개 항목 중 {p}개 통과",
       geoNotePending:"※ 점수는 실측으로만 표시합니다. 측정 결과가 없어 숫자를 비워 두었습니다.",
@@ -486,12 +488,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       noUrlDesc:"No website address was given, so there is nothing to measure. Add the address and open this page again for a real score.",
       failDesc:"No response from the measurement engine. Try again shortly, or run the audit at geo.aidodo.kr.",
       unreachDesc:"The public page could not be reached. Check the domain spelling, or run the audit at geo.aidodo.kr.",
+      noSiteDesc:"No public website was found for that name. Add the website address and it is measured right away.",
       srcAuto:"Measured · automatic scan {at}",
       srcLive:"Measured · {at}, just now",
       srcMeasuring:"Preparing · reading",
       srcPending:"Ready to measure",
       srcFail:"No measurement response",
       srcUnreach:"Check the domain",
+      srcNoSite:"Address needed",
       gradePfx:"Grade {g}",
       itemPass:"{p} of {n} items passed",
       geoNotePending:"※ Scores appear only from measurement. With no measurement yet, the number is left blank.",
@@ -550,12 +554,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       noUrlDesc:"ホームページのURLがないため実測できません。URLを入れて開き直すと実測スコアが出ます。",
       failDesc:"実測エンジンから応答がありません。しばらくしてから再度開くか、geo.aidodo.kr で直接診断してください。",
       unreachDesc:"公開ページに接続できませんでした。ドメインの綴りを確認するか、geo.aidodo.kr で直接診断してください。",
+      noSiteDesc:"この名前では公開ホームページが見つかりませんでした。ホームページのURLを入れると実測します。",
       srcAuto:"実測結果 · 自動点検 {at}",
       srcLive:"実測結果 · {at} ただいま測定",
       srcMeasuring:"実測準備 · 読み込み中",
       srcPending:"実測準備",
       srcFail:"実測応答なし",
       srcUnreach:"接続の確認が必要",
+      srcNoSite:"URLが必要",
       gradePfx:"{g}評価",
       itemPass:"{n}項目中{p}項目合格",
       geoNotePending:"※ スコアは実測のみ表示します。測定結果がないため数値は空けています。",
@@ -614,12 +620,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       noUrlDesc:"Chưa có địa chỉ website nên chưa đo được. Nhập địa chỉ rồi mở lại để có điểm thực tế.",
       failDesc:"Không nhận được phản hồi từ công cụ đo. Hãy thử lại sau hoặc đo trực tiếp tại geo.aidodo.kr.",
       unreachDesc:"Không truy cập được trang công khai. Hãy kiểm tra lại tên miền hoặc đo trực tiếp tại geo.aidodo.kr.",
+      noSiteDesc:"Không tìm thấy trang web công khai với tên này. Nhập địa chỉ website để đo ngay.",
       srcAuto:"Kết quả đo · quét tự động {at}",
       srcLive:"Kết quả đo · {at}, vừa đo",
       srcMeasuring:"Sẵn sàng · đang đọc",
       srcPending:"Sẵn sàng đo",
       srcFail:"Không có phản hồi đo",
       srcUnreach:"Cần kiểm tra tên miền",
+      srcNoSite:"Cần địa chỉ",
       gradePfx:"Hạng {g}",
       itemPass:"Đạt {p}/{n} mục",
       geoNotePending:"※ Điểm chỉ hiển thị khi đã đo. Chưa có kết quả nên ô số để trống.",
@@ -678,12 +686,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       noUrlDesc:"没有网站地址，无法实测。填入地址后重新打开即可看到真实分数。",
       failDesc:"未收到实测引擎响应。请稍后重试，或直接在 geo.aidodo.kr 诊断。",
       unreachDesc:"无法访问公开页面。请检查域名拼写，或直接在 geo.aidodo.kr 诊断。",
+      noSiteDesc:"未找到该名称的公开网站。填入网站地址即可实测。",
       srcAuto:"实测结果 · 自动扫描 {at}",
       srcLive:"实测结果 · {at} 刚刚测量",
       srcMeasuring:"实测准备 · 读取中",
       srcPending:"实测准备",
       srcFail:"无实测响应",
       srcUnreach:"需确认域名",
+      srcNoSite:"需要网址",
       gradePfx:"{g} 级",
       itemPass:"{n} 项中通过 {p} 项",
       geoNotePending:"※ 分数只来自实测。尚无测量结果，因此留空。",
@@ -944,7 +954,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         });
       })
       .then(function(j){
-        if(j.site && j.site.reachable === false) return {status:"unreachable", host:host};
+        if(!j.site) return {status:"nosite", host:host};
+        if(j.site.reachable === false) return {status:"unreachable", host:host};
         var sc = j.score || {};
         var items = (sc.breakdown||[]).map(function(b){ return {key:b.key, got:b.points, max:b.max, status:b.status}; });
         if(!items.length) throw new Error("audit empty");
@@ -1046,9 +1057,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     geoRingSet(0);
     el.ring.classList.add("is-wait");
     el.scoreLvl.textContent = t("pendingLvl");
-    el.scoreDesc.textContent = t(kind==="nourl" ? "noUrlDesc" : kind==="unreachable" ? "unreachDesc" : "failDesc");
+    el.scoreDesc.textContent = t(kind==="nourl" ? "noUrlDesc" : kind==="unreachable" ? "unreachDesc" : kind==="nosite" ? "noSiteDesc" : "failDesc");
     el.geoSrc.className = "src wait";
-    el.geoSrc.textContent = t(kind==="nourl" ? "srcPending" : kind==="unreachable" ? "srcUnreach" : "srcFail");
+    el.geoSrc.textContent = t(kind==="nourl" ? "srcPending" : kind==="unreachable" ? "srcUnreach" : kind==="nosite" ? "srcNoSite" : "srcFail");
     el.axes.innerHTML = "";
     el.geoNote.innerHTML = t("geoNotePending");
     el.geoLink.textContent = t("geoLink");
