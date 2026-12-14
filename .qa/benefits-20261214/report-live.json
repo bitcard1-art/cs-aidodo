@@ -1,0 +1,458 @@
+{
+ "tag": "live",
+ "ok": true,
+ "checks": [
+  {
+   "name": "1440: 카드 4장",
+   "pass": true,
+   "detail": "4"
+  },
+  {
+   "name": "1440: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "1440: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440: 제목",
+   "pass": true,
+   "detail": "정식 연동 시 우리 회사가 바로 얻는 4가지"
+  },
+  {
+   "name": "1440: 부제 한 줄",
+   "pass": true,
+   "detail": "복잡한 개발 없이 기존 홈페이지·전화에 바로 붙습니다"
+  },
+  {
+   "name": "1440: ① 카드 문구",
+   "pass": true,
+   "detail": "밤 10시·주말 문의도 3초 응대"
+  },
+  {
+   "name": "1440: ② 카드 문구",
+   "pass": true,
+   "detail": "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고"
+  },
+  {
+   "name": "1440: ③ 카드 문구",
+   "pass": true,
+   "detail": "담당자 바뀌어도 상담·계약 이력 100% 보존"
+  },
+  {
+   "name": "1440: ④ 카드 문구",
+   "pass": true,
+   "detail": "회사 자료 1개만 주시면 오늘 바로 가동"
+  },
+  {
+   "name": "1440: CTA 다음 행동 문구",
+   "pass": true,
+   "detail": "지금 승인하시면 (주)에스이코리아 전용 웹 AI 상담 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다"
+  },
+  {
+   "name": "언어 ko: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "언어 ko: 제목 번역",
+   "pass": true,
+   "detail": "정식 연동 시 우리 회사가 바로 얻는 4가지"
+  },
+  {
+   "name": "언어 en: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "언어 en: 제목 번역",
+   "pass": true,
+   "detail": "Four things your company gains the day it goes live"
+  },
+  {
+   "name": "언어 ja: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "언어 ja: 제목 번역",
+   "pass": true,
+   "detail": "正式連携した日から、御社がすぐ得る4つ"
+  },
+  {
+   "name": "언어 vi: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "언어 vi: 제목 번역",
+   "pass": true,
+   "detail": "Bốn điều doanh nghiệp nhận được ngay khi kết nối chính thức"
+  },
+  {
+   "name": "언어 zh: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "언어 zh: 제목 번역",
+   "pass": true,
+   "detail": "正式接入当天，贵公司立刻得到的 4 件事"
+  },
+  {
+   "name": "번역: 5개 언어 제목이 서로 다름",
+   "pass": true,
+   "detail": "{'ko': '정식 연동 시 우리 회사가 바로 얻는 4가지', 'en': 'Four things your company gains the day it goes live', 'ja': '正式連携した日から、御社がすぐ得る4つ', 'vi': 'Bốn điều doanh nghiệp nhận được ngay khi kết nối chính thức', 'zh': '正式接入当天，贵公司立刻得到的 4 件事'}"
+  },
+  {
+   "name": "390: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "390: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390: 카드가 화면 밖으로 안 나감",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "390: 제목·부제 줄 분리",
+   "pass": true,
+   "detail": "(99, 345)"
+  },
+  {
+   "name": "360: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "360: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360: 카드가 화면 밖으로 안 나감",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "360: 제목·부제 줄 분리",
+   "pass": true,
+   "detail": "(118, 329)"
+  },
+  {
+   "name": "320: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "320: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "320: 카드가 화면 밖으로 안 나감",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "320: 제목·부제 줄 분리",
+   "pass": true,
+   "detail": "(118, 289)"
+  },
+  {
+   "name": "공공: 카드 4장·넘침 0",
+   "pass": true,
+   "detail": "(4, 0)"
+  },
+  {
+   "name": "공공: 기관 제목",
+   "pass": true,
+   "detail": "정식 연동 시 우리 기관이 바로 얻는 4가지"
+  },
+  {
+   "name": "공공: 매출 문구 없음",
+   "pass": true,
+   "detail": "[{'t': '밤 10시·주말 민원 문의도 3초 응대', 'right': 714, 'w': 557, 'clipped': False}, {'t': '단순 문의 80%는 AI가 안내하고, 판단 필요한 건만 보고', 'right': 1283, 'w': 557, 'clipped': False}, {'t': '담당자 바뀌어도 상담·계약 이력 100% 보존', 'right': 714, 'w': 557, 'clipped': False}, {'t': '기관 자료 1개만 주시면 오늘 바로 가동', 'right': 1283, 'w': 557, 'clipped': False}]"
+  },
+  {
+   "name": "공공: 민원 문구",
+   "pass": true,
+   "detail": "단순 문의 80%는 AI가 안내하고, 판단 필요한 건만 보고"
+  },
+  {
+   "name": "공공 390: 넘침·잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "승인 모달 390: 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "콘솔 오류 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "d1440": {
+  "innerW": 1440,
+  "scrollW": 1440,
+  "over": 0,
+  "clipped": [],
+  "cards": [
+   {
+    "t": "밤 10시·주말 문의도 3초 응대",
+    "right": 714,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고",
+    "right": 1283,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "담당자 바뀌어도 상담·계약 이력 100% 보존",
+    "right": 714,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "회사 자료 1개만 주시면 오늘 바로 가동",
+    "right": 1283,
+    "w": 557,
+    "clipped": false
+   }
+  ],
+  "cardsOutside": 0,
+  "headH": 78,
+  "asideRight": 471,
+  "asideH": 19,
+  "asideTxt": "복잡한 개발 없이 기존 홈페이지·전화에 바로 붙습니다",
+  "benT": "정식 연동 시 우리 회사가 바로 얻는 4가지",
+  "note": "이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 실제 홈페이지·전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+  "ctaNext": "지금 승인하시면 (주)에스이코리아 전용 웹 AI 상담 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다",
+  "lang": "ko"
+ },
+ "langs": {
+  "ko": {
+   "over": 0,
+   "clipped": 0,
+   "benT": "정식 연동 시 우리 회사가 바로 얻는 4가지",
+   "titles": [
+    "밤 10시·주말 문의도 3초 응대",
+    "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고",
+    "담당자 바뀌어도 상담·계약 이력 100% 보존",
+    "회사 자료 1개만 주시면 오늘 바로 가동"
+   ],
+   "note": "이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 실제 홈페이지·전화에 연결되고, 지금 보시는 응대는 예시",
+   "cta": "지금 승인하시면 (주)에스이코리아 전용 웹 AI 상담 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다",
+   "lang": "ko"
+  },
+  "en": {
+   "over": 0,
+   "clipped": 0,
+   "benT": "Four things your company gains the day it goes live",
+   "titles": [
+    "Answered in 3 seconds, even at 10 pm or ",
+    "AI closes 80% of routine questions — you",
+    "Change managers and keep 100% of the con",
+    "Give us one company document and it runs"
+   ],
+   "note": "This screen is a trial sample. Once you approve, all four ar",
+   "cta": "Approve now and we book the setup slot for (주)에스이코리아's own web AI desk and phone",
+   "lang": "en"
+  },
+  "ja": {
+   "over": 0,
+   "clipped": 0,
+   "benT": "正式連携した日から、御社がすぐ得る4つ",
+   "titles": [
+    "夜10時・週末の問い合わせも3秒で応答",
+    "定型の80%はAIが完結、売上につながる案件だけ確認",
+    "担当者が変わっても商談・契約履歴を100%保持",
+    "会社資料が1つあれば今日から稼働"
+   ],
+   "note": "この画面は試験サンプルです。承認後、この4つが実際のホームページと電話に接続され、今ご覧の応対は例としてのみ動作します。",
+   "cta": "今すぐ承認いただければ、(주)에스이코리아 専用のWeb AI応対＋電話転送の設定日程をすぐに確保します",
+   "lang": "ja"
+  },
+  "vi": {
+   "over": 0,
+   "clipped": 0,
+   "benT": "Bốn điều doanh nghiệp nhận được ngay khi kết nối chính thức",
+   "titles": [
+    "10 giờ đêm hay cuối tuần vẫn trả lời tro",
+    "AI xử lý 80% câu hỏi đơn giản, bạn chỉ x",
+    "Đổi người phụ trách vẫn giữ 100% lịch sử",
+    "Chỉ cần một tài liệu của công ty là chạy"
+   ],
+   "note": "Đây là bản mẫu thử. Sau khi duyệt, cả bốn sẽ được nối vào we",
+   "cta": "Duyệt ngay, chúng tôi sẽ đặt lịch thiết lập AI tư vấn web riêng cho (주)에스이코리아 và",
+   "lang": "vi"
+  },
+  "zh": {
+   "over": 0,
+   "clipped": 0,
+   "benT": "正式接入当天，贵公司立刻得到的 4 件事",
+   "titles": [
+    "晚上 10 点、周末的咨询也 3 秒应答",
+    "80% 的常规咨询由 AI 结束，只看值钱的单",
+    "换人也不丢——咨询与合同记录 100% 保留",
+    "只要一份公司资料，今天就能上线"
+   ],
+   "note": "本画面为试用样例。审批后，这四项会接入真实网站与电话；现在看到的应答仅为示例。",
+   "cta": "现在审批，我们立即为 (주)에스이코리아 安排专属网页 AI 客服与来电转接的设置日程",
+   "lang": "zh"
+  }
+ },
+ "mobile": {
+  "390": {
+   "over": 0,
+   "clipped": [],
+   "headH": 99,
+   "asideRight": 345,
+   "cards": [
+    {
+     "t": "밤 10시·주말 문의도 3초 응대",
+     "right": 361,
+     "w": 332,
+     "clipped": false
+    },
+    {
+     "t": "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고",
+     "right": 361,
+     "w": 332,
+     "clipped": false
+    },
+    {
+     "t": "담당자 바뀌어도 상담·계약 이력 100% 보존",
+     "right": 361,
+     "w": 332,
+     "clipped": false
+    },
+    {
+     "t": "회사 자료 1개만 주시면 오늘 바로 가동",
+     "right": 361,
+     "w": 332,
+     "clipped": false
+    }
+   ]
+  },
+  "360": {
+   "over": 0,
+   "clipped": [],
+   "headH": 118,
+   "asideRight": 329,
+   "cards": [
+    {
+     "t": "밤 10시·주말 문의도 3초 응대",
+     "right": 331,
+     "w": 302,
+     "clipped": false
+    },
+    {
+     "t": "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고",
+     "right": 331,
+     "w": 302,
+     "clipped": false
+    },
+    {
+     "t": "담당자 바뀌어도 상담·계약 이력 100% 보존",
+     "right": 331,
+     "w": 302,
+     "clipped": false
+    },
+    {
+     "t": "회사 자료 1개만 주시면 오늘 바로 가동",
+     "right": 331,
+     "w": 302,
+     "clipped": false
+    }
+   ]
+  },
+  "320": {
+   "over": 0,
+   "clipped": [],
+   "headH": 118,
+   "asideRight": 289,
+   "cards": [
+    {
+     "t": "밤 10시·주말 문의도 3초 응대",
+     "right": 291,
+     "w": 262,
+     "clipped": false
+    },
+    {
+     "t": "단순 문의 80%는 AI가 끝내고, 돈 되는 건만 보고",
+     "right": 291,
+     "w": 262,
+     "clipped": false
+    },
+    {
+     "t": "담당자 바뀌어도 상담·계약 이력 100% 보존",
+     "right": 291,
+     "w": 262,
+     "clipped": false
+    },
+    {
+     "t": "회사 자료 1개만 주시면 오늘 바로 가동",
+     "right": 291,
+     "w": 262,
+     "clipped": false
+    }
+   ]
+  }
+ },
+ "public": {
+  "innerW": 1440,
+  "scrollW": 1440,
+  "over": 0,
+  "clipped": [],
+  "cards": [
+   {
+    "t": "밤 10시·주말 민원 문의도 3초 응대",
+    "right": 714,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "단순 문의 80%는 AI가 안내하고, 판단 필요한 건만 보고",
+    "right": 1283,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "담당자 바뀌어도 상담·계약 이력 100% 보존",
+    "right": 714,
+    "w": 557,
+    "clipped": false
+   },
+   {
+    "t": "기관 자료 1개만 주시면 오늘 바로 가동",
+    "right": 1283,
+    "w": 557,
+    "clipped": false
+   }
+  ],
+  "cardsOutside": 0,
+  "headH": 78,
+  "asideRight": 471,
+  "asideH": 19,
+  "asideTxt": "복잡한 개발 없이 기존 홈페이지·전화에 바로 붙습니다",
+  "benT": "정식 연동 시 우리 기관이 바로 얻는 4가지",
+  "note": "이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 기관 홈페이지·대표전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+  "ctaNext": "지금 승인하시면 전주시청 전용 웹 AI 민원 안내 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다",
+  "lang": "ko"
+ }
+}
