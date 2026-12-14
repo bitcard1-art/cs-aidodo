@@ -39,9 +39,10 @@
 
 ## 파일
 
-- `index.html` — 고객센터 화면(단일 파일, 5개국어)
+- `index.html` — 고객센터 화면(단일 파일, 5개국어) · JSON-LD(Organization·WebSite·FAQPage) · canonical·OG·hreflang
 - `widget.js` — 전 사이트 임베드 챗봇
-- `404.html`, `robots.txt`, `CNAME`(`cs.aidodo.kr`)
+- `llms.txt` / `llms-full.txt` — AI·검색엔진용 요약/전체 안내(2026-12-14 추가)
+- `sitemap.xml` · `robots.txt`(AI 크롤러 전체 허용) · `404.html` · `CNAME`(`cs.aidodo.kr`)
 - `.qa/` — 2026-12-13 라이브 검증 스크립트·스크린샷(Playwright)
 
 ## 검증 기록 (2026-12-13)

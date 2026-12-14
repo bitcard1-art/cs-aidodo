@@ -1,0 +1,157 @@
+# AIDODO AI 고객센터 — cs.aidodo.kr
+
+> **cs.aidodo.kr**은 열 개 AIDODO 프로젝트(aidodo · axc · cloud · bpo · b2b · pro · showcase · kamf · pay · geo)의 문의를 한 창구에서 받는 **통합 AI 고객센터**입니다. 14개 상담 에이전트가 한국어 · English · 日本語 · Tiếng Việt · 中文으로 1차 응대하고, **민원 · 환불 · 해지 · 계약 · 예외 견적만 대표 최종 승인**으로 올립니다. 접수 1건은 서버 원장(`cs_consultations`) 1행과 접수번호 **CS-YYYYMMDD-NNNN**으로 남습니다. AI가 1차 처리하고, 사람이 결정합니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
+
+cs.aidodo.kr is the shared AI customer centre for ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo). Fourteen consultation agents answer first in Korean, English, Japanese, Vietnamese and Chinese; only complaints, refunds, cancellations, contracts and exceptional quotes go to the owner's final approval. Every request is stored as one row in the server ledger with a receipt number CS-YYYYMMDD-NNNN. Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino).
+
+- 최종 갱신: 2026-12-14 (Asia/Seoul)
+- 사이트: https://cs.aidodo.kr/
+- 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 ydlee@krsys.net
+- 통합 계정: https://cloud.aidodo.kr/account
+- API: https://api.aidodo.kr/v1/cs/* (`POST /v1/cs/chat`, `POST /v1/cs/consultations`, `GET /v1/cs/catalog`, `GET /v1/cs/health`)
+- 이 문서의 언어: 한국어 우선, 각 절 끝에 English.
+
+## 1. 무엇을 하는가
+
+1. **한 창구 접수** — 어느 AIDODO 사이트에서 들어왔든(`?site=`) 그 프로젝트 전담 에이전트가 먼저 인사하고, 복합 질문은 통합 상담 매니저가 B2B · Pay 등 담당을 함께 조율합니다.
+2. **의도 분류** — 질문을 아홉 분류(가격 관심 · 견적 요청(영업기회) · 도입 의향 · 비교 검토 · 계약 의향 · 기술지원 · 고객 민원 · 해지 요청 · 기타 문의) 중 하나로 나눕니다.
+3. **접수·원장 기록** — 접수하면 내용과 지금까지의 상담 맥락이 담당자에게 전달되고, 접수번호가 발급되며, 같은 번호로 처리 상태를 조회할 수 있습니다.
+4. **예외 승인** — 민원 · 환불 · 해지 · 계약 · 예외 견적으로 분류된 건은 `needs_owner_approval`로 표시되어 클라우드 관리자 화면(https://cloud.aidodo.kr/admin/#cs)에서 대표 승인을 거칩니다.
+5. **개선 환류** — 반복 질문은 GEO 콘텐츠 개선 후보(FAQ · 비교표 · 가이드 초안)로 올라가 검증과 공개 승인 후 각 프로젝트 콘텐츠에 반영됩니다. AI 검색 노출·순위는 보장하지 않습니다.
+
+English: One entry point for ten products; intent classified into nine categories; each request stored with a receipt number and traceable status; complaints, refunds, cancellations, contracts and exceptional quotes need owner approval; repeated questions become GEO content candidates after review — visibility is not guaranteed.
+
+## 2. 열 개 프로젝트 — 무엇을 물으면 어디로 가는가
+
+| 코드 | 사이트 | 역할 | 전담 에이전트 |
+|---|---|---|---|
+| `aidodo` | https://aidodo.kr/ | 대표 허브 — 열 플랫폼을 하나의 계정으로 | 01 통합 상담 매니저 · 02 회원관리 AI |
+| `axc` | https://axc.aidodo.kr/ | AX 경영진단 · 컨설팅 · 특강 | 03 AXC 상담 AI |
+| `cloud` | https://cloud.aidodo.kr/ | AX Cloud — 기업용 AI 직원 · 승인선(PPR) | 04 Cloud 상담 AI |
+| `bpo` | https://bpo.aidodo.kr/ | AI 아웃소싱 — 콜센터 · CS · 해외영업 · 수출입 · 재무 · 리서치 | 05 BPO 상담 AI |
+| `b2b` | https://b2b.aidodo.kr/ | B2B 글로벌 무역 — 7개 업종 소싱 데스크 | 06 B2B 상담 AI |
+| `pro` | https://pro.aidodo.kr/ | PRO 전문가 마켓 — PANC AI 분신 1차 상담 | 07 PRO 상담 AI |
+| `showcase` | https://showcase.aidodo.kr/ | Showcase — 경험 기록과 자산화 | 08 Showcase 상담 AI |
+| `kamf` | https://kamf.aidodo.kr/ | KAMF — 매장 AI 매니저 · 매장 등록 | 09 KAMF 상담 AI |
+| `pay` | https://pay.aidodo.kr/ | Pay — 비수탁 결제 오케스트레이션 · 정산 | 10 Pay 상담 AI |
+| `geo` | https://geo.aidodo.kr/ | GEO — AI 검색 실측 진단 | 11 GEO 상담 AI |
+
+English: Ten product codes (`?site=`), each with its own agent: aidodo (hub, manager/account), axc (AX diagnosis), cloud (AI workforce), bpo (outsourcing), b2b (trade), pro (experts), showcase (records), kamf (stores), pay (payments), geo (AI-search audit).
+
+## 3. 상담 에이전트 14
+
+14개 역할은 독립 시스템이 아니라 **하나의 상담 엔진**에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 범위 밖 질문은 담당 에이전트로 넘깁니다.
+
+| # | 에이전트 | 담당 범위 |
+|---|---|---|
+| 01 | 통합 상담 매니저 | 고객 의도 파악 · 상담 배정 |
+| 02 | 회원관리 AI | 가입 · 로그인 · 계정 · 탈퇴 |
+| 03 | AXC 상담 AI | AX 진단 · 컨설팅 · 강의 |
+| 04 | Cloud 상담 AI | AI 직원 도입 · 기능 · 가격 · 기술지원 |
+| 05 | BPO 상담 AI | 업무 위탁 · 비용 · 파일럿 |
+| 06 | B2B 상담 AI | 수출입 · 바이어 · 견적 · 무역 |
+| 07 | PRO 상담 AI | 전문가 등록 · 상담 · 수익 |
+| 08 | Showcase 상담 AI | 경험 기록 · 활용 · 보상 |
+| 09 | KAMF 상담 AI | 매장 등록 · 홍보 · 예약 |
+| 10 | Pay 상담 AI | 결제 · 정산 · 수수료 |
+| 11 | GEO 상담 AI | AI 검색 진단 · 노출 개선 |
+| 12 | 불만·민원 처리 AI | 오류 · 불만 · 환불 요청 · 담당자 이관 |
+| 13 | 글로벌 통역 AI | 다국어 상담 · 번역 |
+| 14 | 상담 품질관리 AI | 답변 검증 · 상담 분석 · 개선 |
+
+English: Fourteen roles on one engine — manager (routing), account, and one agent per product (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO), plus complaint handling, multilingual interpretation and quality review. Out-of-scope questions are handed to the responsible agent.
+
+## 4. 접수 · 상태 · 승인 규칙
+
+- 접수 항목: 이름/회사명 · 연락처(전화 또는 이메일) · 상담 분류 · 상담 내용 요약. 결제 카드번호 · 비밀번호는 받지 않습니다.
+- 상태: `auto_resolved`(안내로 종결) · `in_progress`(담당 처리 중) · `needs_owner_approval`(대표 승인 대기) · `approved`(승인됨) · `done`(완료).
+- 대표 최종 승인 대상: 고객 민원 · 해지 요청 · 계약 의향, 그리고 환불 · 할인 · 특가 · 예외 견적 같은 예외 요청. 그 밖의 안내형 문의는 AI가 1차 처리합니다.
+- 신청 · 결제 상태 조회는 본인 인증(로그인) 후에만 가능합니다. 이 사이트는 외부로 메일 · 전화 · 결제를 대신 보내지 않습니다.
+
+English: Intake collects name/company, contact, category and summary; card numbers and passwords are never collected. Statuses are auto_resolved, in_progress, needs_owner_approval, approved, done. Complaints, cancellations, contracts and exceptional requests (refunds, discounts, special quotes) need the owner's final approval. Application and payment status require sign-in. This site does not send email, place calls or take payments on anyone's behalf.
+
+## 5. 지원 언어
+
+한국어(기본) · English · 日本語 · Tiếng Việt · 中文 — 우측 상단 언어 선택 또는 `?lang=ko|en|ja|vi|zh`. 같은 페이지의 언어 버전이며, 상담 접수 내용은 선택한 언어로 담당자에게 전달됩니다.
+
+English: Korean (default), English, Japanese, Vietnamese, Chinese via the language selector or `?lang=`; the intake is passed to the responsible person in the chosen language.
+
+## 6. 가격 안내 원칙
+
+접수·상담에서 안내하는 금액은 **각 라이브 사이트의 공개 표기**만 사용하며, 부가세 별도 · **확정 견적이 아닙니다**. 조건을 확인한 뒤 견적을 안내합니다. 대표 상품의 공개 표기는 다음과 같습니다(2026-12-14 기준, 자세한 내용은 각 사이트).
+
+| 프로젝트 | 공개 표기 |
+|---|---|
+| AXC | 무료 자가진단 → $149 4쪽 진단서 · 40만 원 심화 리포트 · 80만 원 런치 패키지 · 60분 라이브 특강 150만 원(정가 200만 원) |
+| AX Cloud | Starter 세팅비 300만 원대 + 월 150만 원(월 1,500건 포함) · Pro 세팅비 500만 원대 + 월 300만 원대(월 4,000건) · 4주 파일럿 500만 원대 |
+| BPO | CS 월 99만~150만 원 · 무역 월 99만~159만 원 · 콜센터 콜당 과금 · 세팅비 + 월 구독 |
+| B2B | 초기 비용 0원 · 등록비 없음 · 성사된 거래 FOB 기준 성과보수(요율은 계약에서 확정) |
+| PRO | 입점 무료 · 상담료는 전문가가 정함 · 플랫폼 수수료 기본 15% |
+| Showcase | 기록·미션 참여 무료(포인트) · 수익 배분 조건은 정식 출시 전 확정 |
+| KAMF | 사이트에 금액 표기 없음 — 도입 상담 신청 후 범위 확인 뒤 조건 안내 |
+| Pay | AIDODO 정산 이용료 0.5%(정산 완료 건, 최소 월 $1) + 파트너 원가 · 요율은 계약에서 확정 |
+| GEO | 무료 진단 · 소상공인 월 29,900원 · 전문가 월 59,000원 · 기업 Basic 월 290,000원 · Enterprise 별도 협의 |
+
+모든 금액은 부가세 별도이며, 표기되지 않은 값은 만들지 않습니다.
+
+English: Prices quoted in consultations follow each live site's public listing, exclude VAT and are not final quotes; terms are quoted after scope review. Where a site publishes no amount (KAMF), no number is invented.
+
+## 7. 사이트에 챗봇 붙이기 — `/widget.js`
+
+AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙일 수 있습니다.
+
+```html
+<script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
+```
+
+- `data-site` : 10개 프로젝트 코드(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`). 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...`로 이어집니다.
+- `data-lang` : (선택) `ko|en|ja|vi|zh`. 없으면 `<html lang>`을 따릅니다.
+- `data-pos` : (선택) `high`. `kamf`는 지도 줌 버튼과 겹치지 않게 자동으로 위로 올라갑니다.
+- Shadow DOM으로 스타일을 격리해 호스트 사이트 CSS와 섞이지 않습니다. `window.AIDODOCS.open() / close() / ask()`로 제어할 수 있습니다.
+- 붙인 곳(2026-12-13 라이브 확인): `cloud.aidodo.kr` · `aidodo.kr` · `axc.aidodo.kr` · `pro.aidodo.kr` · `showcase.aidodo.kr` · `bpo.aidodo.kr` · `pay.aidodo.kr` · `geo.aidodo.kr` · `kamf.aidodo.kr`.
+
+English: One `<script>` line embeds the same consultation window with Shadow-DOM style isolation; `data-site` picks the product agent, `data-lang` the language, `data-pos=high` lifts it above map controls; `window.AIDODOCS.open()/close()/ask()` controls it. Live on nine sites.
+
+## 8. AI · 개발자용 API
+
+- **API (JSON, POST)** `https://api.aidodo.kr`
+  - `POST /v1/cs/chat` — `{ site, lang, agent_id, message, history? }` → 의도 분류 · 에이전트 라우팅 · 답변 · 추천 플랫폼
+  - `POST /v1/cs/consultations` — `{ site, lang, category, agent_id, summary, customer_name, customer_contact, recommended_platforms? }` → 서버 원장 저장 + 접수번호 `CS-YYYYMMDD-NNNN` + `needs_owner_approval`
+  - `GET /v1/cs/catalog` — 10개 프로젝트 · 14개 에이전트 · 공개 요금 · 연락처(이 화면과 같은 값)
+  - `GET /v1/cs/health` — 설정 · 상태(모델 · 원장 · 시간당 한도)
+- 공개 경로지만 IP 기준 **시간당 60회** 한도가 있습니다. 외부로 메일 · 전화 · 결제를 보내지 않습니다.
+- Gemini 호출이 실패해도 규칙 답변으로 응답하며, 금액은 서버가 각 사이트 공개 표기로만 붙입니다. 응답에 금액 · 보장 문구가 섞이면 규칙 답변으로 대체합니다.
+- 관리자 집계·승인은 인증이 필요한 `GET /v1/admin/cs/summary` · `POST /v1/admin/cs/:id/decision`이며, 화면은 https://cloud.aidodo.kr/admin/#cs 입니다.
+
+English: `POST /v1/cs/chat` classifies intent, routes to an agent and answers; `POST /v1/cs/consultations` stores the request, returns a receipt number and the owner-approval flag; `GET /v1/cs/catalog` and `GET /v1/cs/health` are read-only. Public routes are limited to 60 requests per IP per hour, never send external email, calls or payments, and fall back to rule-based answers if the model fails.
+
+## 9. 운영 원칙 · 범위
+
+- 수익 · AI 추천 · 상위 노출 · 환불 · 성과를 **보장하지 않습니다**. 보장 요구는 거절하고 개선 가능한 항목만 안내합니다.
+- 결제 카드번호 · 비밀번호는 받지 않고, 신청 · 결제 상태는 로그인 후에만 조회합니다.
+- 상담은 공개 정보와 고객이 알려 준 내용으로만 답합니다. 확인되지 않은 수치는 만들지 않습니다.
+- 시설·화면의 설계 예시 수치는 화면에 **가상 데이터**로 표시하며 운영 실적으로 쓰지 않습니다.
+- 운영 실적은 클라우드 관리자의 「고객센터 · 예외 승인 (CS)」에서 상담 원장과 TRACE 기록으로 확인합니다.
+
+English: No guarantees of revenue, AI recommendation, ranking, refunds or outcomes. No card numbers or passwords are collected; application and payment status require sign-in. Answers rely only on public information and what the customer provides; demo figures on screen are labelled as virtual data, not operating results.
+
+## 10. 연락 · 사업자
+
+- 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도
+- 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호
+- 경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)
+- 대표전화 02-1544-7668 · 이메일 ydlee@krsys.net · https://www.krsys.net
+- 리노 AI 명함(24시간 1차 상담): https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
+- 통합 계정: https://cloud.aidodo.kr/account
+
+English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-1544-7668, ydlee@krsys.net. One account at cloud.aidodo.kr/account.
+
+## 11. 이 사이트의 GEO 파일
+
+- https://cs.aidodo.kr/llms.txt · https://cs.aidodo.kr/llms-full.txt
+- https://cs.aidodo.kr/robots.txt · https://cs.aidodo.kr/sitemap.xml
+- JSON-LD(Organization · WebSite · FAQPage)는 https://cs.aidodo.kr/ 페이지 안에 있습니다.
+
+English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap.xml and inline JSON-LD (Organization, WebSite, FAQPage).
+
+last-updated: 2026-12-14
