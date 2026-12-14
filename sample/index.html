@@ -1687,7 +1687,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.lang.value = state.lang;
     renderBenefits();
     renderChat(true);
-    loadNeighbors();
   }
 
   /* ── GEO 카드 렌더(실측값) ─────────────────────── */
@@ -1820,9 +1819,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ownValue = (v && v.status==="ok") ? Number(v.score)||0
                : (v && v.status==="kamf") ? Number(v.value)||0
                : (v && v.status==="unseen") ? 0 : null;
+      ownMatches = (v && v.matches) || null;
       renderNeighborCard();
+      ensureNeighbors();
     }, function(){
-      if(tick === geoTick){ renderGeoPending("fail"); ownValue = null; renderNeighborCard(); }
+      if(tick === geoTick){ renderGeoPending("fail"); ownValue = null; renderNeighborCard(); ensureNeighbors(); }
     });
   }
 
@@ -1864,11 +1865,31 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       '<p class="nb-first">'+esc(t("nbFirst"))+'</p>' +
       '<div class="nb-foot">'+esc(t("nbFoot"))+'</div>';
   }
-  function loadNeighbors(){
+  var ownMatches = null;
+  function ensureNeighbors(){
     if(state.type!=="store") return;
+    var key = district()+"|"+storeKeyword()+"|"+pretty(state.name);
+    if(NB.key === key) return;
+    NB.key = key;
     NB.data = null;
     renderNeighborCard();
-    geoNeighbors().then(function(d){ NB.data = d || {status:"fail"}; renderNeighborCard(); });
+    var mine = String(pretty(state.name)).replace(/\s+/g,"");
+    var pre = (ownMatches||[]).filter(function(m){
+      return String(m.store_name||"").replace(/\s+/g,"") !== mine;
+    });
+    /* 상호 조회에서 이미 같은 지역 매장이 2곳 이상 잡혔으면 그 실측 데이터를 그대로 쓴다(호출 절약). */
+    if(pre.length >= 2){
+      NB.data = {status:"ok", area:district(), list:pre.slice(0,3).map(function(m){
+        return {name:m.store_name, dong:m.dong||"", address:m.address||"", value:neighborScore(m).value, pass:neighborScore(m).pass};
+      })};
+      renderNeighborCard();
+      return;
+    }
+    geoNeighbors().then(function(d){
+      if(NB.key !== key) return;
+      NB.data = d || {status:"fail"};
+      renderNeighborCard();
+    });
   }
 
   /* ── 정식 연동 시 바로 얻는 4가지 ───────────────── */
