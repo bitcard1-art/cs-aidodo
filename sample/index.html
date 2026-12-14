@@ -197,7 +197,7 @@ main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
 .sec-note{border-top:1px solid var(--line);padding:11px 16px;font-size:12px;color:var(--muted);background:#fbfcff}
 /* 한국어는 단어 중간에서 끊기지 않게 — 긴 토큰은 넘칠 때만 쪼갠다 */
 html[lang="ko"] .bcard h3, html[lang="ko"] .bcard p, html[lang="ko"] .bcard .bkick,
-html[lang="ko"] .sec-note, html[lang="ko"] .cta-next,
+html[lang="ko"] .sec-note, html[lang="ko"] .cta-next, html[lang="ko"] .p-head h2,
 html[lang="ko"] .sec-ben .p-head .aside{word-break:keep-all;overflow-wrap:break-word}
 
 /* ── 승인 CTA ─────────────────────────────────── */
@@ -258,7 +258,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
 @media (max-width:820px){
   /* 제목과 부제는 한 줄에 끼우지 않고 위아래로 쌓는다 — 좁은 폭에서 우측 글자가 잘리지 않게 */
   .p-head{flex-direction:column;align-items:flex-start;gap:2px}
-  .sec-ben .p-head h2{align-items:flex-start}
+  .sec-ben .p-head h2{align-items:flex-start;font-size:18px}
   .benefits{grid-template-columns:minmax(0,1fr);gap:11px;padding:0 14px 14px}
   .bcard{padding:13px 14px}
   .bcard h3{font-size:15.5px}
