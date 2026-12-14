@@ -85,8 +85,8 @@ main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .p-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px 12px;
   align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface)}
-.p-head h2{font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
-.p-head h2 > span:last-child{min-width:0}
+.p-head h2{font-size:14.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.p-head h2 > span:last-child{min-width:0;overflow-wrap:anywhere}
 .p-head .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
   border-radius:6px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;flex:none}
 .p-head .aside{font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere;line-height:1.5}
@@ -156,7 +156,7 @@ html[lang="ko"] .nb-msg,html[lang="ko"] .nb-first{word-break:keep-all;overflow-w
 .ava{width:40px;height:40px;border-radius:12px;background:var(--violet-soft);color:var(--violet);
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
 .chat-head .who{min-width:0}
-.chat-head .who b{display:block;font-size:14px}
+.chat-head .who b{display:block;font-size:14px;overflow-wrap:anywhere}
 .chat-head .who span{font-size:12px;color:var(--muted)}
 .live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
   color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:3px 10px}
@@ -1349,7 +1349,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     geo: clean(qs.get("geo"),40),
     lang: (function(l){ l=(l||"").toLowerCase(); return T[l]?l:"ko"; })(qs.get("lang")||"ko")
   };
-  if(!state.name){ var p=PRESETS[0]; state.name=p.name; state.url=p.url; state.type=p.type; state.sector=p.sector; state.geo=p.geo; }
+  if(!state.name){
+    /* 이름 없이 type 만 준 경우: 매장형이면 매장 프리셋(익산 서울식당)으로 채운다. */
+    var p = state.type==="store" ? PRESETS[4] : PRESETS[0];
+    state.name=p.name; state.url=p.url; state.type=p.type; state.sector=p.sector; state.geo=p.geo;
+  }
   if(!state.sector) state.sector = state.type==="public" ? "공공·지방자치" : state.type==="store" ? "소상공인 매장" : "기업 일반";
   if(!state.geo) state.geo = state.type==="public" ? "대한민국" : "대한민국";
   var skey = sectorKey(state.sector + " " + state.name);
@@ -1842,7 +1846,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     var head = '<div class="nb-head"><b>📍 '+esc(t("nbT"))+'</b>'+
       ((NB.data && NB.data.area) ? '<span>'+esc(t("nbSub",{area:NB.data.area}))+'</span>' : '')+'</div>';
     var mine = ownValue==null ? 0 : ownValue;
-    var rows = nbRowHtml(t("nbMine")+" · "+pretty(state.name), pretty(state.geo), mine, true);
+    var rows = nbRowHtml(t("nbMine")+" · "+pretty(state.name), "", mine, true);
     var list = (NB.data && NB.data.list) || [];
     list.forEach(function(n){ rows += nbRowHtml(n.name, n.dong || n.address || "", n.value, false); });
     var body;
