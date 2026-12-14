@@ -411,7 +411,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       chatAgentName:"{name} AI 상담 매니저",
       greet:"안녕하세요. 「{name}」 AI 상담 매니저입니다. 공개 홈페이지를 바탕으로 만든 <b>시범 응대 화면</b>이고, 실제 접수는 아직 연결되어 있지 않습니다. 아래 질문을 눌러 보시면 정식 연동 시 어떤 응대가 되는지 바로 확인하실 수 있습니다.",
       inputLabel:"질문 입력", inputPh:"궁금한 점을 입력해 보세요", send:"보내기",
-      mockTag:"시범 응답",
+      mockTag:"시범 응답", infoPublic:"업무·서류 안내",
       close:"정식 연동 후에는 이 대화가 접수번호로 남고 담당자에게 배정됩니다.",
       nudge:"여기까지가 시범 응대입니다. 정식 연동하면 같은 대화가 접수번호로 남고 담당자에게 배정됩니다.",
       flowT:"KAMF 정문 · 내부 에이전트 연결도", flowAside:"정식 연동 시 이 흐름으로 붙습니다",
@@ -459,7 +459,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       chatAgentName:"{name} AI service manager",
       greet:"Hello. I am the AI service manager for {name}. This is a <b>trial screen</b> built from your public website, and no live intake is connected yet. Tap a question below to see how the conversation would run once connected.",
       inputLabel:"Your question", inputPh:"Type a question", send:"Send",
-      mockTag:"Trial answer",
+      mockTag:"Trial answer", infoPublic:"Services & documents",
       close:"Once connected, this conversation is recorded with a case number and assigned to a manager.",
       nudge:"That is the end of the trial answers. Once connected, this same conversation becomes a case number assigned to a manager.",
       flowT:"KAMF front door · internal agent routing", flowAside:"How it connects after approval",
@@ -507,7 +507,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       chatAgentName:"{name} AI担当マネージャー",
       greet:"こんにちは。「{name}」のAI担当マネージャーです。公開ホームページをもとに作成した<b>試験対応の画面</b>で、実際の受付はまだ接続されていません。下の質問を押すと、正式連携時の対応イメージをご確認いただけます。",
       inputLabel:"ご質問", inputPh:"ご質問を入力してください", send:"送信",
-      mockTag:"試験回答",
+      mockTag:"試験回答", infoPublic:"業務・書類のご案内",
       close:"正式連携後は、この会話が受付番号として残り、担当者に割り当てられます。",
       nudge:"ここまでが試験対応です。正式連携すると同じ会話が受付番号として残り、担当者に割り当てられます。",
       flowT:"KAMF 正面入口 · 内部エージェント連携図", flowAside:"正式連携時の流れ",
@@ -555,7 +555,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       chatAgentName:"Quản lý CSKH AI của {name}",
       greet:"Xin chào. Tôi là quản lý CSKH AI của {name}. Đây là <b>màn hình phản hồi thử</b> dựng từ website công khai, chưa kết nối tiếp nhận thật. Hãy bấm một câu hỏi bên dưới để xem cách trả lời khi kết nối chính thức.",
       inputLabel:"Câu hỏi", inputPh:"Nhập câu hỏi của bạn", send:"Gửi",
-      mockTag:"Trả lời thử",
+      mockTag:"Trả lời thử", infoPublic:"Thủ tục & giấy tờ",
       close:"Sau khi kết nối chính thức, cuộc trò chuyện này được lưu thành mã tiếp nhận và giao cho người phụ trách.",
       nudge:"Đến đây là hết phần phản hồi thử. Khi kết nối chính thức, cuộc trò chuyện này sẽ thành mã tiếp nhận và được giao cho người phụ trách.",
       flowT:"Cửa chính KAMF · sơ đồ nối agent nội bộ", flowAside:"Luồng sau khi được duyệt",
@@ -603,7 +603,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       chatAgentName:"{name} AI 客服经理",
       greet:"您好。我是 {name} 的 AI 客服经理。这是依据公开网站制作的<b>试用应答画面</b>，尚未接入真实受理。点击下面的问题即可查看正式接入后的应答方式。",
       inputLabel:"您的提问", inputPh:"请输入问题", send:"发送",
-      mockTag:"试用应答",
+      mockTag:"试用应答", infoPublic:"业务与材料",
       close:"正式接入后，这段对话会留存为受理编号并分配给负责人。",
       nudge:"以上为试用应答。正式接入后，同一段对话会成为受理编号并分配给负责人。",
       flowT:"KAMF 正门 · 内部智能体连接图", flowAside:"正式接入后的流程",
@@ -652,6 +652,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   /* ── 의도별 응답 ──────────────────────────────── */
   var INTENTS = {
     info:{ q:{ko:"제품·서비스 문의",en:"Product & service",ja:"製品・サービスについて",vi:"Sản phẩm & dịch vụ",zh:"产品与服务"},
+      aPublic:{ko:"업무·서류·절차는 공개된 안내 범위에서 설명드릴 수 있습니다. 구체적인 처리 결과나 담당자 판단이 필요한 사항은 담당 부서 확인 후 안내됩니다.",
+        en:"Procedures and required documents can be explained within the published guidance. Anything that needs a decision or an actual outcome is confirmed by the responsible department.",
+        ja:"業務・書類・手続きは公開されている案内の範囲でご説明できます。具体的な処理結果や担当者の判断が必要な事項は、担当部署の確認後にご案内します。",
+        vi:"Thủ tục và giấy tờ có thể được giải thích trong phạm vi hướng dẫn đã công bố. Nội dung cần quyết định hoặc kết quả xử lý thực tế sẽ do bộ phận phụ trách xác nhận.",
+        zh:"业务、材料与流程可在已公开的指引范围内说明。需要作出决定或涉及实际处理结果的事项，由承办部门确认后答复。"},
       a:{ko:"제품·서비스 구성과 도입 방식은 공개된 자료 범위에서 안내드릴 수 있습니다. 구체 사양·재고·계약 조건은 담당자가 확인한 뒤 회신드립니다.",
          en:"I can explain the product and service structure and how adoption works, within the public material. Specific specifications, stock and contract terms are confirmed by the responsible manager.",
          ja:"製品・サービスの構成と導入方法は公開情報の範囲でご案内できます。具体的な仕様・在庫・契約条件は担当者が確認のうえご連絡します。",
@@ -882,7 +887,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       greeted=true;
     }
     el.quick.innerHTML = (SECTOR_INTENTS[skey]||SECTOR_INTENTS.generic).map(function(id){
-      return '<button class="qbtn" type="button" data-intent="'+id+'">'+esc(INTENTS[id].q[state.lang])+'</button>';
+      return '<button class="qbtn" type="button" data-intent="'+id+'">'+esc(intentLabel(id))+'</button>';
     }).join("");
     if(!el.chatLog.children.length) addBot(t("greet",{name:"<b>"+esc(state.name)+"</b>"}));
   }
@@ -901,9 +906,15 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   }
   function addUser(text){ bubble(esc(text), "user", ""); }
 
+  function intentLabel(id){
+    if(skey==="public" && id==="info" && T[state.lang].infoPublic) return T[state.lang].infoPublic;
+    return (INTENTS[id]||INTENTS.info).q[state.lang];
+  }
+
   function answerFor(intentId){
     var line = (SECTOR_LINES[skey]||SECTOR_LINES.generic)[state.lang] || SECTOR_LINES.generic.ko;
-    var body = (INTENTS[intentId]||INTENTS.info).a[state.lang] || INTENTS.info.a.ko;
+    var it = INTENTS[intentId] || INTENTS.info;
+    var body = (skey==="public" && it.aPublic) ? it.aPublic[state.lang] : (it.a[state.lang] || it.a.ko);
     return '<p>'+esc(line)+'</p><p>'+esc(body)+'</p><p style="color:#5a6883">'+esc(t("close"))+'</p>';
   }
 
@@ -1021,7 +1032,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   /* ── 이벤트 ─────────────────────────────────── */
   el.quick.addEventListener("click",function(e){
     var b=e.target.closest("[data-intent]"); if(!b) return;
-    addUser(INTENTS[b.getAttribute("data-intent")].q[state.lang]);
+    addUser(intentLabel(b.getAttribute("data-intent")));
     respond(b.getAttribute("data-intent"));
   });
   document.getElementById("chatForm").addEventListener("submit",function(e){
