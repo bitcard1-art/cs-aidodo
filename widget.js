@@ -58,6 +58,8 @@
       intakeTitle: "상담 접수", name: "이름 / 회사명", contact: "연락처 (전화 또는 이메일)", body: "상담 내용",
       submit: "접수하기", cancel: "취소", saved: "접수되었습니다. 접수번호 {no}", approval: "대표 최종 승인 대상입니다 — 접수번호 {no}",
       err: "잠시 후 다시 시도해 주세요. 전화 02-1544-7668 · ydlee@krsys.net", need: "이름·연락처·내용을 모두 입력해 주세요.",
+      consent: "개인정보 수집·이용에 동의합니다 (필수). 이름·회사명·연락처·상담 내용을 상담 응대와 회신 목적으로만 수집·이용하고, 목적이 끝나면 파기합니다.",
+      consentErr: "개인정보 수집·이용 동의가 필요합니다.",
       greeting: "안녕하세요. {site} AI 상담입니다. 무엇이든 물어보세요.", typing: "답변 작성 중",
       greetingManager: "안녕하세요. 고도리입니다. AIDODO 영업대표로 10대 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수는 도리(Dori), 외부 AI 비서 연결은 도도(Dodo)입니다. 무엇이 궁금하신가요?",
       approvalBadge: "대표 최종 승인 필요", priceNote: "공개 표기 기준 · 확정 견적 아님" },
@@ -67,6 +69,8 @@
       intakeTitle: "Consultation request", name: "Name / Company", contact: "Contact (phone or email)", body: "Summary",
       submit: "Submit", cancel: "Cancel", saved: "Received. Receipt {no}", approval: "Needs owner approval — receipt {no}",
       err: "Please try again shortly. Phone 02-1544-7668 · ydlee@krsys.net", need: "Please fill in name, contact and summary.",
+      consent: "I agree to the collection and use of my personal information (required). Name, company, contact and message are used only to answer this enquiry and are deleted once that purpose is served.",
+      consentErr: "Please agree to the collection and use of your personal information.",
       greeting: "Hi, this is {site} AI support. Ask me anything.", typing: "Writing a reply",
       greetingManager: "Hi, I'm GoDori, the AIDODO sales representative guiding all ten platforms. Enquiries come through Dori; external AI assistants connect through Dodo. What would you like to know?",
       approvalBadge: "Owner approval required", priceNote: "Site listing · not a final quote" },
@@ -76,6 +80,8 @@
       intakeTitle: "相談受付", name: "お名前 / 会社名", contact: "連絡先（電話またはメール）", body: "相談内容",
       submit: "受付ける", cancel: "キャンセル", saved: "受付けました。受付番号 {no}", approval: "代表の最終承認対象です — 受付番号 {no}",
       err: "しばらくして再試行してください。電話 02-1544-7668 · ydlee@krsys.net", need: "お名前・連絡先・内容をご入力ください。",
+      consent: "個人情報の収集・利用に同意します（必須）。お名前・会社名・ご連絡先・相談内容は、お問い合わせ対応と返信の目的にのみ利用し、目的を果たした後に削除します。",
+      consentErr: "個人情報の収集・利用への同意が必要です。",
       greeting: "こんにちは。{site} のAI相談です。お気軽にご質問ください。", typing: "回答を作成中",
       greetingManager: "こんにちは。ゴドリです。AIDODO 営業代表として10大プラットフォームの統合案内・調整を担当します。相談・受付は ドリ(Dori)、外部AIは ドド(Dodo) からつながります。何をお知りになりたいですか？",
       approvalBadge: "代表の最終承認が必要", priceNote: "公開表示基準 · 確定見積ではありません" },
@@ -85,6 +91,8 @@
       intakeTitle: "Gửi yêu cầu tư vấn", name: "Tên / Công ty", contact: "Liên hệ (điện thoại hoặc email)", body: "Nội dung",
       submit: "Gửi", cancel: "Hủy", saved: "Đã tiếp nhận. Số {no}", approval: "Cần đại diện phê duyệt — số {no}",
       err: "Vui lòng thử lại sau. Điện thoại 02-1544-7668 · ydlee@krsys.net", need: "Vui lòng nhập tên, liên hệ và nội dung.",
+      consent: "Tôi đồng ý việc thu thập và sử dụng thông tin cá nhân (bắt buộc). Tên, công ty, liên hệ và nội dung chỉ được dùng để tư vấn và phản hồi, và sẽ được xóa khi mục đích hoàn thành.",
+      consentErr: "Vui lòng đồng ý việc thu thập và sử dụng thông tin cá nhân.",
       greeting: "Xin chào, đây là tư vấn AI của {site}. Hãy đặt câu hỏi.", typing: "Đang soạn trả lời",
       greetingManager: "Xin chào, tôi là GoDori, đại diện kinh doanh AIDODO, hướng dẫn và điều phối 10 nền tảng. Kênh tiếp nhận là Dori; trợ lý AI bên ngoài kết nối qua Dodo. Bạn muốn biết điều gì?",
       approvalBadge: "Cần đại diện phê duyệt", priceNote: "Theo công bố · không phải báo giá cuối" },
@@ -94,6 +102,8 @@
       intakeTitle: "提交咨询", name: "姓名 / 公司", contact: "联系方式（电话或邮箱）", body: "咨询内容",
       submit: "提交", cancel: "取消", saved: "已受理。受理编号 {no}", approval: "需代表最终审批 — 受理编号 {no}",
       err: "请稍后重试。电话 02-1544-7668 · ydlee@krsys.net", need: "请填写姓名、联系方式与内容。",
+      consent: "我同意收集和使用个人信息（必填）。姓名、公司、联系方式与咨询内容仅用于咨询回应与回复，达成目的后即删除。",
+      consentErr: "请同意收集和使用个人信息。",
       greeting: "您好，这里是 {site} AI 咨询。请随时提问。", typing: "正在撰写回复",
       greetingManager: "您好，我是 高多莉(GoDori)，AIDODO 销售代表，负责 10 大平台的统一说明与协调。咨询受理渠道是 多莉(Dori)，外部 AI 通过 多多(Dodo) 接入。您想了解什么？",
       approvalBadge: "需代表最终审批", priceNote: "公开标价 · 非最终报价" }
@@ -154,9 +164,15 @@
     + ".link:hover{text-decoration:underline}"
     + ".intake{display:none;padding:12px;background:#fff;border-top:1px solid #e6ebf5;overflow-y:auto}"
     + ".intake.open{display:block}"
+    + ".panel.intake-open .chips,.panel.intake-open .form{display:none}"
+    + ".panel.intake-open .log{max-height:96px}"
+    + ".panel.intake-open .intake{flex:1}"
     + ".intake label{display:block;font-size:11.5px;font-weight:750;color:#5a6883;margin:8px 0 4px}"
     + ".intake input,.intake textarea{width:100%;border:1px solid #d9dfec;border-radius:9px;padding:8px 10px;font-size:13px;background:#fff;color:#111f3c}"
     + ".intake textarea{min-height:64px;resize:vertical}"
+    + ".consent{display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-size:11.5px;line-height:1.5;color:#33415c;font-weight:600;cursor:pointer}"
+    + ".consent input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:#0e9f8a}"
+    + ".consent[aria-invalid=true] span{color:#a8231c}"
     + ".row{display:flex;gap:7px;justify-content:flex-end;margin-top:10px}"
     + ".btn2{border:1px solid #d9dfec;background:#f5f7fc;border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:750;cursor:pointer;min-height:38px;color:#33415c}"
     + ".btn2.primary{background:#0e9f8a;border-color:#0e9f8a;color:#fff}"
@@ -194,6 +210,7 @@
     +     '<label>' + t("name") + '<input class="i-name" autocomplete="name"></label>'
     +     '<label>' + t("contact") + '<input class="i-contact" inputmode="email" autocomplete="email"></label>'
     +     '<label>' + t("body") + '<textarea class="i-body"></textarea></label>'
+    +     '<label class="consent"><input type="checkbox" class="i-consent"><span>' + t("consent") + '</span></label>'
     +     '<p class="err"></p>'
     +     '<div class="row"><button class="btn2" type="button" data-act="cancel">' + t("cancel") + '</button>'
     +       '<button class="btn2 primary" type="button" data-act="submit">' + t("submit") + "</button></div>"
@@ -300,22 +317,35 @@
     var name = wrap.querySelector(".i-name").value.trim();
     var contact = wrap.querySelector(".i-contact").value.trim();
     var body = wrap.querySelector(".i-body").value.trim() || state.lastText;
+    var consentBox = wrap.querySelector(".i-consent");
+    var consentLabel = wrap.querySelector(".consent");
     elErr.style.display = "none";
     if (!name || !contact || !body) { elErr.textContent = t("need"); elErr.style.display = "block"; return; }
+    // 개인정보 수집·이용 동의는 필수 — 미체크면 서버로 보내지 않고 접수 폼에서 막는다.
+    if (!consentBox.checked) {
+      consentLabel.setAttribute("aria-invalid", "true");
+      elErr.textContent = t("consentErr");
+      elErr.style.display = "block";
+      consentBox.focus();
+      return;
+    }
+    consentLabel.removeAttribute("aria-invalid");
     var btn = wrap.querySelector('[data-act="submit"]');
     btn.disabled = true;
     try {
       var res = await fetch(API + "/v1/cs/consultations", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ site: SITE, lang: LANG, category: state.lastCategory, agent_id: state.agent, summary: body, customer_name: name, customer_contact: contact })
+        body: JSON.stringify({ site: SITE, lang: LANG, category: state.lastCategory, agent_id: state.agent, summary: body, customer_name: name, customer_contact: contact, privacy_consent: true, privacy_consent_at: new Date().toISOString() })
       });
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok) { elErr.textContent = t("err"); elErr.style.display = "block"; return; }
       wrap.querySelector(".i-name").value = "";
       wrap.querySelector(".i-contact").value = "";
       wrap.querySelector(".i-body").value = "";
+      consentBox.checked = false;
       elIntake.classList.remove("open");
+      elPanel.classList.remove("intake-open");
       var msg = data.needs_owner_approval ? t("approval", { no: data.receipt_no }) : t("saved", { no: data.receipt_no });
       addAi(esc(msg));
       toast(msg);
@@ -335,8 +365,8 @@
     var act = b.dataset.act;
     if (act === "close") closePanel();
     else if (act === "full" || act === "full2") goFull();
-    else if (act === "intake") { elIntake.classList.toggle("open"); if (elIntake.classList.contains("open")) wrap.querySelector(".i-name").focus(); }
-    else if (act === "cancel") elIntake.classList.remove("open");
+    else if (act === "intake") { elIntake.classList.toggle("open"); elPanel.classList.toggle("intake-open", elIntake.classList.contains("open")); if (elIntake.classList.contains("open")) wrap.querySelector(".i-name").focus(); }
+    else if (act === "cancel") { elIntake.classList.remove("open"); elPanel.classList.remove("intake-open"); }
     else if (act === "submit") submitIntake();
   });
   elForm.addEventListener("submit", function (e) { e.preventDefault(); var v = elInp.value; elInp.value = ""; ask(v); });
