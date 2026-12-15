@@ -5,7 +5,7 @@
 
 - canonical: https://cs.aidodo.kr/
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 우측 상단 언어 선택. 같은 페이지의 언어 버전입니다.
-- operator: 주식회사 케이알시스 (KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino) · 전화 02-1544-7668 · ydlee@krsys.net · https://www.krsys.net
+- operator: 주식회사 케이알시스 (KRSYS Inc.) · 통합 AI 고객센터 본부 (송채원 본부장, 21년 차) · 전화 02-1544-7668 · godori@aidodo.kr · https://www.krsys.net
 - parent hub: https://aidodo.kr/
 - API: https://api.aidodo.kr/v1/cs/* (apiVersion 1.0.0)
 - last-updated: 2026-12-14
@@ -184,9 +184,9 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 - 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도
 - 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호
 - 경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)
-- 대표전화 02-1544-7668 · 이메일 ydlee@krsys.net · https://www.krsys.net
+- 대표전화 02-1544-7668 · 이메일 godori@aidodo.kr · https://www.krsys.net
 - 통합 계정: https://cloud.aidodo.kr/account
-- 리노 AI 명함(24시간 1차 상담): https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
+- 송채원 본부장 AI 명함(24시간 1차 상담): https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq
 
 ## 11. 검증 기록 (2026-12-13)
 

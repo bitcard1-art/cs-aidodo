@@ -6,7 +6,7 @@ cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDO
 
 - 최종 갱신: 2026-12-14 (Asia/Seoul)
 - 사이트: https://cs.aidodo.kr/
-- 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 ydlee@krsys.net
+- 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 godori@aidodo.kr
 - 통합 계정: https://cloud.aidodo.kr/account
 - API: https://api.aidodo.kr/v1/cs/* (`POST /v1/cs/chat`, `POST /v1/cs/consultations`, `GET /v1/cs/catalog`, `GET /v1/cs/health`)
 - 이 문서의 언어: 한국어 우선, 각 절 끝에 English.
@@ -154,11 +154,11 @@ English: No guarantees of revenue, AI recommendation, ranking, refunds or outcom
 - 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도
 - 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호
 - 경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)
-- 대표전화 02-1544-7668 · 이메일 ydlee@krsys.net · https://www.krsys.net
-- 리노 AI 명함(24시간 1차 상담): https://panc.krsys.net/c/cmxb4crzj011d8pn7jvjchriw
+- 대표전화 02-1544-7668 · 이메일 godori@aidodo.kr · https://www.krsys.net
+- 송채원 본부장(통합 AI 고객센터 본부장, 21년 차) AI 명함(24시간 1차 상담): https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq
 - 통합 계정: https://cloud.aidodo.kr/account
 
-English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-1544-7668, ydlee@krsys.net. One account at cloud.aidodo.kr/account.
+English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-1544-7668, godori@aidodo.kr. One account at cloud.aidodo.kr/account.
 
 ## 11. 이 사이트의 GEO 파일
 
