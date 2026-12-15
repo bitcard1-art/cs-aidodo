@@ -53,3 +53,14 @@
 - `widget.js` — cloud.aidodo.kr 에서 챗 200·접수 201, 390 모바일 패널 374px·하단 여백 8px, 지도 버튼 겹침 없음
 - `widget.js` 임베드 8개 사이트(2026-12-13 라이브, `verify_embed8.py`): `aidodo.kr`·`axc`·`pro`·`showcase`·`bpo`·`pay`·`geo`·`kamf` — 1440×900·390×844 모두 위젯 노출, 전담 에이전트 인사말(`KAMF · KAMF 상담 AI` 등) 표시, 콘솔 에러 0·페이지 오류 0·가로 넘침 0px. `aidodo.kr`·`kamf.aidodo.kr` 는 채팅 `POST /v1/cs/chat` 200 확인. kamf 는 자동 `high` 배치로 지도 줌(+/-)·leaflet 컨트롤 겹침 0. 스크린샷 `.qa/embed8/`.
 - 검증용 접수 행은 확인 후 삭제했습니다(원장은 운영 데이터만 남김).
+
+
+## 변경 기록
+
+### 2026-12-15 — 담당 본부장 표기 전환 (송채원 · `godori@aidodo.kr`)
+
+- 연락 패널에 **담당 본부장** 줄 신설 — `송채원 · 통합 AI 고객센터 본부장 (21년 차)`(판크 명함 링크). 라벨 `head`·값 `headName` 키를 5개국어(KO·EN·JA·VI·ZH)로 추가.
+- 연락 패널 PANC 항목: `리노 AI 명함` → `송채원 본부장 AI 명함 (24시간 1차 상담)` `https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq`(5개국어).
+- 문의 이메일 `ydlee@krsys.net` → `godori@aidodo.kr` (`index.html`·`widget.js` 오류 문구 5개국어·`404.html`·`llms.txt`·`llms-full.txt`). 404 안내문에도 담당 본부장 표기.
+- 구조화 데이터(Organization `email`·`contactPoint.email`)와 FAQ 답변의 연락처도 새 주소로. 법적 표기(`주식회사 케이알시스 · 대표이사 이영도`)는 유지.
+- 라이브 검증(Playwright 1440×900·390×844): 콘솔 에러 0, 가로 넘침 0px, 5개국어 전환 확인. 커밋 `f1e28df` → `cdd44bf` → `5c6586c` → `10a5de2`.
