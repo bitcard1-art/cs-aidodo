@@ -218,6 +218,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .receipt.approval{background:var(--warn-soft);border-color:#e0a33c}
 .field-error{color:var(--danger);font-size:13px;margin:8px 0 0}
 .form-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.consent-row{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:12.5px;line-height:1.55;color:var(--slate);cursor:pointer}
+.consent-row input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:#0e9f8a}
+.consent-row[aria-invalid=true] span{color:#a8231c}
 
 footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
 footer .panel{padding:16px 18px}
@@ -474,6 +477,7 @@ footer .panel{padding:16px 18px}
         <label for="inBody" data-i18n="fBody">상담 내용 요약</label>
         <textarea id="inBody" rows="3" placeholder="어떤 도움이 필요한지 적어 주세요" data-i18n-ph="fBodyPh"></textarea>
       </div>
+      <label class="consent-row" id="consentRow"><input type="checkbox" id="inConsent"><span data-i18n="consent">개인정보 수집·이용에 동의합니다 (필수). 이름·회사명·연락처·상담 내용을 상담 응대와 회신 목적으로만 수집·이용하고, 목적이 끝나면 파기합니다.</span></label>
       <p class="field-error" id="intakeError" hidden></p>
       <div id="receiptBox"></div>
       <div class="modal-actions">
@@ -646,6 +650,8 @@ var I18N = {
   fName:"이름 / 회사명",fNamePh:"예) 홍길동 / OO제조",fContact:"연락처 (전화 또는 이메일)",fContactPh:"예) 010-0000-0000 또는 name@company.com",
   fCat:"상담 분류",fBody:"상담 내용 요약",fBodyPh:"어떤 도움이 필요한지 적어 주세요",close:"닫기",submitIntake:"접수하고 접수번호 받기",
   formNote:"결제 카드번호·비밀번호는 받지 않습니다. 접수·처리 기록은 대표 승인 절차에 따라 관리됩니다.",
+  consent:"개인정보 수집·이용에 동의합니다 (필수). 이름·회사명·연락처·상담 내용을 상담 응대와 회신 목적으로만 수집·이용하고, 목적이 끝나면 파기합니다.",
+  errConsent:"개인정보 수집·이용 동의가 필요합니다.",
   chatPh:"편하게 말씀해 주세요",send:"보내기",typing:"답변 작성 중",
   errorTitle:"연결에 문제가 있습니다",errorBody:"지금 답변을 받지 못했습니다. 잠시 뒤 다시 보내 주시거나, 아래 번호로 연락 주세요.",
   receiptTitle:"접수 완료",receiptNote:"이 접수번호로 처리 상태를 조회할 수 있습니다. 담당자가 상담 맥락을 이어받습니다.",
@@ -684,6 +690,8 @@ var I18N = {
   fName:"Name / Company",fNamePh:"e.g. Jane Doe / ACME",fContact:"Contact (phone or email)",fContactPh:"e.g. +82 10-0000-0000 or name@company.com",
   fCat:"Category",fBody:"Summary",fBodyPh:"Tell us what you need",close:"Close",submitIntake:"Submit and get a number",
   formNote:"We never collect card numbers or passwords. Intake and handling records follow the owner approval process.",
+  consent:"I agree to the collection and use of my personal information (required). Name, company, contact and message are used only to answer this enquiry and are deleted once that purpose is served.",
+  errConsent:"Please agree to the collection and use of your personal information.",
   chatPh:"Say it in your own words",send:"Send",typing:"Writing a reply",
   errorTitle:"Connection problem",errorBody:"We couldn't get a reply just now. Please send again shortly, or call the number below.",
   receiptTitle:"Received",receiptNote:"You can check status with this receipt number. The desk picks up the context.",
@@ -722,6 +730,8 @@ var I18N = {
   fName:"お名前 / 会社名",fNamePh:"例）山田太郎 / ○○製作所",fContact:"連絡先（電話またはメール）",fContactPh:"例）+81 90-0000-0000 または name@company.com",
   fCat:"相談分類",fBody:"相談内容の要約",fBodyPh:"必要な支援をご記入ください",close:"閉じる",submitIntake:"受付けて番号を受け取る",
   formNote:"カード番号・パスワードは受け取りません。受付・処理の記録は代表承認の手続きに従います。",
+  consent:"個人情報の収集・利用に同意します（必須）。お名前・会社名・ご連絡先・相談内容は、お問い合わせ対応と返信の目的にのみ利用し、目的を果たした後に削除します。",
+  errConsent:"個人情報の収集・利用への同意が必要です。",
   chatPh:"自由にお書きください",send:"送信",typing:"回答を作成中",
   errorTitle:"接続に問題があります",errorBody:"いま回答を得られませんでした。少し後に再送するか、下記の番号へご連絡ください。",
   receiptTitle:"受付完了",receiptNote:"この受付番号で状況を照会できます。担当者が文脈を引き継ぎます。",
@@ -760,6 +770,8 @@ var I18N = {
   fName:"Tên / Công ty",fNamePh:"VD: Nguyễn Văn A / Công ty ABC",fContact:"Liên hệ (điện thoại hoặc email)",fContactPh:"VD: +84 90 000 0000 hoặc name@company.com",
   fCat:"Phân loại",fBody:"Tóm tắt nội dung",fBodyPh:"Cho chúng tôi biết bạn cần gì",close:"Đóng",submitIntake:"Gửi và nhận số",
   formNote:"Chúng tôi không nhận số thẻ hay mật khẩu. Hồ sơ tiếp nhận theo quy trình đại diện phê duyệt.",
+  consent:"Tôi đồng ý việc thu thập và sử dụng thông tin cá nhân (bắt buộc). Tên, công ty, liên hệ và nội dung chỉ dùng để tư vấn và phản hồi, và sẽ được xóa khi mục đích hoàn thành.",
+  errConsent:"Vui lòng đồng ý việc thu thập và sử dụng thông tin cá nhân.",
   chatPh:"Cứ nói theo cách của bạn",send:"Gửi",typing:"Đang soạn trả lời",
   errorTitle:"Có vấn đề kết nối",errorBody:"Hiện chưa nhận được trả lời. Vui lòng gửi lại sau hoặc gọi số bên dưới.",
   receiptTitle:"Đã tiếp nhận",receiptNote:"Dùng số này để tra cứu tình trạng. Người phụ trách tiếp nhận ngữ cảnh.",
@@ -798,6 +810,8 @@ var I18N = {
   fName:"姓名 / 公司",fNamePh:"例）张伟 / ○○制造",fContact:"联系方式（电话或邮箱）",fContactPh:"例）+86 138 0000 0000 或 name@company.com",
   fCat:"咨询分类",fBody:"内容摘要",fBodyPh:"请说明需要什么帮助",close:"关闭",submitIntake:"提交并获取编号",
   formNote:"我们不接收卡号与密码。受理与处理记录按代表审批流程管理。",
+  consent:"我同意收集和使用个人信息（必填）。姓名、公司、联系方式与咨询内容仅用于咨询回应与回复，达成目的后即删除。",
+  errConsent:"请同意收集和使用个人信息。",
   chatPh:"请随意说明",send:"发送",typing:"正在撰写回复",
   errorTitle:"连接出现问题",errorBody:"目前没能得到回复。请稍后重试，或拨打下方电话。",
   receiptTitle:"已受理",receiptNote:"可用该编号查询处理状态。负责人会接手上下文。",
@@ -1120,6 +1134,7 @@ function renderCategories(){
 }
 function openIntake(){
   $("intakeError").hidden = true;
+  if ($("inConsent")) { $("inConsent").checked = false; $("consentRow").removeAttribute("aria-invalid"); }
   renderCategories();
   if (CATEGORIES.some(function(c){return c.v===state.lastCategory;})) $("inCat").value = state.lastCategory;
   if (state.lastUserText && !$("inBody").value) $("inBody").value = state.lastUserText;
@@ -1136,6 +1151,9 @@ async function submitIntake(e){
   if (!/^[^\s@]{2,}@[^\s@]{2,}\.[^\s@]{2,}$/.test(contact) && !( /^[+0-9()\-\s]{7,}$/.test(contact) && contact.replace(/\D/g,"").length<=20 )) {
     err.textContent=t("errContact"); err.hidden=false; return;
   }
+  var consentBox = $("inConsent");
+  if (consentBox && !consentBox.checked) { $("consentRow").setAttribute("aria-invalid","true"); err.textContent=t("errConsent"); err.hidden=false; consentBox.focus(); return; }
+  if (consentBox) $("consentRow").removeAttribute("aria-invalid");
   err.hidden = true;
   var btn=$("submitIntake"); btn.disabled=true;
   try {
@@ -1143,7 +1161,8 @@ async function submitIntake(e){
     var res = await fetch(API+"/v1/cs/consultations", {
       method:"POST", headers:{"content-type":"application/json"},
       body: JSON.stringify({ site:state.site, lang:state.lang, category:cat, agent_id:state.agent,
-        summary:body, customer_name:name, customer_contact:contact, recommended_platforms:recs })
+        summary:body, customer_name:name, customer_contact:contact, recommended_platforms:recs,
+        privacy_consent:true, privacy_consent_at:new Date().toISOString() })
     });
     var data = await res.json().catch(function(){ return {}; });
     if (!res.ok) {
