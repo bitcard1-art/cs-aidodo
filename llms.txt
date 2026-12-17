@@ -4,7 +4,7 @@
 
 cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo). The front-door agent is GoDori (AIDODO sales representative, guidance across all ten platforms); external AI assistants connect through the technical window Dodo at https://api.aidodo.kr/mcp. Fourteen consultation agents answer first in Korean, English, Japanese, Vietnamese and Chinese; only complaints, refunds, cancellations, contracts and exceptional quotes go to the owner's final approval. Every request is stored as one row in the server ledger with a receipt number CS-YYYYMMDD-NNNN. Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino).
 
-- 최종 갱신: 2026-12-14 (Asia/Seoul)
+- 최종 갱신: 2026-12-17 (Asia/Seoul)
 - 사이트: https://cs.aidodo.kr/
 - 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 godori@aidodo.kr
 - 통합 계정: https://cloud.aidodo.kr/account
@@ -168,4 +168,11 @@ English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-154
 
 English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap.xml and inline JSON-LD (Organization, WebSite, FAQPage).
 
-last-updated: 2026-12-14
+## 12. 자주 막히는 지점 — 1차 안내로 끝내는 답
+
+상담에서 되풀이되는 질문 중 1차 안내만으로 끝낼 수 있는 것을 모았습니다. 아래 답은 공개 안내(각 사이트 `llms.txt`·공개 조건)만 인용하며, 금액·일정은 담당 확인 후 회신합니다. 기준일 2026-12-17.
+
+- **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
+  - EN: Can I request a quote here for KRSYS products such as local-tax payment kiosks? — Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price.
+
+last-updated: 2026-12-17

@@ -42,6 +42,9 @@
 - `index.html` — 고객센터 화면(단일 파일, 5개국어) · JSON-LD(Organization·WebSite·FAQPage) · canonical·OG·hreflang
 - `widget.js` — 전 사이트 임베드 챗봇
 - `llms.txt` / `llms-full.txt` — AI·검색엔진용 요약/전체 안내(2026-12-14 추가)
+- `scripts/cs_self_improve.py` — CS 에스컬레이션 감소 루프(수집→진단→처방·패치→측정)
+- `assets/cs-kb.json` — 루프가 보강한 지식 항목 등록부(질문·답·근거·실행 이력)
+- `CS_IMPROVE_LOG.md` — 루프 측정 기록(기준선 대비 커버리지 변화)
 - `sitemap.xml` · `robots.txt`(AI 크롤러 전체 허용) · `404.html` · `CNAME`(`cs.aidodo.kr`)
 - `.qa/` — 2026-12-13 라이브 검증 스크립트·스크린샷(Playwright)
 
@@ -56,6 +59,14 @@
 
 
 ## 변경 기록
+
+### 2026-12-17 — CS 에스컬레이션 감소 루프(RSI 4단계) + 1차 지식 보강
+
+- `scripts/cs_self_improve.py` 신설 — `GET /v1/admin/cs/summary` 원장을 읽어 승인 대기·처리 중·민원 건을 의도별로 진단하고, 안내 부족(`kb_gap`)·분류 오류(`category_mismatch`)·서버 규칙 오탐(`rule_false_positive`)을 나눕니다. `--dry-run`(기본) / `--apply` / `--selftest` / `--verify` / `--probe-chat`.
+- 사실 보호: 답변에 공개 문서에 없는 숫자를 만들지 않고, 보장·최상급 문구를 금지하며, 같은 질문은 두 번 넣지 않습니다(재실행 멱등). `--apply` 는 이 저장소 안만 고칩니다.
+- 첫 적용(원장 6건, 전부 `고객 민원`으로 접수된 지방세 무인수납기 견적 요청): FAQ 1문항 추가(지방세 무인수납기 등 케이알시스 제품 견적 안내, 8→9문항 · JSON-LD 동기화 · 도입 문구 갱신), `llms.txt`·`llms-full.txt` 「자주 막히는 지점」 절 신설, 위젯 하단 「자주 묻는 질문」 링크(5개국어), 접수 모달 분류 힌트(5개국어, 민원·환불·해지·계약과 견적·기술 문의 구분).
+- 측정(`CS_IMPROVE_LOG.md`): 커버리지 0% → 100%, 1차 해결 가능(추정) 0% → 50%. 남은 50%는 서버 승인 규칙(`api.aidodo.kr`)이 `견적 요청`이라는 문구만으로 예외 견적 판정을 내리는 몫이라 이 저장소에서 풀 수 없습니다 — `scripts/cs_self_improve.py --probe-chat` 로 같은 문장을 두 번 질의하면 판정이 흔들리는 것도 함께 기록됩니다.
+- 검증: `.qa/verify_csimprove.py` — 1440×900·390×844 콘솔 오류 0, 가로 넘침 0, FAQ 9문항, 힌트 5개국어, 위젯 패널 374px·우측 여백 16px.
 
 ### 2026-12-15 — 담당 본부장 표기 전환 (송채원 · `godori@aidodo.kr`)
 

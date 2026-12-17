@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "site": "cs.aidodo.kr",
+ "updated_at": "2026-12-17T19:13:07+09:00",
+ "entries": [
+  {
+   "key": "krsys-offline-quote",
+   "intent_id": "quote_krsys_offline",
+   "question": {
+    "ko": "지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?",
+    "en": "Can I request a quote here for KRSYS products such as local-tax payment kiosks?"
+   },
+   "answer": {
+    "ko": "받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.",
+    "en": "Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price."
+   },
+   "evidence": [
+    {
+     "fact": "MCP로 접수된 지방세 무인수납기 견적 요청이 영업기회(OPP-)로 등록됨",
+     "source": "GET /v1/admin/cs/summary — CS-20261216-0003·0013·0014·0015·0017·0018 owner_note"
+    },
+    {
+     "fact": "가격은 공개 표기만 쓰고 확정 견적이 아님",
+     "source": "llms.txt §6 가격 안내 원칙"
+    }
+   ],
+   "added_at": "2026-12-17T19:13:07+09:00",
+   "added_by": "scripts/cs_self_improve.py",
+   "status": "applied"
+  }
+ ],
+ "runs": [
+  {
+   "at": "2026-12-17T19:13:07+09:00",
+   "mode": "apply",
+   "source": "https://api.aidodo.kr/v1/admin/cs/summary?days=90",
+   "escalations": 6,
+   "patches": [
+    "krsys-offline-quote"
+   ],
+   "coverage_before_pct": 0.0,
+   "coverage_after_pct": 100.0,
+   "ledger": {
+    "total": 6,
+    "today": 0,
+    "by_status": {
+     "auto_resolved": 0,
+     "in_progress": 4,
+     "needs_owner_approval": 2,
+     "approved": 0,
+     "done": 0
+    },
+    "auto_resolved_rate_pct": 0
+   }
+  }
+ ]
+}

@@ -62,7 +62,7 @@
       consentErr: "개인정보 수집·이용 동의가 필요합니다.",
       greeting: "안녕하세요. {site} AI 상담입니다. 무엇이든 물어보세요.", typing: "답변 작성 중",
       greetingManager: "안녕하세요. 고도리입니다. AIDODO 영업대표로 10대 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수는 도리(Dori), 외부 AI 비서 연결은 도도(Dodo)입니다. 무엇이 궁금하신가요?",
-      approvalBadge: "대표 최종 승인 필요", priceNote: "공개 표기 기준 · 확정 견적 아님" },
+      faq: "자주 묻는 질문", approvalBadge: "대표 최종 승인 필요", priceNote: "공개 표기 기준 · 확정 견적 아님" },
     en: { open: "AI chat", title: "Dori", sub: "{site} · {agent}", ph: "Ask anything", send: "Send",
       talk: "Request consultation", full: "Full screen", close: "Close", minim: "Minimise",
       q1: "What can you help with?", q2: "What does it cost?", q3: "I want to talk to a person",
@@ -73,7 +73,7 @@
       consentErr: "Please agree to the collection and use of your personal information.",
       greeting: "Hi, this is {site} AI support. Ask me anything.", typing: "Writing a reply",
       greetingManager: "Hi, I'm GoDori, the AIDODO sales representative guiding all ten platforms. Enquiries come through Dori; external AI assistants connect through Dodo. What would you like to know?",
-      approvalBadge: "Owner approval required", priceNote: "Site listing · not a final quote" },
+      faq: "FAQ", approvalBadge: "Owner approval required", priceNote: "Site listing · not a final quote" },
     ja: { open: "AI相談", title: "ドリ(Dori)", sub: "{site} · {agent}", ph: "ご質問をお書きください", send: "送信",
       talk: "相談受付", full: "全画面", close: "閉じる", minim: "最小化",
       q1: "何をお手伝いできますか？", q2: "料金を知りたい", q3: "担当者と話したい",
@@ -84,7 +84,7 @@
       consentErr: "個人情報の収集・利用への同意が必要です。",
       greeting: "こんにちは。{site} のAI相談です。お気軽にご質問ください。", typing: "回答を作成中",
       greetingManager: "こんにちは。ゴドリです。AIDODO 営業代表として10大プラットフォームの統合案内・調整を担当します。相談・受付は ドリ(Dori)、外部AIは ドド(Dodo) からつながります。何をお知りになりたいですか？",
-      approvalBadge: "代表の最終承認が必要", priceNote: "公開表示基準 · 確定見積ではありません" },
+      faq: "よくある質問", approvalBadge: "代表の最終承認が必要", priceNote: "公開表示基準 · 確定見積ではありません" },
     vi: { open: "Tư vấn AI", title: "Dori", sub: "{site} · {agent}", ph: "Nhập câu hỏi của bạn", send: "Gửi",
       talk: "Gửi yêu cầu", full: "Toàn màn hình", close: "Đóng", minim: "Thu nhỏ",
       q1: "Bạn cần hỗ trợ gì?", q2: "Chi phí bao nhiêu?", q3: "Tôi muốn gặp người phụ trách",
@@ -95,7 +95,7 @@
       consentErr: "Vui lòng đồng ý việc thu thập và sử dụng thông tin cá nhân.",
       greeting: "Xin chào, đây là tư vấn AI của {site}. Hãy đặt câu hỏi.", typing: "Đang soạn trả lời",
       greetingManager: "Xin chào, tôi là GoDori, đại diện kinh doanh AIDODO, hướng dẫn và điều phối 10 nền tảng. Kênh tiếp nhận là Dori; trợ lý AI bên ngoài kết nối qua Dodo. Bạn muốn biết điều gì?",
-      approvalBadge: "Cần đại diện phê duyệt", priceNote: "Theo công bố · không phải báo giá cuối" },
+      faq: "Câu hỏi thường gặp", approvalBadge: "Cần đại diện phê duyệt", priceNote: "Theo công bố · không phải báo giá cuối" },
     zh: { open: "AI 咨询", title: "多莉(Dori)", sub: "{site} · {agent}", ph: "请输入您的问题", send: "发送",
       talk: "提交咨询", full: "全屏", close: "关闭", minim: "最小化",
       q1: "需要什么帮助？", q2: "价格是多少？", q3: "我想联系负责人",
@@ -106,7 +106,7 @@
       consentErr: "请同意收集和使用个人信息。",
       greeting: "您好，这里是 {site} AI 咨询。请随时提问。", typing: "正在撰写回复",
       greetingManager: "您好，我是 高多莉(GoDori)，AIDODO 销售代表，负责 10 大平台的统一说明与协调。咨询受理渠道是 多莉(Dori)，外部 AI 通过 多多(Dodo) 接入。您想了解什么？",
-      approvalBadge: "需代表最终审批", priceNote: "公开标价 · 非最终报价" }
+      faq: "常见问题", approvalBadge: "需代表最终审批", priceNote: "公开标价 · 非最终报价" }
   };
   function t(key, vars) {
     var pack = T[LANG] || T.ko;
@@ -205,7 +205,7 @@
     +   '<form class="form"><textarea rows="1" class="inp" placeholder="' + t("ph") + '" aria-label="' + t("ph") + '"></textarea>'
     +     '<button class="send" type="submit">' + t("send") + "</button></form>"
     +   '<div class="foot"><button class="link" type="button" data-act="intake">' + t("talk") + '</button>'
-    +     '<button class="link" type="button" data-act="full2">' + t("full") + " ↗</button></div>"
+    +     '<a class="link" data-faq="1" href="https://cs.aidodo.kr/#faq" target="_blank" rel="noopener">' + t("faq") + '</a>' + '<button class="link" type="button" data-act="full2">' + t("full") + " ↗</button></div>"
     +   '<div class="intake" aria-label="' + t("intakeTitle") + '">'
     +     '<label>' + t("name") + '<input class="i-name" autocomplete="name"></label>'
     +     '<label>' + t("contact") + '<input class="i-contact" inputmode="email" autocomplete="email"></label>'
