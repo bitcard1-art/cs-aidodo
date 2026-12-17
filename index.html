@@ -252,12 +252,13 @@ footer .panel{padding:16px 18px}
 }
 
 /* ============================================================
-   2026-12-17 — 좌측 테마 레일(264px) · 모바일 ☰ 서랍
-   aidodo.kr · b2b · bpo · geo · axc 와 같은 문법. 화면 전환 탭은 레일로 옮기고
-   헤더에는 ☰ · 프로젝트/언어 선택만 남긴다.
+   2026-12-17 — 좌측 테마 레일(☰ 드로이) · 전 화면 공통 기본 접힘
+   aidodo.kr · b2b · bpo · geo · axc 와 같은 테마 문법. 큰 화면에서도 본문은 전체 폭으로 두고,
+   ☰ 를 눌렀을 때만 300px 드로이가 슬라이드로 열린다. 화면 전환 탭은 그대로 둔다.
    ============================================================ */
-.cs-rail{position:fixed;top:0;left:0;bottom:0;width:264px;z-index:45;
-  background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.cs-rail{position:fixed;top:0;left:-320px;bottom:0;width:min(300px,86vw);z-index:46;
+  background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;
+  transition:left .22s ease;visibility:hidden;box-shadow:0 24px 60px -28px rgba(15,23,42,.5)}
 .cs-rail .rail-top{flex:0 0 auto;height:66px;display:flex;align-items:center;gap:10px;
   padding:0 12px 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
 .cs-rail .rail-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
@@ -267,7 +268,7 @@ footer .panel{padding:16px 18px}
 .cs-rail .rail-brand i{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-rail .rail-x{margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
   width:30px;height:30px;border-radius:9px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto;
-  align-items:center;justify-content:center;display:none}
+  align-items:center;justify-content:center;display:inline-flex}
 .cs-rail .rail-nav{padding:14px 11px 12px;display:flex;flex-direction:column;gap:15px;flex:1 1 auto;
   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   scrollbar-width:thin;scrollbar-color:#D7DEE8 transparent}
@@ -302,34 +303,19 @@ footer .panel{padding:16px 18px}
 .cs-rail .rail-cta span{display:flex;flex-direction:column;min-width:0}
 .cs-rail .rail-cta i{font-style:normal;font-size:10px;font-weight:600;color:#AEBBD0;letter-spacing:.02em}
 .cs-rail .rail-cta b{font-weight:700;color:#D9BE93;flex:0 0 auto}
-.rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:44}
+.rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:45}
 .rail-veil[hidden]{display:none}
-.rail-toggle{display:none;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(255,255,255,.45);
+.rail-toggle{display:inline-flex;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(255,255,255,.45);
   border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0;margin-top:1px}
 .rail-toggle:hover{background:#eef1f7}
 .rail-toggle svg{width:19px;height:19px}
 body.has-rail .brand-row > .brand{flex:1 1 auto;min-width:0}
 #faq,#rail-contact{scroll-margin-top:78px}
-/* 데스크톱 — 레일 고정, 본문은 그만큼 오른쪽에서 시작. 화면 전환 탭은 레일이 대신한다 */
-@media (min-width:1120px){
-  body.has-rail{padding-left:264px}
-  body.has-rail nav.tabs{display:none}
-  body.has-rail .top-inner{padding-bottom:18px}
-}
-/* 레일이 264px를 쓰므로 본문 폭이 900px 이하가 되는 구간(1120~1164)은 한 단 구성으로 */
-@media (min-width:1120px) and (max-width:1164px){
-  body.has-rail .consult-grid,body.has-rail .two-col{grid-template-columns:1fr}
-  body.has-rail #chatLog{max-height:none;overflow:visible}
-  body.has-rail .msg{max-width:100%}
-}
-/* 모바일·태블릿 — 레일은 ☰ 서랍 */
+/* 전 화면 공통 — 기본은 접힘. ☰ 로 열고 베일·✕·ESC·메뉴 클릭으로 닫힌다 */
+body.rail-open .cs-rail{left:0;visibility:visible}
+body.rail-open{overflow:hidden}
 @media (max-width:1119px){
   body.has-rail .nav-inner{padding:0 14px;gap:9px}
-  .rail-toggle{display:inline-flex}
-  .cs-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden}
-  body.rail-open .cs-rail{left:0;visibility:visible}
-  body.rail-open{overflow:hidden}
-  .cs-rail .rail-x{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){
   .cs-rail{transition:none}
@@ -387,11 +373,6 @@ body.has-rail .brand-row > .brand{flex:1 1 auto;min-width:0}
 <div class="rail-veil" id="csRailVeil" data-rail-close hidden></div>
 <noscript><style>
   .cs-rail,.rail-veil,.rail-toggle{display:none}
-  @media (min-width:1120px){
-    body.has-rail{padding-left:0}
-    body.has-rail nav.tabs{display:flex}
-    body.has-rail .top-inner{padding-bottom:0}
-  }
 </style></noscript>
 
 <header class="top">
@@ -1444,17 +1425,13 @@ $("langSelect").addEventListener("change", function(){
     body.classList.add("rail-open");
     syncUi();
     var first = rail.querySelector('.rail-a[aria-current="true"]') || rail.querySelector(".rail-a");
-    if (first && window.innerWidth < 1120) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeRail(){ body.classList.remove("rail-open"); syncUi(); }
 
   toggles.forEach(function(b){ b.addEventListener("click", function(){ isOpen() ? closeRail() : openRail(); }); });
   closers.forEach(function(b){ b.addEventListener("click", closeRail); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen()) closeRail(); });
-  var mq = window.matchMedia("(min-width:1120px)");
-  var onChange = function(){ if (mq.matches) closeRail(); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange);
-  else if (mq.addListener) mq.addListener(onChange);
   syncUi();
 
   /* ---------- 활성 메뉴 ---------- */
@@ -1507,7 +1484,7 @@ $("langSelect").addEventListener("change", function(){
         for (var j = 0; j < views.length; j++) views[j].classList.toggle("active", views[j].id === "view-" + view);
       }
       goTop();
-      if (window.innerWidth < 1120) closeRail();
+      closeRail();
       return;
     }
     if (anchor) {
@@ -1520,7 +1497,7 @@ $("langSelect").addEventListener("change", function(){
         try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { el.scrollIntoView(); }
       });
       if (a.className.indexOf("rail-a") >= 0) setActive(a);
-      if (window.innerWidth < 1120) closeRail();
+      closeRail();
     }
   });
 
@@ -1529,7 +1506,7 @@ $("langSelect").addEventListener("change", function(){
   if (cta) cta.addEventListener("click", function(){
     if (typeof window.switchView === "function") window.switchView("consult");
     setActive(itemFor('[data-rail-view="consult"]'));
-    if (window.innerWidth < 1120) closeRail();
+    closeRail();
     var btn = document.getElementById("openIntake");
     if (btn) btn.click();
   });
