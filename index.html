@@ -250,13 +250,156 @@ footer .panel{padding:16px 18px}
   .brand p{font-size:13px}
   .ctl select{max-width:100%}
 }
+
+/* ============================================================
+   2026-12-17 — 좌측 테마 레일(264px) · 모바일 ☰ 서랍
+   aidodo.kr · b2b · bpo · geo · axc 와 같은 문법. 화면 전환 탭은 레일로 옮기고
+   헤더에는 ☰ · 프로젝트/언어 선택만 남긴다.
+   ============================================================ */
+.cs-rail{position:fixed;top:0;left:0;bottom:0;width:264px;z-index:45;
+  background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.cs-rail .rail-top{flex:0 0 auto;height:66px;display:flex;align-items:center;gap:10px;
+  padding:0 12px 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.cs-rail .rail-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.cs-rail .rail-brand .brand-mark{width:26px;height:26px;flex:0 0 auto}
+.cs-rail .rail-brand span{display:flex;flex-direction:column;line-height:1.16;min-width:0}
+.cs-rail .rail-brand b{font-size:14.5px;font-weight:800;letter-spacing:.13em;color:var(--navy)}
+.cs-rail .rail-brand i{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-rail .rail-x{margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:30px;height:30px;border-radius:9px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto;
+  align-items:center;justify-content:center;display:none}
+.cs-rail .rail-nav{padding:14px 11px 12px;display:flex;flex-direction:column;gap:15px;flex:1 1 auto;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#D7DEE8 transparent}
+.cs-rail .rail-nav::-webkit-scrollbar{width:9px}
+.cs-rail .rail-nav::-webkit-scrollbar-thumb{background:#D7DEE8;border-radius:9px;border:3px solid #fff}
+.cs-rail .rail-nav::-webkit-scrollbar-track{background:transparent}
+.cs-rail .rail-grp{display:flex;flex-direction:column;gap:1px}
+.cs-rail .rail-h{margin:0 0 5px;padding:0 8px;font-size:10.2px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;color:#8A97AB;line-height:1.6}
+.cs-rail .rail-a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:9px;
+  text-decoration:none;color:#3D4A63;font-size:13.4px;font-weight:640;line-height:1.4;
+  transition:background .14s,color .14s}
+.cs-rail .rail-a > b{flex:0 0 14px;font-size:10.4px;font-weight:850;color:#B7C1CF;
+  font-variant-numeric:tabular-nums;text-align:right}
+.cs-rail .rail-a > span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cs-rail .rail-a:hover{background:var(--surface2);color:var(--navy)}
+.cs-rail .rail-a[aria-current="true"]{background:#E8F4F2;color:var(--accent-ink);font-weight:800}
+.cs-rail .rail-a[aria-current="true"] > b{color:#B08344}
+.cs-rail .rail-plat{display:flex;flex-direction:column;gap:4px;padding:6px 9px 8px;border-radius:9px}
+.cs-rail .rail-plat:hover{background:var(--surface2)}
+.cs-rail .rail-plat-k{font-size:12.6px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.cs-rail .rail-plat-l{display:flex;flex-wrap:wrap;gap:4px}
+.cs-rail .rail-plat-l a{text-decoration:none;font-size:10.8px;font-weight:700;letter-spacing:.02em;color:#3D4A63;
+  padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.cs-rail .rail-plat-l a:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.cs-rail .rail-plat-l a[aria-current="page"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.cs-rail .rail-foot{flex:0 0 auto;padding:8px 11px 14px;background:#fff;border-top:1px solid var(--line)}
+.cs-rail .rail-cta{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;
+  padding:11px 13px;border:0;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;
+  font-family:inherit;font-size:13.2px;font-weight:750;line-height:1.35;text-align:left;cursor:pointer}
+.cs-rail .rail-cta:hover{background:var(--navy2)}
+.cs-rail .rail-cta span{display:flex;flex-direction:column;min-width:0}
+.cs-rail .rail-cta i{font-style:normal;font-size:10px;font-weight:600;color:#AEBBD0;letter-spacing:.02em}
+.cs-rail .rail-cta b{font-weight:700;color:#D9BE93;flex:0 0 auto}
+.rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:44}
+.rail-veil[hidden]{display:none}
+.rail-toggle{display:none;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(255,255,255,.45);
+  border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0;margin-top:1px}
+.rail-toggle:hover{background:#eef1f7}
+.rail-toggle svg{width:19px;height:19px}
+body.has-rail .brand-row > .brand{flex:1 1 auto;min-width:0}
+#faq,#rail-contact{scroll-margin-top:78px}
+/* 데스크톱 — 레일 고정, 본문은 그만큼 오른쪽에서 시작. 화면 전환 탭은 레일이 대신한다 */
+@media (min-width:1120px){
+  body.has-rail{padding-left:264px}
+  body.has-rail nav.tabs{display:none}
+  body.has-rail .top-inner{padding-bottom:18px}
+}
+/* 레일이 264px를 쓰므로 본문 폭이 900px 이하가 되는 구간(1120~1164)은 한 단 구성으로 */
+@media (min-width:1120px) and (max-width:1164px){
+  body.has-rail .consult-grid,body.has-rail .two-col{grid-template-columns:1fr}
+  body.has-rail #chatLog{max-height:none;overflow:visible}
+  body.has-rail .msg{max-width:100%}
+}
+/* 모바일·태블릿 — 레일은 ☰ 서랍 */
+@media (max-width:1119px){
+  body.has-rail .nav-inner{padding:0 14px;gap:9px}
+  .rail-toggle{display:inline-flex}
+  .cs-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden}
+  body.rail-open .cs-rail{left:0;visibility:visible}
+  body.rail-open{overflow:hidden}
+  .cs-rail .rail-x{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs-rail{transition:none}
+}
 </style>
 </head>
-<body>
+<body class="has-rail">
+
+<!-- 좌측 테마 레일 — 고객센터 화면 · AIDODO 플랫폼 · 연결·계정. 모바일에서는 ☰ 서랍 -->
+<aside class="cs-rail" id="csRail" aria-label="고객센터 메뉴 · Customer centre menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="#view-consult" data-rail-view="consult" aria-label="AIDODO 도리 — 상담 첫 화면">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO</b><i>CS · DORI</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="메뉴 닫기 · Close menu">✕</button>
+  </div>
+  <nav class="rail-nav" aria-label="고객센터 섹션 메뉴 · Section menu">
+    <div class="rail-grp">
+      <p class="rail-h" data-i18n="railhCs">고객센터</p>
+      <a class="rail-a" href="#view-consult" data-rail-view="consult" aria-current="true"><b>01</b><span data-i18n="railConsult">상담 · 첫 화면</span></a>
+      <a class="rail-a" href="#view-agents" data-rail-view="agents"><b>02</b><span data-i18n="railAgents">상담 에이전트 14</span></a>
+      <a class="rail-a" href="#view-trace" data-rail-view="trace"><b>03</b><span data-i18n="railTrace">TRACE 관제</span></a>
+      <a class="rail-a" href="#view-geo" data-rail-view="geo"><b>04</b><span data-i18n="railGeo">GEO 개선 후보</span></a>
+      <a class="rail-a" href="#faq" data-rail-anchor="faq"><b>05</b><span data-i18n="railFaq">자주 묻는 질문 (9)</span></a>
+      <a class="rail-a" href="#rail-contact" data-rail-anchor="rail-contact"><b>06</b><span data-i18n="railContact">담당자 · 연락처</span></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h" data-i18n="railhPlat">AIDODO 플랫폼</p>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-i18n="railTrade">거래·매출</span>
+        <span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://pay.aidodo.kr/">Pay</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-i18n="railOps">AI 운영·BPO</span>
+        <span class="rail-plat-l"><a href="https://axc.aidodo.kr/">AXC</a><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/" aria-current="page">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-i18n="railPlaces">매장·검색·기록</span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a></span>
+      </div>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h" data-i18n="railhLink">연결 · 계정</p>
+      <a class="rail-a" href="https://aidodo.kr/"><span data-i18n="railHub">대표 허브 · aidodo.kr</span></a>
+      <a class="rail-a" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fcs.aidodo.kr%2F"><span data-i18n="railSso">통합 회원 (SSO)</span></a>
+      <a class="rail-a" href="https://cloud.aidodo.kr/admin/#cs" target="_blank" rel="noopener"><span data-i18n="railAdmin">관리자 · 예외 승인</span></a>
+      <a class="rail-a" href="https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq" target="_blank" rel="noopener"><span data-i18n="railHead">송채원 본부장 AI 명함</span></a>
+    </div>
+  </nav>
+  <div class="rail-foot">
+    <button class="rail-cta" type="button" data-rail-intake><span><span data-i18n="railCta">상담 접수하기</span><i data-i18n="railCtaSub">접수번호 발급 · 5개국어</i></span><b aria-hidden="true">→</b></button>
+  </div>
+</aside>
+<div class="rail-veil" id="csRailVeil" data-rail-close hidden></div>
+<noscript><style>
+  .cs-rail,.rail-veil,.rail-toggle{display:none}
+  @media (min-width:1120px){
+    body.has-rail{padding-left:0}
+    body.has-rail nav.tabs{display:flex}
+    body.has-rail .top-inner{padding-bottom:0}
+  }
+</style></noscript>
 
 <header class="top">
   <div class="top-inner">
     <div class="brand-row">
+      <button class="rail-toggle" type="button" data-rail-open aria-controls="csRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div class="brand">
         <span class="domain-badge">도리(Dori) · cs.aidodo.kr</span>
         <h1>AIDODO <span class="concierge">도리(Dori)</span></h1>
@@ -340,7 +483,7 @@ footer .panel{padding:16px 18px}
           <div class="kv"><span data-i18n="sessAgent">현재 담당</span><b id="sessAgent">고도리</b></div>
           <p class="muted" data-i18n="sessNote">질문·추천은 이 화면에, 접수는 서버 원장에 남습니다. 대표 승인 대기 건은 클라우드 관리자 화면에서 확인합니다.</p>
         </div>
-        <div class="panel">
+        <div class="panel" id="rail-contact">
           <h3 data-i18n="contactTitle">담당자 연결 · 공통 연락처</h3>
           <p class="contact-line"><b data-i18n="head">담당 본부장</b> <a href="https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq" target="_blank" rel="noopener" data-i18n="headName">송채원 · 통합 AI 고객센터 본부장 (21년 차)</a></p>
           <p class="contact-line"><b data-i18n="phone">전화</b> <a href="tel:0215447668">02-1544-7668</a></p>
@@ -636,6 +779,11 @@ var I18N = {
   siteLabel:"접속 프로젝트",langLabel:"언어",
   serviceNote:"상담은 실제로 접수·저장됩니다. 일반 문의는 AI 에이전트가 1차 처리하고, 예외 건은 대표 확인 후 처리 결과를 안내합니다. 가격은 각 사이트 공개 표기이며 확정 견적이 아닙니다.",
   tabConsult:"상담",tabAgents:"상담 에이전트 14",tabTrace:"TRACE 관제",tabGeo:"GEO 개선 후보",
+  railhCs:"고객센터",railhPlat:"AIDODO 플랫폼",railhLink:"연결 · 계정",
+  railConsult:"상담 · 첫 화면",railAgents:"상담 에이전트 14",railTrace:"TRACE 관제",railGeo:"GEO 개선 후보",railFaq:"자주 묻는 질문 (9)",railContact:"담당자 · 연락처",
+  railTrade:"거래·매출",railOps:"AI 운영·BPO",railPlaces:"매장·검색·기록",
+  railHub:"대표 허브 · aidodo.kr",railSso:"통합 회원 (SSO)",railAdmin:"관리자 · 예외 승인",railHead:"송채원 본부장 AI 명함",
+  railCta:"상담 접수하기",railCtaSub:"접수번호 발급 · 5개국어",
   reset:"처음부터",intakeBtn:"상담 접수하기",choiceTitle:"이런 일을 도와드릴 수 있어요",
   scenarioTitle:"사례 시나리오 — 원클릭",sessionTitle:"이 세션의 상담 현황",
   sessQ:"질문",sessRec:"플랫폼 추천",sessIntake:"상담 접수",sessAgent:"현재 담당",
@@ -676,6 +824,11 @@ var I18N = {
   siteLabel:"Entry project",langLabel:"Language",
   serviceNote:"Consultations are really submitted and stored. Routine enquiries are handled by AI agents first; exceptions are reviewed by the owner. Prices follow each site's public listing and are not final quotes.",
   tabConsult:"Consult",tabAgents:"14 Agents",tabTrace:"TRACE Console",tabGeo:"GEO Candidates",
+  railhCs:"Customer centre",railhPlat:"AIDODO platforms",railhLink:"Contact & account",
+  railConsult:"Consult · Start",railAgents:"14 agents",railTrace:"TRACE console",railGeo:"GEO candidates",railFaq:"FAQ (9)",railContact:"Desk contact",
+  railTrade:"Trade & revenue",railOps:"AI ops & BPO",railPlaces:"Places · search · records",
+  railHub:"Main hub · aidodo.kr",railSso:"Account (SSO)",railAdmin:"Admin · exception approval",railHead:"Chaewon Song — AI card",
+  railCta:"Request consultation",railCtaSub:"Receipt number · 5 languages",
   reset:"Restart",intakeBtn:"Request consultation",choiceTitle:"We can help with these",
   scenarioTitle:"Scenarios — one click",sessionTitle:"This session",
   sessQ:"Questions",sessRec:"Recommendations",sessIntake:"Requests",sessAgent:"Current agent",
@@ -716,6 +869,11 @@ var I18N = {
   siteLabel:"接続プロジェクト",langLabel:"言語",
   serviceNote:"相談は実際に受け付け・保存されます。通常の問い合わせはAIエージェントが一次対応し、例外は代表の確認後に結果をご案内します。価格は各サイトの公開表示であり、確定見積ではありません。",
   tabConsult:"相談",tabAgents:"相談エージェント14",tabTrace:"TRACE 管理",tabGeo:"GEO 改善候補",
+  railhCs:"顧客センター",railhPlat:"AIDODO プラットフォーム",railhLink:"連携・アカウント",
+  railConsult:"相談・最初の画面",railAgents:"相談エージェント14",railTrace:"TRACE 管理",railGeo:"GEO 改善候補",railFaq:"よくある質問 (9)",railContact:"担当者・連絡先",
+  railTrade:"取引・売上",railOps:"AI運用・BPO",railPlaces:"店舗・検索・記録",
+  railHub:"代表ハブ · aidodo.kr",railSso:"統合会員 (SSO)",railAdmin:"管理者・例外承認",railHead:"Song Chaewon 本部長 AI 名刺",
+  railCta:"相談を受け付ける",railCtaSub:"受付番号発行・5言語",
   reset:"最初から",intakeBtn:"相談を受け付ける",choiceTitle:"こんなことをお手伝いできます",
   scenarioTitle:"事例シナリオ — ワンクリック",sessionTitle:"このセッションの状況",
   sessQ:"質問",sessRec:"プラットフォーム推薦",sessIntake:"相談受付",sessAgent:"現在の担当",
@@ -756,6 +914,11 @@ var I18N = {
   siteLabel:"Dự án truy cập",langLabel:"Ngôn ngữ",
   serviceNote:"Yêu cầu được ghi nhận và lưu thật. Câu hỏi thông thường do AI xử lý trước; trường hợp ngoại lệ được đại diện xem xét. Giá theo công bố trên từng trang, không phải báo giá cuối cùng.",
   tabConsult:"Tư vấn",tabAgents:"14 đại lý AI",tabTrace:"Bảng TRACE",tabGeo:"Ứng viên GEO",
+  railhCs:"Trung tâm khách hàng",railhPlat:"Nền tảng AIDODO",railhLink:"Kết nối & tài khoản",
+  railConsult:"Tư vấn · Màn hình đầu",railAgents:"14 đại lý AI",railTrace:"Bảng TRACE",railGeo:"Ứng viên GEO",railFaq:"Câu hỏi thường gặp (9)",railContact:"Liên hệ phụ trách",
+  railTrade:"Giao dịch & doanh thu",railOps:"Vận hành AI & BPO",railPlaces:"Cửa hàng · tìm kiếm · ghi chép",
+  railHub:"Trang chủ · aidodo.kr",railSso:"Tài khoản hợp nhất (SSO)",railAdmin:"Quản trị · phê duyệt ngoại lệ",railHead:"Danh thiếp AI Trưởng bộ phận Song Chaewon",
+  railCta:"Gửi yêu cầu tư vấn",railCtaSub:"Mã tiếp nhận · 5 ngôn ngữ",
   reset:"Bắt đầu lại",intakeBtn:"Gửi yêu cầu tư vấn",choiceTitle:"Chúng tôi có thể giúp những việc này",
   scenarioTitle:"Tình huống mẫu — một chạm",sessionTitle:"Tình hình phiên này",
   sessQ:"Câu hỏi",sessRec:"Gợi ý nền tảng",sessIntake:"Yêu cầu",sessAgent:"Đang phụ trách",
@@ -796,6 +959,11 @@ var I18N = {
   siteLabel:"进入项目",langLabel:"语言",
   serviceNote:"咨询会被真实受理并保存。常规问题由 AI 专员先行处理，例外事项经代表确认后告知结果。价格按各站点公开标价，并非最终报价。",
   tabConsult:"咨询",tabAgents:"14 位专员",tabTrace:"TRACE 监管",tabGeo:"GEO 改进候选",
+  railhCs:"客户中心",railhPlat:"AIDODO 平台",railhLink:"联系与账户",
+  railConsult:"咨询 · 首页",railAgents:"14 位专员",railTrace:"TRACE 监管",railGeo:"GEO 改进候选",railFaq:"常见问题 (9)",railContact:"负责人 · 联系方式",
+  railTrade:"交易与营收",railOps:"AI 运营与 BPO",railPlaces:"门店 · 搜索 · 记录",
+  railHub:"主站 · aidodo.kr",railSso:"统一账户 (SSO)",railAdmin:"管理员 · 例外审批",railHead:"Song Chaewon 本部长 AI 名片",
+  railCta:"提交咨询",railCtaSub:"受理编号 · 五种语言",
   reset:"重新开始",intakeBtn:"提交咨询",choiceTitle:"我们可以帮您处理这些",
   scenarioTitle:"场景示例 — 一键",sessionTitle:"本次会话情况",
   sessQ:"提问",sessRec:"平台推荐",sessIntake:"咨询受理",sessAgent:"当前专员",
@@ -1252,6 +1420,133 @@ $("langSelect").addEventListener("change", function(){
   else if (state.site !== "aidodo") state.agent = state.site;
   setAgent(state.agent);
   updateSessionPanel(); renderTrace(); renderGeo();
+})();
+</script>
+<script>
+/* 좌측 테마 레일 — 화면 전환 · FAQ/연락처 이동 · 모바일 ☰ 서랍. 2026-12-17 */
+(function(){
+  "use strict";
+  var body = document.body;
+  var rail = document.getElementById("csRail");
+  if (!rail) return;
+  if (body.className.indexOf("has-rail") < 0) body.className = (body.className + " has-rail").trim();
+
+  var toggles = [].slice.call(document.querySelectorAll("[data-rail-open]"));
+  var closers = [].slice.call(document.querySelectorAll("[data-rail-close]"));
+  var veil = document.getElementById("csRailVeil");
+
+  function isOpen(){ return body.classList.contains("rail-open"); }
+  function syncUi(){
+    toggles.forEach(function(b){ b.setAttribute("aria-expanded", isOpen() ? "true" : "false"); });
+    if (veil) veil.hidden = !isOpen();
+  }
+  function openRail(){
+    body.classList.add("rail-open");
+    syncUi();
+    var first = rail.querySelector('.rail-a[aria-current="true"]') || rail.querySelector(".rail-a");
+    if (first && window.innerWidth < 1120) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeRail(){ body.classList.remove("rail-open"); syncUi(); }
+
+  toggles.forEach(function(b){ b.addEventListener("click", function(){ isOpen() ? closeRail() : openRail(); }); });
+  closers.forEach(function(b){ b.addEventListener("click", closeRail); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen()) closeRail(); });
+  var mq = window.matchMedia("(min-width:1120px)");
+  var onChange = function(){ if (mq.matches) closeRail(); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange);
+  else if (mq.addListener) mq.addListener(onChange);
+  syncUi();
+
+  /* ---------- 활성 메뉴 ---------- */
+  function viewName(){
+    var v = document.querySelector(".view.active");
+    return v ? v.id.replace(/^view-/, "") : "consult";
+  }
+  function itemFor(sel){ return rail.querySelector(".rail-a" + sel); }
+  var current = null;
+  function setActive(el){
+    if (!el || el === current) return;
+    if (current) current.removeAttribute("aria-current");
+    el.setAttribute("aria-current", "true");
+    current = el;
+  }
+  function paint(){
+    var name = viewName();
+    var el = itemFor('[data-rail-view="' + name + '"]');
+    if (name === "consult") {
+      var faq = document.getElementById("faq");
+      var ct = document.getElementById("rail-contact");
+      if (faq && faq.getBoundingClientRect().top <= 150) el = itemFor('[data-rail-anchor="faq"]');
+      else if (ct && ct.getBoundingClientRect().top <= 150) el = itemFor('[data-rail-anchor="rail-contact"]');
+    }
+    setActive(el);
+  }
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ ticking = false; paint(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  /* ---------- 클릭: 화면 전환 / 앵커 이동 ---------- */
+  function goTop(){ try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } }
+  rail.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a) return;
+    var view = a.getAttribute("data-rail-view");
+    var anchor = a.getAttribute("data-rail-anchor");
+    if (view) {
+      e.preventDefault();
+      if (typeof window.switchView === "function") window.switchView(view);
+      else {
+        var tabs = document.querySelectorAll("nav.tabs button");
+        for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-view") === view ? "true" : "false");
+        var views = document.querySelectorAll(".view");
+        for (var j = 0; j < views.length; j++) views[j].classList.toggle("active", views[j].id === "view-" + view);
+      }
+      goTop();
+      if (window.innerWidth < 1120) closeRail();
+      return;
+    }
+    if (anchor) {
+      var el = document.getElementById(anchor);
+      if (!el) return;
+      e.preventDefault();
+      var act = document.querySelector(".view.active");
+      if (act && act.id !== "view-consult" && typeof window.switchView === "function") window.switchView("consult");
+      window.requestAnimationFrame(function(){
+        try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { el.scrollIntoView(); }
+      });
+      if (a.className.indexOf("rail-a") >= 0) setActive(a);
+      if (window.innerWidth < 1120) closeRail();
+    }
+  });
+
+  /* ---------- 하단 CTA: 상담 접수 ---------- */
+  var cta = rail.querySelector("[data-rail-intake]");
+  if (cta) cta.addEventListener("click", function(){
+    if (typeof window.switchView === "function") window.switchView("consult");
+    setActive(itemFor('[data-rail-view="consult"]'));
+    if (window.innerWidth < 1120) closeRail();
+    var btn = document.getElementById("openIntake");
+    if (btn) btn.click();
+  });
+
+  /* 탭·카드로 화면이 바뀌어도 레일 활성 표시를 맞춘다 */
+  if (typeof window.switchView === "function") {
+    var origSwitch = window.switchView;
+    window.switchView = function(name){ origSwitch(name); paint(); };
+  }
+
+  /* 첫 진입 해시(#view-agents 등)도 받아 준다 */
+  var hash = (location.hash || "").replace(/^#/, "");
+  if (/^view-(consult|agents|trace|geo)$/.test(hash) && typeof window.switchView === "function") {
+    window.switchView(hash.slice(5));
+  }
+  paint();
+  window.addEventListener("load", paint);
 })();
 </script>
 </body>
