@@ -1,7 +1,8 @@
 # robots.txt — cs.aidodo.kr (AIDODO 통합 AI 고객센터)
-# AI 검색·추천(GEO/AEO)을 위해 주요 AI 크롤러와 검색 봇에 상담 화면 전체를 공개합니다.
+# AI 검색·추천(GEO/AEO)을 위해 주요 검색·AI 크롤러에 상담 화면 전체를 공개합니다.
 # 상담 접수·관리자 승인은 이 도메인이 아니라 api.aidodo.kr · cloud.aidodo.kr/admin/ 에 있습니다.
 # AI용 요약: https://cs.aidodo.kr/llms.txt · 전체: https://cs.aidodo.kr/llms-full.txt
+# MCP: https://api.aidodo.kr/mcp · AI 카탈로그: https://aidodo.kr/ai-catalog.json · 발견 파일: https://cs.aidodo.kr/.well-known/mcp.json
 # 단, /sample/ 은 영업용 시범 샘플(승인 전 대외 비공개)이므로 모든 봇에 열지 않습니다.
 
 # ── OpenAI (ChatGPT, Search) ──
@@ -19,9 +20,15 @@ User-agent: anthropic-ai
 Allow: /
 Disallow: /sample/
 
-# ── Google (Gemini, Search) ──
+# ── Google (Search, Gemini) ──
 User-agent: Googlebot
 User-agent: Google-Extended
+Allow: /
+Disallow: /sample/
+
+# ── Meta (Meta AI, Facebook) ──
+User-agent: meta-externalagent
+User-agent: facebookexternalhit
 Allow: /
 Disallow: /sample/
 

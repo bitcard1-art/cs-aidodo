@@ -4,11 +4,14 @@
 
 cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo). The front-door agent is GoDori (AIDODO sales representative, guidance across all ten platforms); external AI assistants connect through the technical window Dodo at https://api.aidodo.kr/mcp. Fourteen consultation agents answer first in Korean, English, Japanese, Vietnamese and Chinese; only complaints, refunds, cancellations, contracts and exceptional quotes go to the owner's final approval. Every request is stored as one row in the server ledger with a receipt number CS-YYYYMMDD-NNNN. Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino).
 
-- 최종 갱신: 2026-12-17 (Asia/Seoul)
+- 최종 갱신: 2026-12-18 (Asia/Seoul)
 - 사이트: https://cs.aidodo.kr/
 - 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 godori@aidodo.kr
 - 통합 계정: https://cloud.aidodo.kr/account
 - API: https://api.aidodo.kr/v1/cs/* (`POST /v1/cs/chat`, `POST /v1/cs/consultations`, `GET /v1/cs/catalog`, `GET /v1/cs/health`)
+- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.7.0 · 도구 29개)
+- AI 카탈로그: https://aidodo.kr/ai-catalog.json
+- 개인정보처리방침: https://aidodo.kr/privacy.html · 이용약관: https://aidodo.kr/terms.html
 - 이 문서의 언어: 한국어 우선, 각 절 끝에 English.
 
 ## 0. 세 이름 — 고도리 · 도리 · 도도
@@ -164,9 +167,12 @@ English: KRSYS Inc., CEO Youngdo Lee, 60 Haan-ro, Gwangmyeong, Korea. Tel 02-154
 
 - [llms.txt](https://cs.aidodo.kr/llms.txt) · [llms-full.txt](https://cs.aidodo.kr/llms-full.txt)
 - [robots.txt](https://cs.aidodo.kr/robots.txt) · [sitemap.xml](https://cs.aidodo.kr/sitemap.xml)
+- [.well-known/mcp.json](https://cs.aidodo.kr/.well-known/mcp.json) — MCP 발견 파일 (단일 엔드포인트 https://api.aidodo.kr/mcp)
+- [ai-catalog.json](https://aidodo.kr/ai-catalog.json) — AIDODO 공용 AI 카탈로그 (서버 1.7.0 · 도구 29개)
+- [개인정보처리방침](https://aidodo.kr/privacy.html) · [이용약관](https://aidodo.kr/terms.html) — AIDODO 공통 방침(통합 고객센터 포함)
 - JSON-LD(Organization · WebSite · FAQPage)는 [상담 화면](https://cs.aidodo.kr/) 안에 있습니다.
 
-English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap.xml and inline JSON-LD (Organization, WebSite, FAQPage).
+English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap.xml, .well-known/mcp.json (MCP endpoint https://api.aidodo.kr/mcp), the shared AI catalog https://aidodo.kr/ai-catalog.json, the privacy policy https://aidodo.kr/privacy.html and terms https://aidodo.kr/terms.html, plus inline JSON-LD (Organization, WebSite, FAQPage).
 
 ## 12. 자주 막히는 지점 — 1차 안내로 끝내는 답
 
@@ -175,4 +181,4 @@ English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap
 - **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
   - EN: Can I request a quote here for KRSYS products such as local-tax payment kiosks? — Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price.
 
-last-updated: 2026-12-17
+last-updated: 2026-12-18

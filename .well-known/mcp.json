@@ -1,0 +1,88 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AIDODO 도리(Dori) — 통합 AI 고객센터 · 안내 데스크 (공용 서버 도도 · Dodo)",
+  "description": "cs.aidodo.kr is AIDODO's integrated AI customer center (Dori, 도리) — one intake desk for the ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo), answered in Korean, English, Japanese, Vietnamese and Chinese with receipt numbers CS-YYYYMMDD-NNNN. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: company_cs_inquire (file a CS inquiry, public), aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 29 tools in total. Complaints, refunds, cancellations, contracts and exceptional quotes need the owner's final approval. Not a general-purpose AI chatbot.",
+  "description_ko": "cs.aidodo.kr은 열 개 AIDODO 프로젝트의 문의를 한 창구에서 받는 통합 AI 고객센터(도리)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 company_cs_inquire·aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status로 조회·접수를 합니다. 전체 29개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.7.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://cs.aidodo.kr/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+  "llmsTxt": "https://cs.aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://cs.aidodo.kr/llms-full.txt",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "site": {
+    "host": "cs.aidodo.kr",
+    "role_ko": "통합 AI 고객센터 안내 데스크 (도리 · Dori) — 열 개 AIDODO 프로젝트의 문의를 한 창구에서 접수하고 접수번호 CS-YYYYMMDD-NNNN을 발급합니다.",
+    "role_en": "Integrated AI customer center and intake desk (Dori) for the ten AIDODO platforms, issuing receipt numbers CS-YYYYMMDD-NNNN."
+  },
+  "tools": {
+    "count": 29,
+    "countVerifiedAt": "2026-12-18",
+    "site_relevant": [
+      "company_cs_inquire",
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status"
+    ],
+    "details": "https://aidodo.kr/ai-catalog.json"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "company_cs_inquire",
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status"
+    ],
+    "delegation_token_tools": []
+  },
+  "policies": {
+    "privacy": "https://aidodo.kr/privacy.html",
+    "terms": "https://aidodo.kr/terms.html",
+    "mainPrivacy": "https://aidodo.kr/privacy.html",
+    "mainTerms": "https://aidodo.kr/terms.html",
+    "note": "cs.aidodo.kr has no separate privacy page; the AIDODO common privacy policy and terms (aidodo.kr, covering the integrated customer center) apply."
+  },
+  "positioning": {
+    "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+  },
+  "instructions": "Read-only tools need no token unless noted. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes.",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo"
+  },
+  "updatedAt": "2026-12-18T00:00:00Z"
+}

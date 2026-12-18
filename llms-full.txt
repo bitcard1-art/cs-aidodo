@@ -8,7 +8,10 @@
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · 통합 AI 고객센터 본부 (송채원 본부장, 21년 차) · 전화 02-1544-7668 · godori@aidodo.kr · https://www.krsys.net
 - parent hub: https://aidodo.kr/
 - API: https://api.aidodo.kr/v1/cs/* (apiVersion 1.0.0)
-- last-updated: 2026-12-14
+- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.7.0 · 도구 29개)
+- AI 카탈로그: https://aidodo.kr/ai-catalog.json
+- 개인정보처리방침: https://aidodo.kr/privacy.html · 이용약관: https://aidodo.kr/terms.html
+- last-updated: 2026-12-18
 
 ## 0-1. 세 이름 — 고도리 · 도리 · 도도
 
@@ -201,6 +204,9 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 
 - https://cs.aidodo.kr/llms.txt · https://cs.aidodo.kr/llms-full.txt
 - https://cs.aidodo.kr/robots.txt · https://cs.aidodo.kr/sitemap.xml
+- https://cs.aidodo.kr/.well-known/mcp.json — MCP 발견 파일 (단일 엔드포인트 https://api.aidodo.kr/mcp)
+- https://aidodo.kr/ai-catalog.json — AIDODO 공용 AI 카탈로그 (서버 1.7.0 · 도구 29개)
+- https://aidodo.kr/privacy.html · https://aidodo.kr/terms.html — 개인정보처리방침 · 이용약관(AIDODO 공통 방침, 통합 고객센터 포함)
 - JSON-LD(Organization · WebSite · FAQPage)는 페이지 안에 있습니다.
 
 ## 13. 자주 막히는 지점 — 1차 안내로 끝내는 답
@@ -210,4 +216,4 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 - **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
   - EN: Can I request a quote here for KRSYS products such as local-tax payment kiosks? — Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price.
 
-last-updated: 2026-12-17
+last-updated: 2026-12-18
