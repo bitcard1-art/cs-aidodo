@@ -70,6 +70,24 @@ MOCK_CORP = {
         for i, k in enumerate(["robots", "crawler", "sitemap", "llms", "jsonld", "jsonld_entity", "faq", "jsonld_faq",
                                "meta", "og", "title", "description", "h1", "canonical", "body", "contact"])]},
 }
+MOCK_CORP_CA = {
+    "ok": True, "at": "2026-12-18T16:04:17Z", "name": "http://www.bestfa.co.kr",
+    "resolution": None, "directory_matches": [],
+    "kamf_readiness": None,
+    "site": {"checked": True, "url": "http://www.bestfa.co.kr/", "http_status": 403, "reachable": False},
+    "score": {"value": None, "grade": None, "available": False, "breakdown": []},
+    "company_ai": {
+        "available": True, "scenario": "not_consented", "value": 50, "grade": "C",
+        "items": [
+            {"key": "company_info", "max": 25, "points": 25, "status": "pass"},
+            {"key": "consent", "max": 25, "points": 0, "status": "fail"},
+            {"key": "ai_center", "max": 25, "points": 0, "status": "fail"},
+            {"key": "website", "max": 25, "points": 25, "status": "pass"},
+        ],
+        "upgrade": {"available": True, "from_value": 50, "to_value": 100,
+                    "message": {"ko": "캄프에 로그인·동의(개통)하면 cs.aidodo.kr 기업 전용 AI 고객센터가 바로 열려 50%에서 100%로 올라갑니다."}},
+    },
+}
 MOCK_STORE = {
     "ok": True, "at": "2026-12-18T15:00:00Z", "name": "서울식당",
     "resolution": {"matched": True, "kind": "store", "name": "서울식당", "area": "서울특별시 강남구", "address": "서울특별시 강남구 광평로47길 17"},
@@ -253,6 +271,35 @@ with sync_playwright() as p:
     m390c = pg.evaluate(MEASURE, "#corpDeep")
     check("corp 390 위젯 탭: 넘침·잘림 0", m390c["over"] == 0 and not m390c["clipped"], m390c)
     pg.screenshot(path="%s/corp-390-widget.png" % OUT, full_page=True)
+
+    # ── 4-1) 기업 GEO 준비도(company_ai) — 사이트 403이어도 기업 4항목 실측 표시 ──
+    if not BASE:
+        ctx_ca = b.new_context(viewport={"width": 1440, "height": 900})
+        ctx_ca.route("**/v1/geo/audit*", lambda r: r.fulfill(status=200, content_type="application/json",
+                      headers={"access-control-allow-origin": "*"}, body=json.dumps(MOCK_CORP_CA, ensure_ascii=False)))
+        ctx_ca.route("**/data/geo-monitor.json*", lambda r: r.fulfill(status=200, content_type="application/json",
+                      headers={"access-control-allow-origin": "*"}, body='{"sites":[]}'))
+        ca_pg = ctx_ca.new_page()
+        ca_errs = []
+        ca_pg.on("pageerror", lambda e: ca_errs.append(str(e)[:200]))
+        ca_pg.goto(base + CORP_Q, wait_until="load"); ca_pg.wait_for_timeout(900)
+        ca = ca_pg.evaluate("""() => ({
+          val: document.getElementById('scoreVal').textContent, lvl: document.getElementById('scoreLvl').textContent,
+          desc: document.getElementById('scoreDesc').textContent,
+          items: document.querySelectorAll('#axes .it').length,
+          axesTxt: document.getElementById('axes').innerText,
+          note: document.getElementById('geoNote').innerText,
+          meta: (document.getElementById('kbHostMeta')||{}).textContent || '',
+          over: document.documentElement.scrollWidth - window.innerWidth
+        })""")
+        check("corp(company_ai): 사이트 403이어도 기업 GEO 준비도 50·C·4항목 표시",
+              ca["val"] == "50" and "C등급" in ca["lvl"] and "기업 GEO 준비도 4항목" in ca["desc"] and ca["items"] == 4 and "기업 동의(개통)" in ca["axesTxt"],
+              (ca["val"], ca["lvl"], ca["desc"][:60], ca["axesTxt"][:120]))
+        check("corp(company_ai): 개통 업그레이드 안내 + 지식베이스 실측 시각 + 넘침 0",
+              "100%" in ca["note"] and "자동 점검" in ca["meta"] and ca["over"] == 0, (ca["note"][-80:], ca["meta"]))
+        check("corp(company_ai): 오류 0", not ca_errs, ca_errs[:3])
+        ca_pg.screenshot(path="%s/corp-company-ai-1440-ko.png" % OUT, full_page=True)
+        ctx_ca.close()
 
     # ── 5) store / public 회귀 ────────────────────────────────────────
     pg.set_viewport_size({"width": 1440, "height": 900})

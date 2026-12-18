@@ -2509,6 +2509,69 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
     return items[0];
   }
 
+  /* ── 기업 GEO 준비도(company_ai 4항목) 표시 문구 ─────────────── */
+  var CORP_GEO = {
+    ko:{basis:"기업 GEO 준비도 4항목 — 기업 정보·기업 동의·AI 고객센터·홈페이지",
+        note:"※ <b>실측값</b>입니다. geo.aidodo.kr 기업 GEO 준비도 4항목(기업 정보·기업 동의·AI 고객센터·홈페이지)으로 계산했고, 동의(개통) 전 항목은 0점입니다."},
+    en:{basis:"Four corporate GEO items — company info, corporate consent, AI customer centre, website",
+        note:"※ These are <b>measured values</b> from the geo.aidodo.kr corporate GEO readiness (company info, corporate consent, AI customer centre, website). Items before consent score zero."},
+    ja:{basis:"企業GEO準備度 4項目 — 企業情報・企業同意・AI顧客センター・ホームページ",
+        note:"※ <b>実測値</b>です。geo.aidodo.kr の企業GEO準備度4項目（企業情報・企業同意・AI顧客センター・ホームページ）で算出し、同意（開通）前の項目は0点です。"},
+    vi:{basis:"Mức sẵn sàng GEO doanh nghiệp 4 mục — thông tin doanh nghiệp·đồng ý doanh nghiệp·trung tâm CSKH AI·website",
+        note:"※ Đây là <b>giá trị đo thực tế</b> theo 4 mục mức sẵn sàng GEO doanh nghiệp của geo.aidodo.kr (thông tin doanh nghiệp·đồng ý doanh nghiệp·trung tâm CSKH AI·website). Mục chưa đồng ý tính 0 điểm."},
+    zh:{basis:"企业 GEO 准备度 4 项 — 企业信息·企业同意·AI 客服中心·网站",
+        note:"※ 以上为<b>实测值</b>，按 geo.aidodo.kr 企业 GEO 准备度 4 项（企业信息·企业同意·AI 客服中心·网站）计算，同意（开通）前的项目计 0 分。"}
+  };
+  function corpGeoTxt(k){
+    var x = CORP_GEO[state.lang] || CORP_GEO.ko;
+    return x[k] || CORP_GEO.ko[k] || "";
+  }
+  function corpAiLabel(k){
+    var L = {
+      company_info:{ko:"기업 정보",en:"Company info",ja:"企業情報",vi:"Thông tin doanh nghiệp",zh:"企业信息"},
+      consent:{ko:"기업 동의(개통)",en:"Corporate consent",ja:"企業同意（開通）",vi:"Đồng ý doanh nghiệp",zh:"企业同意（开通）"},
+      ai_center:{ko:"기업 AI 고객센터",en:"Corporate AI centre",ja:"企業AI顧客センター",vi:"Trung tâm CSKH AI doanh nghiệp",zh:"企业 AI 客服中心"},
+      website:{ko:"홈페이지",en:"Website",ja:"ホームページ",vi:"Website",zh:"网站"}
+    };
+    var x = L[k];
+    return x ? (x[state.lang] || x.en) : k;
+  }
+  function renderGeoCompanyAi(v){
+    var ca = v.companyAi || {};
+    var val = Number(ca.value) || 0;
+    geoNum(val);
+    el.scoreUnit.textContent = t("scoreUnit");
+    geoRingSet(val);
+    el.ring.classList.remove("is-wait");
+    el.ring.classList.toggle("is-low", val < 60);
+    el.scoreLvl.textContent = t("gradePfx",{g:ca.grade||"—"}) + " · " + (val>=85 ? t("lvlHigh") : val>=60 ? t("lvlMid") : t("lvlLow"));
+    setDesc(corpGeoTxt("basis"), false);
+    el.geoSrc.className = "src";
+    el.geoSrc.textContent = t("srcLive", {at: geoWhen(v.at)});
+    var items = (ca.items||[]).map(function(it){
+      return {key:it.key, got:(it.points!=null ? it.points : 0), max:(it.max!=null ? it.max : 25), status:it.status, detail:(state.lang==="ko" ? it.detail_ko : (it.detail_en || it.detail_ko))};
+    });
+    var pass = 0, rows = "";
+    items.forEach(function(it){
+      if(it.status === "pass") pass++;
+      var cls = it.status==="pass" ? "ok" : it.status==="partial" ? "part" : "fail";
+      var nm = corpAiLabel(it.key);
+      rows += '<span class="it '+cls+'"><em title="'+esc(nm)+'">'+esc(nm)+'</em><b>'+it.got+'/'+it.max+'</b></span>';
+    });
+    el.axes.innerHTML = items.length
+      ? '<div class="axgrid">'+rows+'</div><p class="axsum">'+esc(t("itemPass",{p:pass,n:items.length}))+'</p>'
+      : "";
+    var upMsg = (ca.upgrade && ca.upgrade.message) ? (ca.upgrade.message[state.lang] || ca.upgrade.message.en || ca.upgrade.message.ko || "") : "";
+    el.geoNote.innerHTML = corpGeoTxt("note") + (upMsg ? '<br><b style="color:#0E5B52">⬆ '+esc(upMsg)+'</b>' : "");
+    el.geoLink.textContent = t("geoLink");
+    el.axes && el.axes.querySelectorAll(".it").forEach(function(n){
+      var k = (n.querySelector("em")||{}).textContent || "";
+      var it = null;
+      items.forEach(function(x){ if(corpAiLabel(x.key)===k) it = x; });
+      if(it && it.detail) n.setAttribute("title", k + " — " + it.detail);
+    });
+  }
+
   function renderCorp(){
     var deep = document.getElementById("corpDeep");
     var benStep = document.getElementById("benStep");
@@ -2967,14 +3030,15 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
         });
       })
       .then(function(j){
-        if(!j.site) return {status:"nosite", host:host};
-        if(j.site.reachable === false) return {status:"unreachable", host:host};
+        var ca = (j && j.company_ai) ? j.company_ai : null;
+        if(!j.site) return geoCacheSet(host, {status:"nosite", host:host, companyAi:ca, at:j.at || new Date().toISOString()});
+        if(j.site.reachable === false) return geoCacheSet(host, {status:"unreachable", host:host, companyAi:ca, at:j.at || new Date().toISOString()});
         var sc = j.score || {};
         var items = (sc.breakdown||[]).map(function(b){ return {key:b.key, got:b.points, max:b.max, status:b.status}; });
         if(!items.length) throw new Error("audit empty");
         return geoCacheSet(host, {status:"ok", src:"live", at:j.at || new Date().toISOString(),
           host:(j.site && j.site.url ? hostOf(j.site.url) : host) || host,
-          score:sc.value, grade:sc.grade, items:items});
+          score:sc.value, grade:sc.grade, items:items, companyAi:ca});
       });
   }
 
@@ -3029,11 +3093,13 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
         var kr = j.kamf_readiness || null;
         var res = j.resolution || {};
         var matches = j.directory_matches || [];
+        var ca = (j && j.company_ai) ? j.company_ai : null;
         if(sc.available && sc.value != null && (sc.breakdown||[]).length){
           return geoCacheSet(key, {status:"ok", src:"live", at:j.at || new Date().toISOString(),
             host:hostOf((j.site && j.site.url) || "") || (res.area || ""),
             score:sc.value, grade:sc.grade,
             items:(sc.breakdown||[]).map(function(b){ return {key:b.key, got:b.points, max:b.max, status:b.status}; }),
+            companyAi:ca,
             name:j.name || q, area:res.area || "", address:res.address || "", matches:matches});
         }
         if(state.type==="store" && kr && kr.available && kr.value != null){
@@ -3050,7 +3116,7 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
             name:res.name || j.name || q, area:res.area || "", address:res.address || "", matches:matches});
         }
         return geoCacheSet(key, {status:"unseen", at:j.at || new Date().toISOString(),
-          name:j.name || q, area:res.area || "",
+          name:j.name || q, area:res.area || "", companyAi:ca,
           note:(state.lang==="ko" ? res.directory_note_ko : res.directory_note_en) || "",
           items:readinessZeroItems(), matches:matches});
       });
@@ -3311,15 +3377,23 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
     renderGeoLoading();
     geoMeasure().then(function(v){
       if(tick !== geoTick) return;
-      if(v && v.status==="ok") renderGeoResult(v);
+      var corpCa = (state.type==="corp" && v && v.companyAi && v.companyAi.available) ? v.companyAi : null;
+      if(v && v.status==="ok"){
+        renderGeoResult(v);
+        if(corpCa){
+          var caUp = (corpCa.upgrade && corpCa.upgrade.message) ? (corpCa.upgrade.message[state.lang] || corpCa.upgrade.message.en || corpCa.upgrade.message.ko || "") : "";
+          el.geoNote.innerHTML += '<br><b style="color:#0E5B52">기업 GEO 준비도 ' + esc(corpCa.value) + '/100 (' + esc(corpCa.grade||"—") + ')</b>' + (caUp ? '<br>⬆ ' + esc(caUp) : "");
+        }
+      }
       else if(v && v.status==="kamf") renderGeoKamf(v);
+      else if(corpCa) renderGeoCompanyAi(v);
       else if(v && v.status==="unseen") renderGeoUnseen(v);
       else renderGeoPending(v ? v.status : "fail");
       ownValue = (v && v.status==="ok") ? Number(v.score)||0
                : (v && v.status==="kamf") ? Number(v.value)||0
                : (v && v.status==="unseen") ? 0 : null;
-      corpGeoOk = !!(v && v.status==="ok");
-      if(corpGeoOk) corpGeoAt = geoWhen(v.at);
+      corpGeoOk = !!(v && (v.status==="ok" || corpCa));
+      if(v && v.at) corpGeoAt = geoWhen(v.at);
       updateCorpGeoMeta();
       ownMatches = (v && v.matches) || null;
       renderNeighborCard();

@@ -248,6 +248,21 @@
    "detail": "{'over': 0, 'clipped': [], 'innerW': 390}"
   },
   {
+   "name": "corp(company_ai): 사이트 403이어도 기업 GEO 준비도 50·C·4항목 표시",
+   "pass": true,
+   "detail": "('50', 'C등급 · 개선 폭 큼', '기업 GEO 준비도 4항목 — 기업 정보·기업 동의·AI 고객센터·홈페이지', '기업 정보\\n25/25\\n기업 동의(개통)\\n0/25\\n기업 AI 고객센터\\n0/25\\n홈페이지\\n25/25\\n\\n4개 항목 중 2개 통과')"
+  },
+  {
+   "name": "corp(company_ai): 개통 업그레이드 안내 + 지식베이스 실측 시각 + 넘침 0",
+   "pass": true,
+   "detail": "('은 0점입니다.\\n⬆ 캄프에 로그인·동의(개통)하면 cs.aidodo.kr 기업 전용 AI 고객센터가 바로 열려 50%에서 100%로 올라갑니다.', 'bestfa.co.kr · 읽음 · 자동 점검 2026-12-18 23:04')"
+  },
+  {
+   "name": "corp(company_ai): 오류 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
    "name": "store: 기업 전용 섹션 숨김 · 번호 3 유지",
    "pass": true,
    "detail": "(True, '3')"
