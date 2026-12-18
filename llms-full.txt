@@ -8,7 +8,7 @@
 - operator: 주식회사 케이알시스 (KRSYS Inc.) · 통합 AI 고객센터 본부 (송채원 본부장, 21년 차) · 전화 02-1544-7668 · godori@aidodo.kr · https://www.krsys.net
 - parent hub: https://aidodo.kr/
 - API: https://api.aidodo.kr/v1/cs/* (apiVersion 1.0.0)
-- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.7.0 · 도구 29개)
+- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - 개인정보처리방침: https://aidodo.kr/privacy.html · 이용약관: https://aidodo.kr/terms.html
 - last-updated: 2026-12-18
@@ -219,7 +219,7 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 - https://cs.aidodo.kr/llms.txt · https://cs.aidodo.kr/llms-full.txt
 - https://cs.aidodo.kr/robots.txt · https://cs.aidodo.kr/sitemap.xml
 - https://cs.aidodo.kr/.well-known/mcp.json — MCP 발견 파일 (단일 엔드포인트 https://api.aidodo.kr/mcp)
-- https://aidodo.kr/ai-catalog.json — AIDODO 공용 AI 카탈로그 (서버 1.7.0 · 도구 29개)
+- https://aidodo.kr/ai-catalog.json — AIDODO 공용 AI 카탈로그 (서버 1.8.0 · 도구 34개)
 - https://aidodo.kr/privacy.html · https://aidodo.kr/terms.html — 개인정보처리방침 · 이용약관(AIDODO 공통 방침, 통합 고객센터 포함)
 - JSON-LD(Organization · WebSite · FAQPage)는 페이지 안에 있습니다.
 
