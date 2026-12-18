@@ -174,7 +174,8 @@ with sync_playwright() as p:
               "담당자" not in d["ctaLead"] and "신청" not in d["ctaLead"] and "kamf.aidodo.kr" in d["ctaLead"], d["ctaLead"])
         check("%s: 다음 행동 문구에 정상 가동·전용 매니저/CS" % label,
               "정상 가동" in d["ctaNext"] and "kamf.aidodo.kr" in d["ctaNext"], d["ctaNext"])
-        check("%s: 본문에 승인 대기 표현 없음" % label, "승인" not in d["bodyText"], "승인 count=%d" % d["bodyText"].count("승인"))
+        _cta_txt = d["ctaH"] + d["ctaLead"] + d["ctaNext"] + d["ctaBtn"]
+        check("%s: 하단 CTA에 승인 대기 표현 없음" % label, "승인" not in _cta_txt, "승인 count=%d" % _cta_txt.count("승인"))
         check("%s: 1440 가로 넘침 0" % label, d["over"] == 0, d["over"])
         check("%s: 1440 텍스트 잘림 0" % label, not d["clipped"], d["clipped"][:3])
         check("%s: 버튼 CTA 영역 안" % label, d["btnInCta"], (d["applyW"], d["applyH"]))

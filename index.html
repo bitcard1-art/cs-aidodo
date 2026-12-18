@@ -545,6 +545,137 @@ body.rail-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .cs-rail{transition:none}
 }
+
+/* ── 기업(B2B) 전용 탭 ──────────────────────────────────────── */
+.corp-head .corp-kicker{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#a7f3e6;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px}
+.cm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cm-actions .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.cm-block{margin-top:18px}
+.cm-block.panel{padding:16px 18px}
+.cm-h{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.cm-sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:960px}
+.cm-label{font-size:11px;font-weight:800;letter-spacing:.05em;color:#6b7a93;text-transform:uppercase;margin:0 0 6px}
+.cm-note{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted);line-height:1.55}
+.cm-win-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cm-win{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;gap:7px}
+.cm-win:nth-child(1){border-color:#bfe9df}
+.cm-win:nth-child(3){border-color:#f0d9a8}
+.cm-win-top{display:flex;gap:9px;align-items:flex-start}
+.cm-win-no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:9px;background:var(--navy);color:#fff;font-size:12px;font-weight:900}
+.cm-win-kick{font-size:10px;font-weight:800;letter-spacing:.05em;color:#7a88a0}
+.cm-win h4{margin:1px 0 0;font-size:15px;letter-spacing:-.02em;line-height:1.35}
+.cm-win p{margin:0;font-size:12.6px;color:var(--muted);line-height:1.55}
+.cm-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cm-chips span{font-size:10.8px;font-weight:800;color:#2b3a57;background:#eef2f9;border:1px solid #dde4f0;border-radius:999px;padding:2px 8px;max-width:100%;overflow-wrap:anywhere}
+.route-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;max-width:100%;line-height:1.4;text-align:left}
+.route-badge.auto{color:#06705f;background:#e6f7f3;border:1px solid #bfe9df}
+.route-badge.human{color:#8a5a00;background:#fff7e6;border:1px solid #f2c14e}
+.route-badge.approval{color:#eaf0fb;background:#0f1e40;border:1px solid #0f1e40}
+.cm-kb-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+.cm-kb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cm-kb-src{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}
+.cm-kb-src:first-child{border-color:#bfe9df;background:#f4fbf9}
+.cm-kb-src b{font-size:13px;display:block;line-height:1.4}
+.cm-kb-src .d{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.cm-kb-src .w{grid-column:1 / -1;font-size:11.8px;color:#43536f;line-height:1.55}
+.cm-st{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;justify-self:end}
+.cm-st.ok{color:#06705f;background:#e6f7f3;border:1px solid #bfe9df}
+.cm-st.wait{color:#8a5a00;background:#fff7e6;border:1px solid #f2c14e}
+.cm-cite{border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:11px 12px;font-size:12.5px;line-height:1.6;color:#2b3a57}
+.cm-cite .cq{font-weight:800;color:#0f1e40;margin-bottom:5px}
+.cm-cite .ca{border-left:3px solid var(--accent);padding-left:9px;margin:5px 0 8px}
+.cm-cite .src-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.cm-cite .src-chip{font-size:10.5px;font-weight:800;color:#0b6b5d;background:#e6f7f2;border:1px solid #bfe9df;border-radius:999px;padding:2px 8px}
+.cm-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cm-lane{border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:12px 13px;min-width:0;transition:box-shadow .15s}
+.cm-lane h4{margin:0;font-size:13.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cm-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.cm-lane p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.cm-lane ul{margin:6px 0 0;padding-left:16px;font-size:12px;line-height:1.65;color:#33415c}
+.cm-lane.ai{border-color:#bfe9df;background:#f4fbf9}.cm-lane.ai .cm-dot{background:#0e9f8a}
+.cm-lane.human{border-color:#f2c14e;background:#fffdf5}.cm-lane.human .cm-dot{background:#d79a12}
+.cm-lane.approve{border-color:#0f1e40;background:#0f1e40;color:#eaf0fb}.cm-lane.approve h4{color:#fff}.cm-lane.approve p,.cm-lane.approve li{color:#c6d2e8}.cm-lane.approve .cm-dot{background:#5eead4}
+.cm-lane.is-hot{box-shadow:0 0 0 2px rgba(14,159,138,.5),0 8px 20px rgba(15,30,64,.10)}
+.cm-lane.approve.is-hot{box-shadow:0 0 0 2px #5eead4}
+.cm-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed #e3e9f4;font-size:12.5px}
+.cm-row:last-child{border-bottom:0}
+.cm-row .q{font-weight:700;color:#22304c}
+.cm-row .r{color:#43536f}
+.cm-row .route-badge{justify-self:end}
+.cm-demo-btns{display:flex;flex-wrap:wrap;gap:6px}
+.cm-demo-btns button{border:1px solid var(--line);background:#fff;color:#22304c;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;text-align:left}
+.cm-demo-btns button[aria-pressed="true"]{background:#0f1e40;color:#fff;border-color:#0f1e40}
+.cm-demo-out{margin-top:8px;border:1px dashed var(--line);background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.cm-demo-out .dd{font-weight:800;color:#0f1e40}
+.cm-desk{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.cm-desk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:10px 13px;font-size:12.5px}
+.cm-desk-top b{font-size:13px}
+.cm-demo-tag{font-size:10.5px;font-weight:800;color:#0b6b5d;background:#d9f7ef;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.cm-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);background:#fff}
+.cm-tab{border:1px solid var(--line);background:var(--surface2);color:#22304c;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.cm-tab[aria-selected="true"]{background:#0f1e40;color:#fff;border-color:#0f1e40}
+.cm-dash{padding:12px 13px}
+.cm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.cm-kpi{border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:10px 11px;min-width:0}
+.cm-kpi .l{font-size:11px;font-weight:800;color:#6b7a93;display:block}
+.cm-kpi b{font-size:22px;letter-spacing:-.03em;line-height:1.2;color:#0f1e40;display:block}
+.cm-kpi .h{font-size:10.8px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere;display:block}
+.cm-kpi code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;overflow-wrap:anywhere;color:#0f1e40}
+.cm-dash-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;margin-top:10px}
+.cm-panel{border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:11px 12px;min-width:0}
+.cm-recent{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 9px;margin-top:6px;font-size:12px;line-height:1.45;color:#2b3a57}
+.cm-p{font-size:12.3px;line-height:1.6;color:#33415c;margin:0}
+.cm-sec{font-size:11.8px;font-weight:700;color:#06705f;background:#e6f7f3;border:1px solid #bfe9df;border-radius:8px;padding:5px 9px;margin-top:5px}
+.cm-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.35fr)}
+.cm-inbox{padding:11px 12px;border-right:1px solid var(--line);background:#fbfcff;min-width:0}
+.cm-detail{padding:11px 13px;min-width:0}
+.cm-tk{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;margin-top:7px;font-size:12.5px;color:var(--ink)}
+.cm-tk[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px rgba(14,159,138,.18)}
+.cm-tk .id{font-size:10.5px;font-weight:800;color:var(--muted)}
+.cm-tk b{display:block;font-size:12.8px;margin:2px 0 5px;line-height:1.45}
+.cm-tk .st{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 8px}
+.st-auto{color:#06705f;background:#e6f7f3;border:1px solid #bfe9df}
+.st-human{color:#8a5a00;background:#fff7e6;border:1px solid #f2c14e}
+.st-approval{color:#fff;background:#0f1e40}
+.st-draft{color:#4c3b8f;background:#eeebfa;border:1px solid #cfc6f0}
+.cm-tk-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.cm-tk-h .id{font-weight:800;color:var(--muted)}
+.cm-tk-h .cat{font-size:11px;font-weight:800;color:#4c3b8f;background:var(--violet-soft);border-radius:999px;padding:1px 8px}
+.cm-q{font-size:13.2px;font-weight:800;line-height:1.45;margin:0 0 8px}
+.cm-draft{border:1px solid #bfe9df;background:#f4fbf9;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.6;color:#1d3b36}
+.cm-draft .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#06705f;margin-bottom:3px}
+.cm-src{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cm-src span{font-size:10.5px;font-weight:800;color:#0b6b5d;background:#e6f7f2;border:1px solid #bfe9df;border-radius:999px;padding:2px 8px}
+.cm-meta{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:12px;color:#43536f}
+.cm-step{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.cm-step span{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2f9;color:#5a6883;border:1px solid #dde4f0}
+.cm-step span.on{background:#0f1e40;color:#fff;border-color:#0f1e40}
+.cm-appr{padding:12px 13px}
+.cm-appr-card{border:1px solid #f2c14e;background:#fffdf5;border-radius:12px;padding:11px 12px;margin-top:6px}
+.cm-sel{min-height:36px;border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:#fff;color:var(--ink);font-size:12.5px;max-width:100%}
+.cm-appr-btns{margin-top:9px}
+.cm-appr-btns button.cs-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cm-result{margin-top:9px;border:1px solid #bfe9df;background:#f4fbf9;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;line-height:1.55;color:#0d4a41}
+.cm-hist{border-top:1px dashed #dfe6f1;padding:6px 0;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cm-widget{padding:12px 13px}
+.cm-code{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;padding:8px 9px;margin-top:5px}
+.cm-code code{flex:1 1 240px;min-width:0;display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.5;background:#0f1e40;color:#a7f3e6;border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:pre}
+.cm-flow{margin-top:12px;border:1px solid #bfe9df;border-radius:14px;background:linear-gradient(180deg,#f1fbf9,#fbfdff);padding:12px 13px}
+.cm-flow-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cm-flow-steps li{display:flex;gap:8px;min-width:0}
+.cm-flow-steps .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:900}
+.cm-flow-steps strong{font-size:12.5px;display:block;line-height:1.4}
+.cm-flow-steps p{font-size:11.3px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+.cm-flow-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+.cm-flow-cta .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.cm-flow-cta span{font-size:11.5px;color:#4a5876;flex:1 1 200px}
+.cm-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.cm-form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted);min-width:0}
+.cm-form input{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink);min-width:0;width:100%}
+.cm-form .btn{min-height:40px;white-space:nowrap}
+@media (max-width:1020px){.cm-win-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-form{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-form .btn{grid-column:1 / -1}}
+@media (max-width:820px){.cm-kb-grid,.cm-lanes,.cm-dash-grid,.cm-flow-steps{grid-template-columns:minmax(0,1fr)}.cm-body{grid-template-columns:minmax(0,1fr)}.cm-inbox{border-right:0;border-bottom:1px solid var(--line)}.cm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cm-win-grid{grid-template-columns:minmax(0,1fr)}.cm-form{grid-template-columns:minmax(0,1fr)}.cm-row{grid-template-columns:minmax(0,1fr);gap:3px}.cm-row .route-badge{justify-self:start}.cm-kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="has-rail">
@@ -562,11 +693,12 @@ body.rail-open{overflow:hidden}
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railhCs">고객센터</p>
       <a class="rail-a" href="#view-consult" data-rail-view="consult" aria-current="true"><b>01</b><span data-i18n="railConsult">상담 · 첫 화면</span></a>
-      <a class="rail-a" href="#view-agents" data-rail-view="agents"><b>02</b><span data-i18n="railAgents">상담 에이전트 14</span></a>
-      <a class="rail-a" href="#view-trace" data-rail-view="trace"><b>03</b><span data-i18n="railTrace">TRACE 관제</span></a>
-      <a class="rail-a" href="#view-geo" data-rail-view="geo"><b>04</b><span data-i18n="railGeo">GEO 개선 후보</span></a>
-      <a class="rail-a" href="#faq" data-rail-anchor="faq"><b>05</b><span data-i18n="railFaq">자주 묻는 질문 (13)</span></a>
-      <a class="rail-a" href="#rail-contact" data-rail-anchor="rail-contact"><b>06</b><span data-i18n="railContact">담당자 · 연락처</span></a>
+      <a class="rail-a" href="#view-corp" data-rail-view="corp"><b>02</b><span data-i18n="railCorp">기업 B2B CS</span></a>
+      <a class="rail-a" href="#view-agents" data-rail-view="agents"><b>03</b><span data-i18n="railAgents">상담 에이전트 14</span></a>
+      <a class="rail-a" href="#view-trace" data-rail-view="trace"><b>04</b><span data-i18n="railTrace">TRACE 관제</span></a>
+      <a class="rail-a" href="#view-geo" data-rail-view="geo"><b>05</b><span data-i18n="railGeo">GEO 개선 후보</span></a>
+      <a class="rail-a" href="#faq" data-rail-anchor="faq"><b>06</b><span data-i18n="railFaq">자주 묻는 질문 (13)</span></a>
+      <a class="rail-a" href="#rail-contact" data-rail-anchor="rail-contact"><b>07</b><span data-i18n="railContact">담당자 · 연락처</span></a>
     </div>
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railhPlat">AIDODO 플랫폼</p>
@@ -635,6 +767,7 @@ body.rail-open{overflow:hidden}
     <p class="service-note" data-i18n="serviceNote">상담은 실제로 접수·저장됩니다. 일반 문의는 AI 에이전트가 1차 처리하고, 예외 건은 대표 확인 후 처리 결과를 안내합니다. 가격은 각 사이트 공개 표기이며 확정 견적이 아닙니다.</p>
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button type="button" role="tab" data-view="consult" aria-selected="true"><span data-i18n="tabConsult">상담</span></button>
+      <button type="button" role="tab" data-view="corp" aria-selected="false"><span data-i18n="tabCorp">기업 B2B</span></button>
       <button type="button" role="tab" data-view="agents" aria-selected="false"><span data-i18n="tabAgents">상담 에이전트 14</span></button>
       <button type="button" role="tab" data-view="trace" aria-selected="false"><span data-i18n="tabTrace">TRACE 관제</span><span class="cnt" id="intakeCnt" hidden>0</span></button>
       <button type="button" role="tab" data-view="geo" aria-selected="false"><span data-i18n="tabGeo">GEO 개선 후보</span></button>
@@ -766,6 +899,84 @@ body.rail-open{overflow:hidden}
         <p class="muted" data-i18n="geoExampleNote">한 달간 반복된 질문을 가정한 설계 예시입니다.</p>
         <div id="geoExampleList"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 기업(B2B) 전용 탭 ─────────────────────────────────────────── -->
+  <section class="view" id="view-corp" aria-label="기업 B2B 고객센터">
+    <div class="section-head corp-head">
+      <span class="corp-kicker" id="cmKicker"></span>
+      <h2 id="cmTitle"></h2>
+      <p id="cmDesc"></p>
+      <div class="cm-actions">
+        <a class="btn primary" id="cmSampleLink" href="/sample/?type=corp" target="_blank" rel="noopener"></a>
+        <a class="btn" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer" id="cmKamfLink"></a>
+        <a class="btn" href="https://cloud.aidodo.kr/cs/" target="_blank" rel="noopener noreferrer" id="cmConsoleLink"></a>
+      </div>
+    </div>
+
+    <!-- ① B2B 4대 전용 창구 -->
+    <div class="cm-block">
+      <h3 class="cm-h" id="cmWsTitle"></h3>
+      <p class="cm-sub" id="cmWsNote"></p>
+      <div class="cm-win-grid" id="cmWins"></div>
+    </div>
+
+    <!-- ② 기업 지식베이스 (AI가 답하는 근거) -->
+    <div class="cm-block panel cm-pad">
+      <h3 class="cm-h" id="cmKbTitle"></h3>
+      <p class="cm-sub" id="cmKbSub"></p>
+      <div class="cm-kb-grid">
+        <div>
+          <div class="cm-label" id="cmKbSrcTitle"></div>
+          <ul class="cm-kb-list" id="cmKbList"></ul>
+        </div>
+        <div>
+          <div class="cm-label" id="cmKbCiteTitle"></div>
+          <div class="cm-cite" id="cmKbCite"></div>
+        </div>
+      </div>
+      <p class="cm-note" id="cmKbNote"></p>
+    </div>
+
+    <!-- ③ 담당자 라우팅 · PPR 승인선 -->
+    <div class="cm-block panel cm-pad">
+      <h3 class="cm-h" id="cmRtTitle"></h3>
+      <p class="cm-sub" id="cmRtSub"></p>
+      <div class="cm-lanes" id="cmLanes"></div>
+      <div class="cm-label" style="margin-top:12px" id="cmRtTableTitle"></div>
+      <div id="cmRtTable"></div>
+      <div class="cm-label" style="margin-top:10px" id="cmRtDemoTitle"></div>
+      <div class="cm-demo-btns" id="cmDemoBtns"></div>
+      <div class="cm-demo-out" id="cmDemoOut"></div>
+      <p class="cm-note" id="cmRtNote"></p>
+    </div>
+
+    <!-- ④ 가입 즉시 개통되는 기업 CS 콘솔 미리보기 -->
+    <div class="cm-block panel cm-pad">
+      <h3 class="cm-h" id="cmCsTitle"></h3>
+      <p class="cm-sub" id="cmCsSub"></p>
+      <div class="cm-desk">
+        <div class="cm-desk-top"><b id="cmDesk"></b><span class="cm-demo-tag" id="cmDemoTag"></span></div>
+        <div class="cm-tabs" id="cmTabs" role="tablist"></div>
+        <div id="cmBody"></div>
+      </div>
+      <div class="cm-flow" id="cmFlow"></div>
+      <p class="cm-note" id="cmCsNote"></p>
+    </div>
+
+    <!-- ⑤ 이 회사로 기업 샘플 화면 열기 -->
+    <div class="cm-block panel cm-pad">
+      <h3 class="cm-h" id="cmFormT"></h3>
+      <p class="cm-sub" id="cmFormSub"></p>
+      <div class="cm-form">
+        <label><span id="cmNameL"></span><input id="cmName" type="text" maxlength="60" autocomplete="organization"></label>
+        <label><span id="cmUrlL"></span><input id="cmUrl" type="url" maxlength="200" autocomplete="url"></label>
+        <label><span id="cmSectorL"></span><input id="cmSector" type="text" maxlength="40"></label>
+        <label><span id="cmGeoL"></span><input id="cmGeo" type="text" maxlength="40"></label>
+        <button type="button" class="btn primary" id="cmOpenBtn"></button>
+      </div>
+      <p class="cm-note" id="cmFormNote"></p>
     </div>
   </section>
 
@@ -1000,9 +1211,9 @@ var I18N = {
   names:"고도리 — 대문 응대 · 도리(Dori) — 상담·접수 · 도도(Dodo) — AI 비서 연결",
   siteLabel:"접속 프로젝트",langLabel:"언어",
   serviceNote:"상담은 실제로 접수·저장됩니다. 일반 문의는 AI 에이전트가 1차 처리하고, 예외 건은 대표 확인 후 처리 결과를 안내합니다. 가격은 각 사이트 공개 표기이며 확정 견적이 아닙니다.",
-  tabConsult:"상담",tabAgents:"상담 에이전트 14",tabTrace:"TRACE 관제",tabGeo:"GEO 개선 후보",
+  tabConsult:"상담",tabCorp:"기업 B2B",tabAgents:"상담 에이전트 14",tabTrace:"TRACE 관제",tabGeo:"GEO 개선 후보",
   railhCs:"고객센터",railhPlat:"AIDODO 플랫폼",railhLink:"연결 · 계정",
-  railConsult:"상담 · 첫 화면",railAgents:"상담 에이전트 14",railTrace:"TRACE 관제",railGeo:"GEO 개선 후보",railFaq:"자주 묻는 질문 (13)",railContact:"담당자 · 연락처",
+  railConsult:"상담 · 첫 화면",railCorp:"기업 B2B CS",railAgents:"상담 에이전트 14",railTrace:"TRACE 관제",railGeo:"GEO 개선 후보",railFaq:"자주 묻는 질문 (13)",railContact:"담당자 · 연락처",
   railTrade:"거래·매출",railOps:"AI 운영·BPO",railPlaces:"매장·검색·기록",
   railHub:"대표 허브 · aidodo.kr",railSso:"통합 회원 (SSO)",railAdmin:"관리자 · 예외 승인",railHead:"송채원 본부장 AI 명함",
   railCta:"상담 접수하기",railCtaSub:"접수번호 발급 · 5개국어",
@@ -1045,9 +1256,9 @@ var I18N = {
   names:"GoDori — front desk · Dori — conversation and intake · Dodo — AI assistant connection",
   siteLabel:"Entry project",langLabel:"Language",
   serviceNote:"Consultations are really submitted and stored. Routine enquiries are handled by AI agents first; exceptions are reviewed by the owner. Prices follow each site's public listing and are not final quotes.",
-  tabConsult:"Consult",tabAgents:"14 Agents",tabTrace:"TRACE Console",tabGeo:"GEO Candidates",
+  tabConsult:"Consult",tabCorp:"B2B",tabAgents:"14 Agents",tabTrace:"TRACE Console",tabGeo:"GEO Candidates",
   railhCs:"Customer centre",railhPlat:"AIDODO platforms",railhLink:"Contact & account",
-  railConsult:"Consult · Start",railAgents:"14 agents",railTrace:"TRACE console",railGeo:"GEO candidates",railFaq:"FAQ (13)",railContact:"Desk contact",
+  railConsult:"Consult · Start",railCorp:"B2B CS",railAgents:"14 agents",railTrace:"TRACE console",railGeo:"GEO candidates",railFaq:"FAQ (13)",railContact:"Desk contact",
   railTrade:"Trade & revenue",railOps:"AI ops & BPO",railPlaces:"Places · search · records",
   railHub:"Main hub · aidodo.kr",railSso:"Account (SSO)",railAdmin:"Admin · exception approval",railHead:"Chaewon Song — AI card",
   railCta:"Request consultation",railCtaSub:"Receipt number · 5 languages",
@@ -1090,9 +1301,9 @@ var I18N = {
   names:"ゴドリ — 受付 · ドリ(Dori) — 相談・受付 · ドド(Dodo) — AI接続窓口",
   siteLabel:"接続プロジェクト",langLabel:"言語",
   serviceNote:"相談は実際に受け付け・保存されます。通常の問い合わせはAIエージェントが一次対応し、例外は代表の確認後に結果をご案内します。価格は各サイトの公開表示であり、確定見積ではありません。",
-  tabConsult:"相談",tabAgents:"相談エージェント14",tabTrace:"TRACE 管理",tabGeo:"GEO 改善候補",
+  tabConsult:"相談",tabCorp:"企業B2B",tabAgents:"相談エージェント14",tabTrace:"TRACE 管理",tabGeo:"GEO 改善候補",
   railhCs:"顧客センター",railhPlat:"AIDODO プラットフォーム",railhLink:"連携・アカウント",
-  railConsult:"相談・最初の画面",railAgents:"相談エージェント14",railTrace:"TRACE 管理",railGeo:"GEO 改善候補",railFaq:"よくある質問 (13)",railContact:"担当者・連絡先",
+  railConsult:"相談・最初の画面",railCorp:"企業B2B CS",railAgents:"相談エージェント14",railTrace:"TRACE 管理",railGeo:"GEO 改善候補",railFaq:"よくある質問 (13)",railContact:"担当者・連絡先",
   railTrade:"取引・売上",railOps:"AI運用・BPO",railPlaces:"店舗・検索・記録",
   railHub:"代表ハブ · aidodo.kr",railSso:"統合会員 (SSO)",railAdmin:"管理者・例外承認",railHead:"Song Chaewon 本部長 AI 名刺",
   railCta:"相談を受け付ける",railCtaSub:"受付番号発行・5言語",
@@ -1135,9 +1346,9 @@ var I18N = {
   names:"GoDori — tiếp đón · Dori — tư vấn & tiếp nhận · Dodo — cổng kết nối AI",
   siteLabel:"Dự án truy cập",langLabel:"Ngôn ngữ",
   serviceNote:"Yêu cầu được ghi nhận và lưu thật. Câu hỏi thông thường do AI xử lý trước; trường hợp ngoại lệ được đại diện xem xét. Giá theo công bố trên từng trang, không phải báo giá cuối cùng.",
-  tabConsult:"Tư vấn",tabAgents:"14 đại lý AI",tabTrace:"Bảng TRACE",tabGeo:"Ứng viên GEO",
+  tabConsult:"Tư vấn",tabCorp:"Doanh nghiệp B2B",tabAgents:"14 đại lý AI",tabTrace:"Bảng TRACE",tabGeo:"Ứng viên GEO",
   railhCs:"Trung tâm khách hàng",railhPlat:"Nền tảng AIDODO",railhLink:"Kết nối & tài khoản",
-  railConsult:"Tư vấn · Màn hình đầu",railAgents:"14 đại lý AI",railTrace:"Bảng TRACE",railGeo:"Ứng viên GEO",railFaq:"Câu hỏi thường gặp (13)",railContact:"Liên hệ phụ trách",
+  railConsult:"Tư vấn · Màn hình đầu",railCorp:"CS B2B doanh nghiệp",railAgents:"14 đại lý AI",railTrace:"Bảng TRACE",railGeo:"Ứng viên GEO",railFaq:"Câu hỏi thường gặp (13)",railContact:"Liên hệ phụ trách",
   railTrade:"Giao dịch & doanh thu",railOps:"Vận hành AI & BPO",railPlaces:"Cửa hàng · tìm kiếm · ghi chép",
   railHub:"Trang chủ · aidodo.kr",railSso:"Tài khoản hợp nhất (SSO)",railAdmin:"Quản trị · phê duyệt ngoại lệ",railHead:"Danh thiếp AI Trưởng bộ phận Song Chaewon",
   railCta:"Gửi yêu cầu tư vấn",railCtaSub:"Mã tiếp nhận · 5 ngôn ngữ",
@@ -1180,9 +1391,9 @@ var I18N = {
   names:"高多莉(GoDori) — 门口接待 · 多莉(Dori) — 咨询受理 · 多多(Dodo) — AI 连接窗口",
   siteLabel:"进入项目",langLabel:"语言",
   serviceNote:"咨询会被真实受理并保存。常规问题由 AI 专员先行处理，例外事项经代表确认后告知结果。价格按各站点公开标价，并非最终报价。",
-  tabConsult:"咨询",tabAgents:"14 位专员",tabTrace:"TRACE 监管",tabGeo:"GEO 改进候选",
+  tabConsult:"咨询",tabCorp:"企业 B2B",tabAgents:"14 位专员",tabTrace:"TRACE 监管",tabGeo:"GEO 改进候选",
   railhCs:"客户中心",railhPlat:"AIDODO 平台",railhLink:"联系与账户",
-  railConsult:"咨询 · 首页",railAgents:"14 位专员",railTrace:"TRACE 监管",railGeo:"GEO 改进候选",railFaq:"常见问题 (13)",railContact:"负责人 · 联系方式",
+  railConsult:"咨询 · 首页",railCorp:"企业 B2B CS",railAgents:"14 位专员",railTrace:"TRACE 监管",railGeo:"GEO 改进候选",railFaq:"常见问题 (13)",railContact:"负责人 · 联系方式",
   railTrade:"交易与营收",railOps:"AI 运营与 BPO",railPlaces:"门店 · 搜索 · 记录",
   railHub:"主站 · aidodo.kr",railSso:"统一账户 (SSO)",railAdmin:"管理员 · 例外审批",railHead:"Song Chaewon 本部长 AI 名片",
   railCta:"提交咨询",railCtaSub:"受理编号 · 五种语言",
@@ -1229,6 +1440,764 @@ function t(key, vars){
   return s;
 }
 function L(obj){ if(!obj) return ""; return obj[state.lang] || obj.en || obj.ko || ""; }
+
+  /* ── cs.aidodo.kr 기업(B2B) 전용 탭 데이터 ────────────────────── */
+  var CORP_MAIN = {
+    ko: {
+      kicker:"B2B · 중소기업 전용", title:"중소기업(B2B) 전용 AI 고객센터",
+      desc:"KAMF에 가입한 중소기업이 cloud.aidodo.kr/cs와 같은 깊이의 CS 콘솔을 그대로 씁니다 — B2B 4대 전용 창구, 기업 지식베이스, 담당자 라우팅·PPR 승인선, 가입 즉시 열리는 CS 콘솔·홈페이지 위젯까지.",
+      openSample:"기업 샘플 화면 열기 →", openKamf:"kamf.aidodo.kr 로그인·동의하고 개통", openConsole:"cloud.aidodo.kr/cs CS 콘솔 보기 ↗",
+      wsTitle:"B2B 4대 전용 창구", wsNote:"제품·기술 사양 · 견적·MOQ·납기 · A/S·유지보수 · 거래·파트너십 — 기업 구매 담당자가 묻는 4개 창구로만 응대합니다.",
+      ws:[
+        {id:"spec", num:"01", kick:"SPEC & TECH", name:"제품·기술 사양", desc:"카탈로그·도면·시험성적서 근거로 치수·재질·허용공차·인증을 즉시 안내", scope:["치수·재질·허용공차","KS·ISO·KC 인증","도면·시험성적서"], route:"AI 24시간 즉시 응답", cls:"auto"},
+        {id:"quote", num:"02", kick:"QUOTE · MOQ · LEAD TIME", name:"견적·MOQ·납기", desc:"수량 구간별 표준 단가·MOQ·리드타임·샘플 조건과 견적서 초안", scope:["수량별 단가","MOQ·리드타임","FOB/EXW·샘플"], route:"단가 조정·특별 할인 → 영업 담당자 승인선", cls:"human"},
+        {id:"as", num:"03", kick:"AFTER-SALES · MAINTENANCE", name:"A/S·유지보수", desc:"보증기간·RMA·예비품·정기점검·SLA 안내, A/S 접수번호 즉시 발급", scope:["보증·RMA","방문 A/S·예비품","SLA·정기점검"], route:"긴급 클레임 → CS 담당자", cls:"human"},
+        {id:"partner", num:"04", kick:"PARTNERSHIP · CONTRACT", name:"거래·파트너십", desc:"대리점·총판 계약, 공급사 등록·NDA, 공공 입찰·납품 실적", scope:["대리점 계약","벤더 등록·NDA","공공 입찰 실적"], route:"계약·법률 → 영업 본부장 → 대표 승인선", cls:"approval"}
+      ],
+      kbTitle:"기업 지식베이스 — AI가 답하는 근거", kbSub:"홈페이지·제품 카탈로그(PDF)·인증 내역·공공·거래 이력을 읽고 모든 답변에 출처를 붙입니다",
+      kbSrcTitle:"지식 소스", kbCiteTitle:"답변 → 근거 추적 예시", kbCiteQ:"“납기와 인증은 어떻게 되나요?”",
+      kbCiteA:"“표준 납기는 영업일 기준이며, KS·ISO 인증서 원본 링크를 함께 안내합니다.”",
+      kbCiteFrom:["제품 카탈로그 · 납기표","인증서 PDF","홈페이지 제품 페이지"],
+      kbStatusRead:"읽음 · 자동 수집", kbStatusWait:"연결 대기",
+      kbSources:[
+        {t:"기업 홈페이지", d:"홈페이지 URL", w:"회사 소개·제품·연락처 = 답변의 기본 근거"},
+        {t:"제품 카탈로그 (PDF)", d:"카탈로그 PDF 1개", w:"스펙·도면·납기표 추출 → 제품·납기 응답 근거"},
+        {t:"인증 내역", d:"KS · ISO 9001 · ISO 14001 · KC", w:"공개 자료·인증서 원본 대조 → 인증 응답 근거"},
+        {t:"공공·거래 이력", d:"조달 납품·거래 실적", w:"나라장터·공급 실적 → 벤더 등록·입찰 응답 근거"},
+        {t:"상담 스크립트·FAQ", d:"기존 응대 매뉴얼 1파일", w:"보증 정책·응대 기준 → A/S 응답 근거"}
+      ],
+      kbNote:"표시된 근거는 예시입니다. 가입 후 홈페이지·카탈로그·인증서·거래 이력을 연결하면 실제 출처와 페이지가 답변에 붙습니다. 근거가 없는 내용은 AI가 지어내지 않고 담당자 확인으로 넘깁니다.",
+      rtTitle:"담당자 라우팅 · PPR 승인선", rtSub:"일반 제품·납기·인증 문의는 AI가 24시간 즉시 응답하고, 단가 조정·특별 할인·계약/법률·긴급 클레임만 담당자 승인선으로 자동 이관됩니다",
+      rtLanes:[
+        {cls:"ai", h:"AI 24시간 즉시 응답", p:"사람 없이 바로 처리", items:["제품·기술 사양","인증서·시험성적서","표준 견적 초안·MOQ·납기","A/S 접수·RMA 번호 발급"]},
+        {cls:"human", h:"담당자 이관", p:"사람 확인이 필요한 문의", items:["영업 담당자 — 단가 조정·특별 할인","기술 담당자 — 커스텀 설계·비표준 검토","CS 담당자 — 긴급 클레임·방문 A/S","영업 본부장 — 계약·파트너십"]},
+        {cls:"approve", h:"PPR 승인선", p:"최종 승인·기록", items:["대표 최종 승인 — 계약 체결·법률 검토","예외 견적·환불·보상","모든 이관·승인 PPR 기록 · TRACE 감사"]}
+      ],
+      rtTableTitle:"문의 유형별 라우팅 규칙",
+      rtRows:[
+        {q:"제품 스펙·인증서 문의", r:"AI 24시간 즉시 응답", bl:"자동 종결", b:"auto"},
+        {q:"표준 단가·MOQ·납기", r:"AI 견적 초안 작성", bl:"자동 처리", b:"auto"},
+        {q:"단가 조정·특별 할인", r:"영업 담당자 → 승인선", bl:"담당자 이관", b:"human"},
+        {q:"커스텀 스펙·비표준 사양", r:"기술 담당자 → 승인선", bl:"담당자 이관", b:"human"},
+        {q:"A/S 접수·RMA", r:"AI 접수 → CS 담당자 처리", bl:"접수 자동", b:"auto"},
+        {q:"긴급 클레임·라인 중단", r:"CS 팀장 즉시 이관 → PPR 승인", bl:"승인선", b:"approval"},
+        {q:"계약·법률·NDA·파트너십", r:"영업 본부장 → 대표 최종 승인", bl:"승인선", b:"approval"}
+      ],
+      rtDemoTitle:"이 문의는 어디로 가나요? — 눌러서 경로 확인",
+      rtDemo:[
+        {q:"ISO 인증서 사본 요청", lane:1, out:"AI 24시간 즉시 응답 · 인증서 PDF 링크 자동 발송", bl:"자동 처리", b:"auto"},
+        {q:"단가 10% 할인 요청", lane:2, out:"영업 담당자 승인선 → PPR 승인 요청 기록", bl:"담당자 이관", b:"human"},
+        {q:"라인 중단 긴급 클레임", lane:3, out:"CS 팀장 즉시 이관 → 대표 최종 승인선 · PPR 기록", bl:"대표 승인선", b:"approval"},
+        {q:"지역 대리점 계약 제안", lane:3, out:"영업 본부장 검토 → 대표 최종 승인선 · NDA 체결", bl:"대표 승인선", b:"approval"}
+      ],
+      rtNote:"PPR(업무 맥락) · TRACE — 모든 문의·이관·승인은 PPR에 남아 담당자가 바뀌어도 맥락이 이어지고, TRACE로 감사·재현합니다. 자기 승인은 서버가 거부합니다.",
+      csTitle:"가입 즉시 개통되는 기업 CS 콘솔 미리보기", csSub:"대시보드 · 상담 인박스·티켓 · PPR 예외 승인(승인/반려/승인 없이 이관만) · 홈페이지 위젯 설치 — cloud.aidodo.kr/cs 와 같은 콘솔이 회사 전용 테넌트로 열립니다",
+      csDesk:"AIDODO 기업 CS 데스크 · 테넌트 미리보기", csDemoTag:"미리보기 · 시연 데이터",
+      csTabs:[{id:"dash",l:"고객센터 대시보드"},{id:"inbox",l:"접수·상담 처리"},{id:"approvals",l:"예외 승인(PPR)"},{id:"widget",l:"홈페이지 위젯·설치"}],
+      dash:{kpis:[{l:"상담 접수",v:"12",h:"최근 30일 · 답변 있는 건 9건"},{l:"자동 안내율",v:"75%",h:"AI 즉시 응답 9 / 접수 12"},{l:"첫 응답 평균",v:"1.2분",h:"SLA 30분 · 초과 0건"},{l:"승인 대기",v:"1",h:"환불·계약·예외 견적만 대표 승인선"}],
+        recentT:"최근 접수", recent:["B2B-2041 · 치수 허용공차·인증서 요청 · AI 즉시 응답 완료","B2B-2042 · 월 500개 단가 조정 요청 · 승인 대기","B2B-2043 · 납품 후 불량 3건 A/S 접수 · CS 검토 중"],
+        pprT:"승인 대기", pprD:"환불·해지·민원·계약·갱신·미해결·예외 견적·할인만 대표 승인선으로 올라갑니다. 지금 1건이 대기 중입니다.",
+        secT:"보안·격리", sec:["PASS  개인정보 마스킹 3지점(저장·응답·외부전송)","PASS  테넌트 격리(멀티테넌트)","PASS  도메인 접근 스코프(domain:cs)"]},
+      inbox:{listT:"문의 인박스", draftT:"AI 답변 초안", srcT:"근거 자료", routeT:"처리 경로", stepT:"처리 상태",
+        steps:["접수","AI 1차 응답","담당자 이관","승인선 확인","완료"],
+        tickets:[
+          {id:"B2B-2041", q:"치수 허용공차와 KS·ISO 인증서 요청", cat:"제품·기술 사양", st:"st-auto", stl:"AI 즉시 응답 완료", step:1,
+           draft:"공개 카탈로그·시험성적서 기준으로 허용공차와 재질을 안내드립니다. KS·ISO 9001·ISO 14001 인증서 원본 링크와 2D(DXF)·3D(STEP) 도면 다운로드 링크를 함께 보내드렸습니다.",
+           src:["제품 카탈로그","인증서 PDF"], route:"AI 24시간 즉시 응답", rb:"auto", rbl:"자동 종결"},
+          {id:"B2B-2042", q:"월 500개 단가 조정·특별 할인 요청", cat:"예외 견적·할인", st:"st-approval", stl:"승인 대기", step:2,
+           draft:"표준 단가표 기준 500개 구간 견적 초안을 만들었습니다. 요청하신 단가 조정은 AI가 확정하지 않고 영업 담당자 승인선으로 올렸습니다.",
+           src:["공개 단가표","견적서 초안"], route:"영업 담당자 → PPR 승인선", rb:"approval", rbl:"대표 승인선"},
+          {id:"B2B-2043", q:"납품 후 불량 3건 A/S 접수", cat:"A/S·유지보수", st:"st-draft", stl:"AI 답변 초안 · CS 검토 중", step:2,
+           draft:"A/S 접수번호를 발급했습니다. 구매일·제품번호·증상 사진을 남겨 주시면 보증 범위를 확인해 RMA·교환·방문 서비스 일정을 안내합니다.",
+           src:["보증 정책","RMA 절차서"], route:"AI 접수 → CS 담당자 처리", rb:"human", rbl:"CS 담당자"},
+          {id:"B2B-2044", q:"지역 대리점 계약·NDA 제안", cat:"계약·갱신", st:"st-human", stl:"담당자 이관 · 승인선 대기", step:3,
+           draft:"지역·품목·예상 물량을 확인했습니다. NDA와 표준 계약서 초안을 안내하고, 계약·법률 검토는 영업 본부장을 거쳐 대표 최종 승인선으로 올렸습니다.",
+           src:["파트너십 안내서","표준 계약서"], route:"영업 본부장 → 대표 최종 승인", rb:"approval", rbl:"대표 승인선"}
+        ]},
+      approvals:{t:"예외 승인(PPR) — 승인 대기",
+        sub:"환불·해지·민원·계약·갱신·미해결·예외 견적·할인만 대표 승인선으로 올라갑니다. 일반 문의는 AI가 처리하며 여기 올라오지 않습니다.",
+        item:{id:"PPR-2042", type:"예외 견적·할인", title:"월 500개 단가 조정 요청 — 영업 담당자 조정안",
+          body:"AI가 표준 견적 초안을 만들었고, 담당자가 조정안을 올렸습니다. 승인하면 견적서가 확정되고, 반려하면 사유가 담당자에게 전달됩니다. '승인 없이 이관만'은 승인선 없이 담당자에게 대화를 넘기고 이관 기록만 남깁니다."},
+        typeL:"승인 유형", types:["환불","해지","민원","계약·갱신","미해결(담당 확인)","예외 견적·할인"],
+        btns:[{id:"approve",l:"승인",cls:"primary"},{id:"reject",l:"반려",cls:""},{id:"handoff",l:"승인 없이 이관만",cls:""}],
+        result:{approve:"승인했습니다 — 견적서 확정 · 감사로그·TRACE·KR-OFFICE 회신에 동시에 남았습니다(시범).",reject:"반려했습니다 — 사유가 담당자에게 전달되고 감사로그·TRACE에 남았습니다(시범).",handoff:"승인 없이 담당자에게만 이관했습니다 — 대화에 이관 기록이 남고 승인 대기는 닫혔습니다(시범)."},
+        historyT:"승인 이력(승인+반려)", historyEmpty:"아직 승인·반려로 결정된 요청이 없습니다.",
+        rule:"자기 승인은 서버가 거부합니다. 결정은 감사로그·TRACE·KR-OFFICE 회신에 동시에 남습니다."},
+      widget:{t:"홈페이지 위젯 · 설치", sub:"아래 코드 한 줄을 기존 홈페이지에 붙이면 바로 상담창이 열립니다. 테넌트 slug·언어를 바꿔 설치 코드를 만들 수 있습니다.",
+        tenantL:"테넌트 slug", prodL:"제품", langL:"언어", snippetL:"설치 코드",
+        copyL:"복사", copiedL:"복사했습니다", copyFailL:"복사하지 못했습니다 — 직접 선택해 주세요",
+        linkT:"전용 링크 · 주소", link:"cs.aidodo.kr/s/{slug}",
+        note:"위젯은 공개 상담 경로라 별도 키 없이 동작합니다. 상담 내용은 회사 전용 테넌트 원장에만 저장되고 다른 테넌트와 격리됩니다."},
+      flow:{t:"가입 즉시 개통 — 회사 전용 테넌트 열기",
+        steps:[{n:"1",h:"kamf.aidodo.kr 로그인·동의",d:"회사 대표·담당자 계정으로 로그인해 동의하면 바로 개통됩니다."},
+          {n:"2",h:"회사 전용 테넌트 발급",d:"회사명·도메인 기준 slug와 회사 전용 원장이 자동으로 열립니다."},
+          {n:"3",h:"CS 콘솔·위젯 사용 시작",d:"대시보드·인박스·PPR 예외 승인·홈페이지 위젯 설치까지 즉시 사용합니다."}],
+        note:"콘솔 주소: cloud.aidodo.kr/cs/?tenant={slug} · 로그인·동의 즉시 같은 계정으로 들어갑니다."},
+      csNote:"표시된 수치는 시연용 예시입니다. kamf.aidodo.kr에 로그인해 동의한 중소기업은 위 콘솔이 회사 전용 테넌트로 실제 열려 티켓·예외 승인·위젯을 직접 씁니다.",
+      form:{t:"이 회사로 기업 샘플 화면 열기", sub:"회사명·홈페이지 주소를 넣으면 기업 전용 샘플(type=corp)이 같은 구성으로 바로 열립니다.",
+        nameL:"회사명", urlL:"홈페이지 URL", sectorL:"업종", geoL:"지역", btn:"기업 샘플 열기 →",
+        note:"샘플은 공개 홈페이지 기준으로 자동 구성한 시범 화면이며, 동의 전에는 대외 비공개입니다.",
+        defName:"베스트에프에이(주)", defUrl:"http://www.bestfa.co.kr", defSector:"제조·정밀가공", defGeo:"창원"}
+    },
+    en: {
+      kicker:"B2B · for SMEs", title:"AI customer centre for SMEs (B2B)",
+      desc:"SMEs signed up to KAMF get the same depth of CS console as cloud.aidodo.kr/cs — four dedicated B2B windows, company knowledge base, manager routing & PPR approval line, and a CS console and website widget that open the moment you sign up.",
+      openSample:"Open the B2B sample →", openKamf:"Sign in & consent at kamf.aidodo.kr", openConsole:"View cloud.aidodo.kr/cs console ↗",
+      wsTitle:"Four dedicated B2B windows", wsNote:"Product & technical specs · Quote·MOQ·lead time · A/S & maintenance · Deal & partnership — corporate buyers are served only through these four windows.",
+      ws:[
+        {id:"spec", num:"01", kick:"SPEC & TECH", name:"Product & technical specs", desc:"Dimensions, material, tolerance and certification answered instantly from the catalogue, drawings and test reports", scope:["Dimensions·material·tolerance","KS·ISO·KC certificates","Drawings·test reports"], route:"AI answers 24/7 instantly", cls:"auto"},
+        {id:"quote", num:"02", kick:"QUOTE · MOQ · LEAD TIME", name:"Quote · MOQ · lead time", desc:"Standard tiered pricing, MOQ, lead time, sample terms and a quote draft", scope:["Quantity-tier pricing","MOQ·lead time","FOB/EXW·samples"], route:"Price adjustment·special discount → sales manager approval line", cls:"human"},
+        {id:"as", num:"03", kick:"AFTER-SALES · MAINTENANCE", name:"A/S · maintenance", desc:"Warranty, RMA, spare parts, scheduled inspection and SLA — an A/S number issued instantly", scope:["Warranty·RMA","On-site A/S·spare parts","SLA·inspection"], route:"Urgent claims → CS manager", cls:"human"},
+        {id:"partner", num:"04", kick:"PARTNERSHIP · CONTRACT", name:"Deal & partnership", desc:"Distributor agreements, vendor registration·NDA, public bids and delivery history", scope:["Distributor contracts","Vendor registration·NDA","Public bid history"], route:"Contract·legal → head of sales → CEO approval line", cls:"approval"}
+      ],
+      kbTitle:"Company knowledge base — the grounds AI answers from", kbSub:"Reads your website, product catalogue (PDF), certifications and public/trade history and puts a source on every answer",
+      kbSrcTitle:"Knowledge sources", kbCiteTitle:"Answer → source trace example", kbCiteQ:"“What is the lead time and certification?”",
+      kbCiteA:"“Standard lead time is in business days, and the original KS·ISO certificate link is provided.”",
+      kbCiteFrom:["Product catalogue · lead-time table","Certificate PDF","Website product page"],
+      kbStatusRead:"Read · auto-collected", kbStatusWait:"Waiting to connect",
+      kbSources:[
+        {t:"Company website", d:"Website URL", w:"Company profile, products, contact = the base source for answers"},
+        {t:"Product catalogue (PDF)", d:"One catalogue PDF", w:"Extracts specs, drawings, lead-time table → grounds product & lead-time replies"},
+        {t:"Certifications", d:"KS · ISO 9001 · ISO 14001 · KC", w:"Cross-checks public records and certificate originals → grounds certification replies"},
+        {t:"Public & trade history", d:"Procurement deliveries · trade record", w:"G2B · delivery record → grounds vendor registration & bid replies"},
+        {t:"Scripts & FAQ", d:"One existing response manual", w:"Warranty policy · response rules → grounds A/S replies"}
+      ],
+      kbNote:"Sources shown here are examples. Once you connect your website, catalogue, certificates and trade history after sign-up, real sources and page numbers appear on answers. AI does not invent answers without a source; it hands them to a manager for confirmation.",
+      rtTitle:"Manager routing · PPR approval line", rtSub:"Routine product, lead-time and certification enquiries are answered instantly by AI 24/7; only price adjustments, special discounts, contracts/legal and urgent claims are routed automatically to the manager approval line",
+      rtLanes:[
+        {cls:"ai", h:"AI instant reply 24/7", p:"Handled without a person", items:["Product & technical specs","Certificates · test reports","Standard quote draft · MOQ · lead time","A/S intake · RMA number"]},
+        {cls:"human", h:"Manager handover", p:"Enquiries needing a human check", items:["Sales manager — price adjustment · special discount","Engineering manager — custom design · non-standard review","CS manager — urgent claims · on-site A/S","Head of sales — contracts · partnerships"]},
+        {cls:"approve", h:"PPR approval line", p:"Final approval & record", items:["CEO final approval — signing · legal review","Exception quotes · refunds · compensation","Every handover & approval recorded in PPR · TRACE audit"]}
+      ],
+      rtTableTitle:"Routing rule by enquiry type",
+      rtRows:[
+        {q:"Product specs · certificate enquiry", r:"AI answers instantly 24/7", bl:"Auto-closed", b:"auto"},
+        {q:"Standard price · MOQ · lead time", r:"AI quote draft", bl:"Automated", b:"auto"},
+        {q:"Price adjustment · special discount", r:"Sales manager → approval line", bl:"Manager handover", b:"human"},
+        {q:"Custom spec · non-standard", r:"Engineering manager → approval line", bl:"Manager handover", b:"human"},
+        {q:"A/S intake · RMA", r:"AI intake → CS manager", bl:"Auto intake", b:"auto"},
+        {q:"Urgent claim · line stop", r:"CS lead immediate handover → PPR approval", bl:"Approval line", b:"approval"},
+        {q:"Contract · legal · NDA · partnership", r:"Head of sales → CEO final approval", bl:"Approval line", b:"approval"}
+      ],
+      rtDemoTitle:"Where does this enquiry go? — tap to check the route",
+      rtDemo:[
+        {q:"ISO certificate copy request", lane:1, out:"AI instant reply 24/7 · certificate PDF link sent automatically", bl:"Automated", b:"auto"},
+        {q:"10% discount request", lane:2, out:"Sales manager approval line → PPR approval request logged", bl:"Manager handover", b:"human"},
+        {q:"Line-stop urgent claim", lane:3, out:"CS lead immediate handover → CEO final approval line · PPR log", bl:"CEO approval line", b:"approval"},
+        {q:"Regional distributor agreement proposal", lane:3, out:"Head of sales review → CEO final approval line · NDA", bl:"CEO approval line", b:"approval"}
+      ],
+      rtNote:"PPR (work context) · TRACE — every enquiry, handover and approval is kept in PPR so context survives a change of manager, and can be audited and replayed in TRACE. Self-approval is refused by the server.",
+      csTitle:"Corporate CS console preview — opens the moment you sign up", csSub:"Dashboard · inbox & tickets · PPR exception approval (approve / reject / hand over without approval) · website widget install — the same console as cloud.aidodo.kr/cs opens as your company-dedicated tenant",
+      csDesk:"AIDODO corporate CS desk · tenant preview", csDemoTag:"Preview · demo data",
+      csTabs:[{id:"dash",l:"Customer centre dashboard"},{id:"inbox",l:"Intake & handling"},{id:"approvals",l:"Exception approval (PPR)"},{id:"widget",l:"Website widget · install"}],
+      dash:{kpis:[{l:"Consultations",v:"12",h:"Last 30 days · 9 answered"},{l:"Auto-answer rate",v:"75%",h:"AI instant replies 9 / intake 12"},{l:"Avg first response",v:"1.2 min",h:"SLA 30 min · 0 breaches"},{l:"Approval pending",v:"1",h:"Only refund, contract & exception quotes reach the CEO approval line"}],
+        recentT:"Recent intake", recent:["B2B-2041 · Dimensions, tolerance & certificate request · AI instant reply complete","B2B-2042 · 500-unit monthly price adjustment request · Awaiting approval","B2B-2043 · 3 defective units A/S intake · CS reviewing"],
+        pprT:"Approval pending", pprD:"Only refund, cancellation, complaint, contract·renewal, unresolved and exception quote·discount reach the CEO approval line. 1 item is pending now.",
+        secT:"Security & isolation", sec:["PASS  Personal data masked at 3 points (storage·response·external send)","PASS  Tenant isolation (multi-tenant)","PASS  Domain access scope (domain:cs)"]},
+      inbox:{listT:"Enquiry inbox", draftT:"AI reply draft", srcT:"Sources", routeT:"Route", stepT:"Status",
+        steps:["Received","AI first reply","Manager handover","Approval check","Done"],
+        tickets:[
+          {id:"B2B-2041", q:"Tolerance & KS·ISO certificate request", cat:"Product & technical specs", st:"st-auto", stl:"AI instant reply complete", step:1,
+           draft:"Based on the public catalogue and test report: tolerance and material as follows. We sent the KS·ISO 9001·ISO 14001 original certificate links together with the 2D (DXF)·3D (STEP) drawing download link.",
+           src:["Product catalogue","Certificate PDF"], route:"AI instant reply 24/7", rb:"auto", rbl:"Auto-closed"},
+          {id:"B2B-2042", q:"500-unit monthly price adjustment · special discount", cat:"Exception quote · discount", st:"st-approval", stl:"Awaiting approval", step:2,
+           draft:"A quote draft for the 500-unit tier was made from the standard price list. The requested price adjustment is not confirmed by AI and was escalated to the sales manager approval line.",
+           src:["Public price list","Quote draft"], route:"Sales manager → PPR approval line", rb:"approval", rbl:"CEO approval line"},
+          {id:"B2B-2043", q:"A/S intake for 3 defective units after delivery", cat:"A/S · maintenance", st:"st-draft", stl:"AI draft · CS reviewing", step:2,
+           draft:"An A/S case number has been issued. Leave the purchase date, serial number and symptom photos and we will check warranty coverage and schedule RMA, replacement or on-site service.",
+           src:["Warranty policy","RMA procedure"], route:"AI intake → CS manager handling", rb:"human", rbl:"CS manager"},
+          {id:"B2B-2044", q:"Regional distributor contract · NDA proposal", cat:"Contract · renewal", st:"st-human", stl:"Manager handover · awaiting approval", step:3,
+           draft:"We noted your region, products and expected volume. We guide you through an NDA and a standard contract draft; contract and legal review went through the head of sales to the CEO final approval line.",
+           src:["Partnership guide","Standard contract"], route:"Head of sales → CEO final approval", rb:"approval", rbl:"CEO approval line"}
+        ]},
+      approvals:{t:"Exception approval (PPR) — pending",
+        sub:"Only refund, cancellation, complaint, contract·renewal, unresolved and exception quote·discount reach the CEO approval line. Routine enquiries are handled by AI and never appear here.",
+        item:{id:"PPR-2042", type:"Exception quote · discount", title:"500-unit monthly price adjustment — sales manager's proposal",
+          body:"AI drafted the standard quote and the manager submitted a proposed adjustment. Approving finalises the quote; rejecting sends the reason back to the manager. 'Hand over without approval' passes the conversation to the manager without the approval line and only records the handover."},
+        typeL:"Approval type", types:["Refund","Cancellation","Complaint","Contract · renewal","Unresolved (manager check)","Exception quote · discount"],
+        btns:[{id:"approve",l:"Approve",cls:"primary"},{id:"reject",l:"Reject",cls:""},{id:"handoff",l:"Hand over without approval",cls:""}],
+        result:{approve:"Approved — the quote is finalised; recorded at once in the audit log, TRACE and the KR-OFFICE reply (trial).",reject:"Rejected — the reason was sent to the manager and recorded in the audit log and TRACE (trial).",handoff:"Handed to the manager without approval — the handover is logged in the conversation and the approval item is closed (trial)."},
+        historyT:"Approval history (approved + rejected)", historyEmpty:"No request decided by approval or rejection yet.",
+        rule:"Self-approval is refused by the server. Decisions are recorded in the audit log, TRACE and the KR-OFFICE reply at the same time."},
+      widget:{t:"Website widget · install", sub:"Paste one line of code onto your existing website and the enquiry window opens right away. Change tenant slug and language to generate the install code.",
+        tenantL:"Tenant slug", prodL:"Product", langL:"Language", snippetL:"Install code",
+        copyL:"Copy", copiedL:"Copied", copyFailL:"Copy failed — please select it manually",
+        linkT:"Dedicated link · address", link:"cs.aidodo.kr/s/{slug}",
+        note:"The widget is a public enquiry route and works without a key. Conversations are stored only in your company tenant ledger, isolated from other tenants."},
+      flow:{t:"Activated on sign-up — open your company-dedicated tenant",
+        steps:[{n:"1",h:"Sign in & consent at kamf.aidodo.kr",d:"Sign in with your company owner or manager account and consent — activated immediately."},
+          {n:"2",h:"Company-dedicated tenant issued",d:"A slug based on your company name and domain, and a dedicated ledger, open automatically."},
+          {n:"3",h:"Start using the CS console & widget",d:"Dashboard, inbox, PPR exception approval and website widget install are ready at once."}],
+        note:"Console address: cloud.aidodo.kr/cs/?tenant={slug} · you enter with the same account right after sign-in and consent."},
+      csNote:"The numbers shown are demo data. Once an SME signs in at kamf.aidodo.kr and consents, the console above actually opens as its company-dedicated tenant where it uses tickets, exception approval and the widget directly.",
+      form:{t:"Open the corporate sample for a company", sub:"Enter a company name and website URL and the corporate-only sample (type=corp) opens with the same structure.",
+        nameL:"Company name", urlL:"Website URL", sectorL:"Sector", geoL:"Region", btn:"Open corporate sample →",
+        note:"The sample is a trial screen auto-built from public website information and is not public until the company consents.",
+        defName:"베스트에프에이(주)", defUrl:"http://www.bestfa.co.kr", defSector:"제조·정밀가공", defGeo:"창원"}
+    },
+    ja: {
+      kicker:"B2B・中小企業専用", title:"中小企業（B2B）専用 AIカスタマーセンター",
+      desc:"KAMFに登録した中小企業が cloud.aidodo.kr/cs と同じ深さのCSコンソールをそのまま使えます — B2B専用4窓口、企業ナレッジベース、担当者ルーティング・PPR承認ライン、登録と同時に開くCSコンソール・ホームページウィジェットまで。",
+      openSample:"企業サンプル画面を開く →", openKamf:"kamf.aidodo.kr でログイン・同意して開通", openConsole:"cloud.aidodo.kr/cs CSコンソールを見る ↗",
+      wsTitle:"B2B専用 4つの窓口", wsNote:"製品・技術仕様・見積・MOQ・納期・アフターサービス・保守・取引・パートナーシップ — 企業の購買担当者が問い合わせる4窓口のみで対応します。",
+      ws:[
+        {id:"spec", num:"01", kick:"SPEC & TECH", name:"製品・技術仕様", desc:"カタログ・図面・試験成績書を根拠に寸法・材質・許容公差・認証を即時案内", scope:["寸法・材質・許容公差","KS·ISO·KC認証","図面・試験成績書"], route:"AI 24時間即時応答", cls:"auto"},
+        {id:"quote", num:"02", kick:"QUOTE · MOQ · LEAD TIME", name:"見積・MOQ・納期", desc:"数量帯別の標準単価・MOQ・リードタイム・サンプル条件と見積書ドラフト", scope:["数量別単価","MOQ・リードタイム","FOB/EXW・サンプル"], route:"単価調整・特別割引 → 営業担当者承認ライン", cls:"human"},
+        {id:"as", num:"03", kick:"AFTER-SALES · MAINTENANCE", name:"アフターサービス・保守", desc:"保証期間・RMA・予備品・定期点検・SLA案内、A/S受付番号を即時発行", scope:["保証・RMA","訪問A/S・予備品","SLA・定期点検"], route:"緊急クレーム → CS担当者", cls:"human"},
+        {id:"partner", num:"04", kick:"PARTNERSHIP · CONTRACT", name:"取引・パートナーシップ", desc:"代理店・総代理店契約、仕入先登録・NDA、公共入札・納品実績", scope:["代理店契約","仕入先登録・NDA","公共入札実績"], route:"契約・法務 → 営業本部長 → 代表承認ライン", cls:"approval"}
+      ],
+      kbTitle:"企業ナレッジベース — AIが答える根拠", kbSub:"ホームページ・製品カタログ（PDF）・認証・公共・取引履歴を読み、すべての回答に出典を付けます",
+      kbSrcTitle:"ナレッジソース", kbCiteTitle:"回答→根拠の追跡例", kbCiteQ:"「納期と認証はどうなっていますか？」",
+      kbCiteA:"「標準納期は営業日基準で、KS·ISO認証書原本のリンクも併せて案内します。」",
+      kbCiteFrom:["製品カタログ・納期表","認証書PDF","ホームページ製品ページ"],
+      kbStatusRead:"読込済・自動収集", kbStatusWait:"連携待ち",
+      kbSources:[
+        {t:"企業ホームページ", d:"ホームページURL", w:"会社案内・製品・連絡先＝回答の基本根拠"},
+        {t:"製品カタログ（PDF）", d:"カタログPDF 1つ", w:"仕様・図面・納期表を抽出→製品・納期回答の根拠"},
+        {t:"認証内容", d:"KS · ISO 9001 · ISO 14001 · KC", w:"公開資料・認証書原本と照合→認証回答の根拠"},
+        {t:"公共・取引履歴", d:"調達納品・取引実績", w:"入札・供給実績→仕入先登録・入札回答の根拠"},
+        {t:"応対スクリプト・FAQ", d:"既存の応対マニュアル1ファイル", w:"保証規定・応対基準→A/S回答の根拠"}
+      ],
+      kbNote:"表示された根拠は例です。登録後にホームページ・カタログ・認証書・取引履歴をつなげると、実際の出典とページが回答に付きます。根拠のない内容はAIが作り話をせず、担当者確認へ回します。",
+      rtTitle:"担当者ルーティング · PPR承認ライン", rtSub:"通常の製品・納期・認証の問い合わせはAIが24時間即時応答し、単価調整・特別割引・契約/法務・緊急クレームのみ担当者承認ラインへ自動で回します",
+      rtLanes:[
+        {cls:"ai", h:"AI 24時間即時応答", p:"人の介在なく即処理", items:["製品・技術仕様","認証書・試験成績書","標準見積ドラフト・MOQ・納期","A/S受付・RMA番号発行"]},
+        {cls:"human", h:"担当者への引継ぎ", p:"人の確認が必要な問い合わせ", items:["営業担当者 — 単価調整・特別割引","技術担当者 — カスタム設計・非標準検討","CS担当者 — 緊急クレーム・訪問A/S","営業本部長 — 契約・パートナーシップ"]},
+        {cls:"approve", h:"PPR承認ライン", p:"最終承認・記録", items:["代表最終承認 — 契約締結・法務検討","例外見積・返金・補償","すべての引継ぎ・承認をPPR記録 · TRACE監査"]}
+      ],
+      rtTableTitle:"問い合わせ種別ごとのルーティング規則",
+      rtRows:[
+        {q:"製品仕様・認証書の問い合わせ", r:"AI 24時間即時応答", bl:"自動完了", b:"auto"},
+        {q:"標準単価・MOQ・納期", r:"AI見積ドラフト作成", bl:"自動処理", b:"auto"},
+        {q:"単価調整・特別割引", r:"営業担当者→承認ライン", bl:"担当者引継", b:"human"},
+        {q:"カスタム仕様・非標準", r:"技術担当者→承認ライン", bl:"担当者引継", b:"human"},
+        {q:"A/S受付・RMA", r:"AI受付→CS担当者処理", bl:"受付自動", b:"auto"},
+        {q:"緊急クレーム・ライン停止", r:"CSチーム長が即時引継→PPR承認", bl:"承認ライン", b:"approval"},
+        {q:"契約・法務・NDA・パートナーシップ", r:"営業本部長→代表最終承認", bl:"承認ライン", b:"approval"}
+      ],
+      rtDemoTitle:"この問い合わせはどこへ行く？ — 押して経路を確認",
+      rtDemo:[
+        {q:"ISO認証書コピー依頼", lane:1, out:"AI 24時間即時応答 · 認証書PDFリンクを自動送付", bl:"自動処理", b:"auto"},
+        {q:"単価10%割引依頼", lane:2, out:"営業担当者承認ライン → PPR承認依頼を記録", bl:"担当者引継", b:"human"},
+        {q:"ライン停止の緊急クレーム", lane:3, out:"CSチーム長が即時引継 → 代表最終承認ライン · PPR記録", bl:"代表承認ライン", b:"approval"},
+        {q:"地域代理店契約の提案", lane:3, out:"営業本部長検討 → 代表最終承認ライン · NDA締結", bl:"代表承認ライン", b:"approval"}
+      ],
+      rtNote:"PPR（業務文脈）· TRACE — すべての問い合わせ・引継ぎ・承認はPPRに残り、担当者が変わっても文脈がつながり、TRACEで監査・再現できます。自己承認はサーバーが拒否します。",
+      csTitle:"登録と同時に開通する企業CSコンソール プレビュー", csSub:"ダッシュボード・相談インボックス·チケット・PPR例外承認（承認/反対/承認なしで引継ぎのみ）・ホームページウィジェット設置 — cloud.aidodo.kr/cs と同じコンソールが企業専用テナントとして開きます",
+      csDesk:"AIDODO 企業CSデスク · テナントプレビュー", csDemoTag:"プレビュー · デモデータ",
+      csTabs:[{id:"dash",l:"カスタマーセンターダッシュボード"},{id:"inbox",l:"受付・応対処理"},{id:"approvals",l:"例外承認（PPR）"},{id:"widget",l:"ホームページウィジェット・設置"}],
+      dash:{kpis:[{l:"相談受付",v:"12",h:"直近30日 · 回答あり9件"},{l:"自動案内率",v:"75%",h:"AI即時応答9 / 受付12"},{l:"初回応答平均",v:"1.2分",h:"SLA 30分 · 超過0件"},{l:"承認待ち",v:"1",h:"返金・契約・例外見積のみ代表承認ライン"}],
+        recentT:"最近の受付", recent:["B2B-2041 · 寸法許容公差・認証書依頼 · AI即時応答完了","B2B-2042 · 月500個 単価調整依頼 · 承認待ち","B2B-2043 · 納品後不良3件 A/S受付 · CS検討中"],
+        pprT:"承認待ち", pprD:"返金・解約・苦情・契約·更新・未解決・例外見積·割引のみ代表承認ラインへ上がります。今1件が待機中です。",
+        secT:"セキュリティ・分離", sec:["PASS  個人情報マスキング3箇所（保存・応答・外部送信）","PASS  テナント分離（マルチテナント）","PASS  ドメインアクセススコープ（domain:cs）"]},
+      inbox:{listT:"問い合わせインボックス", draftT:"AI回答ドラフト", srcT:"根拠資料", routeT:"処理経路", stepT:"処理状態",
+        steps:["受付","AI一次応答","担当者引継","承認ライン確認","完了"],
+        tickets:[
+          {id:"B2B-2041", q:"寸法許容公差とKS·ISO認証書の依頼", cat:"製品・技術仕様", st:"st-auto", stl:"AI即時応答完了", step:1,
+           draft:"公開カタログ・試験成績書に基づき許容公差と材質をご案内します。KS·ISO 9001·ISO 14001認証書原本のリンクと2D(DXF)·3D(STEP)図面ダウンロードリンクを併せて送付しました。",
+           src:["製品カタログ","認証書PDF"], route:"AI 24時間即時応答", rb:"auto", rbl:"自動完了"},
+          {id:"B2B-2042", q:"月500個 単価調整・特別割引の依頼", cat:"例外見積・割引", st:"st-approval", stl:"承認待ち", step:2,
+           draft:"標準単価表に基づき500個帯の見積ドラフトを作成しました。ご依頼の単価調整はAIでは確定せず、営業担当者の承認ラインへ上げました。",
+           src:["公開単価表","見積書ドラフト"], route:"営業担当者→PPR承認ライン", rb:"approval", rbl:"代表承認ライン"},
+          {id:"B2B-2043", q:"納品後不良3件のA/S受付", cat:"アフターサービス・保守", st:"st-draft", stl:"AI回答ドラフト · CS検討中", step:2,
+           draft:"A/S受付番号を発行しました。購入日・製品番号・症状写真を記していただければ保証範囲を確認し、RMA・交換・訪問サービスの日程をご案内します。",
+           src:["保証規定","RMA手順書"], route:"AI受付→CS担当者処理", rb:"human", rbl:"CS担当者"},
+          {id:"B2B-2044", q:"地域代理店契約・NDAの提案", cat:"契約・更新", st:"st-human", stl:"担当者引継 · 承認待ち", step:3,
+           draft:"地域・品目・想定数量を確認しました。NDAと標準契約書ドラフトをご案内し、契約・法務の検討は営業本部長を経て代表最終承認ラインへ上げました。",
+           src:["パートナーシップ案内書","標準契約書"], route:"営業本部長→代表最終承認", rb:"approval", rbl:"代表承認ライン"}
+        ]},
+      approvals:{t:"例外承認（PPR）— 承認待ち",
+        sub:"返金・解約・苦情・契約·更新・未解決・例外見積·割引のみ代表承認ラインへ上がります。通常の問い合わせはAIが処理し、ここには上がりません。",
+        item:{id:"PPR-2042", type:"例外見積・割引", title:"月500個 単価調整依頼 — 営業担当者の調整案",
+          body:"AIが標準見積ドラフトを作成し、担当者が調整案を上げました。承認すると見積書が確定し、反対すると理由が担当者へ伝わります。「承認なしで引継ぎのみ」は承認ラインなしで担当者へ会話を渡し、引継ぎ記録のみ残します。"},
+        typeL:"承認種別", types:["返金","解約","苦情","契約·更新","未解決（担当確認）","例外見積·割引"],
+        btns:[{id:"approve",l:"承認",cls:"primary"},{id:"reject",l:"反対",cls:""},{id:"handoff",l:"承認なしで引継ぎのみ",cls:""}],
+        result:{approve:"承認しました — 見積書を確定 · 監査ログ・TRACE・KR-OFFICE返信に同時に記録されました（試験）。",reject:"反対しました — 理由が担当者へ伝わり、監査ログ・TRACEに記録されました（試験）。",handoff:"承認なしで担当者のみへ引継ぎました — 会話に引継ぎ記録が残り、承認待ちは閉じました（試験）。"},
+        historyT:"承認履歴（承認＋反対）", historyEmpty:"まだ承認・反対で決定された依頼はありません。",
+        rule:"自己承認はサーバーが拒否します。決定は監査ログ・TRACE・KR-OFFICE返信に同時に残ります。"},
+      widget:{t:"ホームページウィジェット・設置", sub:"下のコード1行を既存ホームページに貼ると、すぐに問い合わせ窓口が開きます。テナントslug・言語を変えて設置コードを作れます。",
+        tenantL:"テナントslug", prodL:"製品", langL:"言語", snippetL:"設置コード",
+        copyL:"コピー", copiedL:"コピーしました", copyFailL:"コピーできませんでした — 手動で選択してください",
+        linkT:"専用リンク・アドレス", link:"cs.aidodo.kr/s/{slug}",
+        note:"ウィジェットは公開問い合わせ経路のためキーなしで動作します。会話は企業専用テナントの台帳にのみ保存され、他のテナントと分離されます。"},
+      flow:{t:"登録と同時に開通 — 企業専用テナントを開く",
+        steps:[{n:"1",h:"kamf.aidodo.kr でログイン・同意",d:"会社の代表・担当者アカウントでログインして同意すると、すぐに開通します。"},
+          {n:"2",h:"企業専用テナント発行",d:"会社名・ドメイン基準のslugと企業専用台帳が自動で開きます。"},
+          {n:"3",h:"CSコンソール・ウィジェット利用開始",d:"ダッシュボード・インボックス・PPR例外承認・ホームページウィジェット設置まで即時利用できます。"}],
+        note:"コンソールURL：cloud.aidodo.kr/cs/?tenant={slug} · ログイン・同意後すぐ同じアカウントで入れます。"},
+      csNote:"表示される数値はデモ用の例です。kamf.aidodo.kr にログインして同意した中小企業は、上のコンソールが企業専用テナントとして実際に開き、チケット・例外承認・ウィジェットを直接使えます。",
+      form:{t:"この会社で企業サンプル画面を開く", sub:"会社名・ホームページURLを入れると、企業専用サンプル（type=corp）が同じ構成で開きます。",
+        nameL:"会社名", urlL:"ホームページURL", sectorL:"業種", geoL:"地域", btn:"企業サンプルを開く →",
+        note:"サンプルは公開ホームページをもとに自動構成した試験画面で、同意前は非公開です。",
+        defName:"베스트에프에이(주)", defUrl:"http://www.bestfa.co.kr", defSector:"제조·정밀가공", defGeo:"창원"}
+    },
+    vi: {
+      kicker:"B2B · dành cho doanh nghiệp nhỏ và vừa", title:"Trung tâm CSKH AI dành riêng cho doanh nghiệp (B2B)",
+      desc:"Doanh nghiệp đăng ký KAMF dùng ngay console CS có cùng độ sâu với cloud.aidodo.kr/cs — 4 cửa B2B chuyên biệt, cơ sở tri thức doanh nghiệp, điều phối người phụ trách·cấp phê duyệt PPR, console CS·widget website mở ngay khi đăng ký.",
+      openSample:"Mở màn hình mẫu doanh nghiệp →", openKamf:"Đăng nhập·đồng ý tại kamf.aidodo.kr để kích hoạt", openConsole:"Xem console CS cloud.aidodo.kr/cs ↗",
+      wsTitle:"Bốn cửa chuyên biệt B2B", wsNote:"Sản phẩm·thông số kỹ thuật · Báo giá·MOQ·thời gian giao · A/S·bảo trì · Giao dịch·hợp tác — chỉ phục vụ qua 4 cửa mà nhân viên thu mua doanh nghiệp hỏi.",
+      ws:[
+        {id:"spec", num:"01", kick:"SPEC & TECH", name:"Sản phẩm · thông số kỹ thuật", desc:"Trả lời ngay kích thước·vật liệu·dung sai·chứng nhận dựa trên catalogue, bản vẽ, phiếu thử nghiệm", scope:["Kích thước·vật liệu·dung sai","Chứng nhận KS·ISO·KC","Bản vẽ·phiếu thử nghiệm"], route:"AI trả lời ngay 24/7", cls:"auto"},
+        {id:"quote", num:"02", kick:"QUOTE · MOQ · LEAD TIME", name:"Báo giá · MOQ · thời gian giao", desc:"Đơn giá chuẩn theo bậc số lượng·MOQ·thời gian giao·điều kiện mẫu và nháp báo giá", scope:["Đơn giá theo số lượng","MOQ·thời gian giao","FOB/EXW·mẫu"], route:"Điều chỉnh giá·giảm giá đặc biệt → cấp phê duyệt kinh doanh", cls:"human"},
+        {id:"as", num:"03", kick:"AFTER-SALES · MAINTENANCE", name:"A/S · bảo trì", desc:"Bảo hành·RMA·phụ tùng·kiểm tra định kỳ·SLA, cấp ngay số tiếp nhận A/S", scope:["Bảo hành·RMA","A/S tại chỗ·phụ tùng","SLA·kiểm tra định kỳ"], route:"Khiếu nại khẩn cấp → CS phụ trách", cls:"human"},
+        {id:"partner", num:"04", kick:"PARTNERSHIP · CONTRACT", name:"Giao dịch · hợp tác", desc:"Hợp đồng đại lý·nhà phân phối, đăng ký nhà cung cấp·NDA, đấu thầu công·lịch sử giao hàng", scope:["Hợp đồng đại lý","Đăng ký nhà cung cấp·NDA","Lịch sử đấu thầu công"], route:"Hợp đồng·pháp lý → Trưởng KD → cấp phê duyệt Đại diện", cls:"approval"}
+      ],
+      kbTitle:"Cơ sở tri thức doanh nghiệp — căn cứ AI trả lời", kbSub:"Đọc website, catalogue sản phẩm (PDF), chứng nhận, lịch sử công·giao dịch và gắn nguồn cho mọi câu trả lời",
+      kbSrcTitle:"Nguồn tri thức", kbCiteTitle:"Ví dụ truy vết trả lời → nguồn", kbCiteQ:"“Thời gian giao hàng và chứng nhận thế nào?”",
+      kbCiteA:"“Thời gian giao chuẩn tính theo ngày làm việc, kèm link bản gốc chứng nhận KS·ISO.”",
+      kbCiteFrom:["Catalogue sản phẩm · bảng giao hàng","PDF chứng nhận","Trang sản phẩm website"],
+      kbStatusRead:"Đã đọc · tự động thu thập", kbStatusWait:"Chờ kết nối",
+      kbSources:[
+        {t:"Website doanh nghiệp", d:"URL website", w:"Giới thiệu công ty·sản phẩm·liên hệ = căn cứ cơ bản của câu trả lời"},
+        {t:"Catalogue sản phẩm (PDF)", d:"1 PDF catalogue", w:"Trích thông số·bản vẽ·bảng giao hàng → căn cứ trả lời sản phẩm·giao hàng"},
+        {t:"Chứng nhận", d:"KS · ISO 9001 · ISO 14001 · KC", w:"Đối chiếu tài liệu công khai·bản gốc chứng nhận → căn cứ trả lời chứng nhận"},
+        {t:"Lịch sử công·giao dịch", d:"Giao hàng đấu thầu · lịch sử giao dịch", w:"G2B · lịch sử cung cấp → căn cứ đăng ký nhà cung cấp·đấu thầu"},
+        {t:"Kịch bản tư vấn · FAQ", d:"1 tệp sổ tay tư vấn hiện có", w:"Chính sách bảo hành·chuẩn tư vấn → căn cứ trả lời A/S"}
+      ],
+      kbNote:"Nguồn hiển thị là ví dụ. Sau khi đăng ký và kết nối website·catalogue·chứng nhận·lịch sử giao dịch, nguồn thực và số trang sẽ hiện trên câu trả lời. Nội dung không có căn cứ thì AI không bịa mà chuyển người phụ trách xác nhận.",
+      rtTitle:"Điều phối người phụ trách · cấp phê duyệt PPR", rtSub:"Câu hỏi sản phẩm, thời gian giao, chứng nhận thông thường do AI trả lời ngay 24/7; chỉ điều chỉnh đơn giá, giảm giá đặc biệt, hợp đồng/pháp lý, khiếu nại khẩn cấp mới tự động chuyển cấp phê duyệt",
+      rtLanes:[
+        {cls:"ai", h:"AI trả lời ngay 24/7", p:"Xử lý không cần người", items:["Thông số sản phẩm·kỹ thuật","Chứng nhận·phiếu thử nghiệm","Nháp báo giá chuẩn·MOQ·giao hàng","Tiếp nhận A/S·cấp số RMA"]},
+        {cls:"human", h:"Chuyển người phụ trách", p:"Câu hỏi cần người kiểm tra", items:["Kinh doanh — điều chỉnh giá·giảm giá đặc biệt","Kỹ thuật — thiết kế riêng·phi tiêu chuẩn","CS — khiếu nại khẩn cấp·A/S tại chỗ","Trưởng KD — hợp đồng·hợp tác"]},
+        {cls:"approve", h:"Cấp phê duyệt PPR", p:"Phê duyệt cuối · ghi nhận", items:["Đại diện phê duyệt cuối — ký hợp đồng·pháp lý","Báo giá ngoại lệ·hoàn tiền·bồi thường","Mọi chuyển giao·phê duyệt ghi PPR · kiểm toán TRACE"]}
+      ],
+      rtTableTitle:"Quy tắc điều phối theo loại câu hỏi",
+      rtRows:[
+        {q:"Câu hỏi thông số · chứng nhận", r:"AI trả lời ngay 24/7", bl:"Tự đóng", b:"auto"},
+        {q:"Giá chuẩn · MOQ · thời gian giao", r:"AI soạn nháp báo giá", bl:"Tự động", b:"auto"},
+        {q:"Điều chỉnh giá · giảm giá đặc biệt", r:"Nhân viên KD → cấp phê duyệt", bl:"Chuyển người", b:"human"},
+        {q:"Thông số tùy chỉnh · phi tiêu chuẩn", r:"Kỹ thuật → cấp phê duyệt", bl:"Chuyển người", b:"human"},
+        {q:"Tiếp nhận A/S · RMA", r:"AI tiếp nhận → CS xử lý", bl:"Tự tiếp nhận", b:"auto"},
+        {q:"Khiếu nại khẩn cấp · dừng dây", r:"Trưởng CS chuyển ngay → phê duyệt PPR", bl:"Cấp phê duyệt", b:"approval"},
+        {q:"Hợp đồng · pháp lý · NDA · hợp tác", r:"Trưởng KD → Đại diện phê duyệt cuối", bl:"Cấp phê duyệt", b:"approval"}
+      ],
+      rtDemoTitle:"Câu hỏi này đi đâu? — bấm để xem tuyến",
+      rtDemo:[
+        {q:"Yêu cầu bản sao chứng nhận ISO", lane:1, out:"AI trả lời ngay 24/7 · tự động gửi link PDF chứng nhận", bl:"Tự động", b:"auto"},
+        {q:"Yêu cầu giảm giá 10%", lane:2, out:"Cấp phê duyệt nhân viên KD → ghi yêu cầu phê duyệt PPR", bl:"Chuyển người", b:"human"},
+        {q:"Khiếu nại khẩn cấp dừng dây chuyền", lane:3, out:"Trưởng CS chuyển ngay → Đại diện phê duyệt cuối · ghi PPR", bl:"Cấp phê duyệt ĐD", b:"approval"},
+        {q:"Đề xuất hợp đồng đại lý khu vực", lane:3, out:"Trưởng KD xem xét → Đại diện phê duyệt cuối · NDA", bl:"Cấp phê duyệt ĐD", b:"approval"}
+      ],
+      rtNote:"PPR (bối cảnh công việc) · TRACE — mọi câu hỏi, chuyển giao, phê duyệt lưu trong PPR để đổi người phụ trách vẫn nối được bối cảnh, và kiểm toán·tái hiện bằng TRACE. Tự phê duyệt bị máy chủ từ chối.",
+      csTitle:"Xem trước console CS doanh nghiệp — mở ngay khi đăng ký", csSub:"Bảng điều khiển · hộp thư & phiếu · phê duyệt ngoại lệ PPR (phê duyệt/từ chối/chuyển không cần phê duyệt) · cài widget website — cùng console như cloud.aidodo.kr/cs mở thành tenant riêng của công ty",
+      csDesk:"AIDODO quầy CS doanh nghiệp · xem trước tenant", csDemoTag:"Xem trước · dữ liệu demo",
+      csTabs:[{id:"dash",l:"Bảng điều khiển trung tâm"},{id:"inbox",l:"Tiếp nhận & xử lý"},{id:"approvals",l:"Phê duyệt ngoại lệ (PPR)"},{id:"widget",l:"Widget website · cài đặt"}],
+      dash:{kpis:[{l:"Tiếp nhận tư vấn",v:"12",h:"30 ngày qua · 9 có trả lời"},{l:"Tỷ lệ tự trả lời",v:"75%",h:"AI trả lời ngay 9 / tiếp nhận 12"},{l:"Phản hồi đầu TB",v:"1.2 phút",h:"SLA 30 phút · vượt 0"},{l:"Chờ phê duyệt",v:"1",h:"Chỉ hoàn tiền·hợp đồng·báo giá ngoại lệ tới cấp phê duyệt"}],
+        recentT:"Tiếp nhận gần đây", recent:["B2B-2041 · Yêu cầu dung sai·chứng nhận · AI trả lời ngay xong","B2B-2042 · Yêu cầu điều chỉnh giá 500 cái/tháng · chờ phê duyệt","B2B-2043 · Tiếp nhận A/S 3 hàng lỗi sau giao · CS đang xem"],
+        pprT:"Chờ phê duyệt", pprD:"Chỉ hoàn tiền, hủy, khiếu nại, hợp đồng·gia hạn, chưa xử lý, báo giá ngoại lệ·giảm giá mới lên cấp phê duyệt Đại diện. Hiện 1 mục đang chờ.",
+        secT:"Bảo mật · cách ly", sec:["PASS  Che thông tin cá nhân 3 điểm (lưu·phản hồi·gửi ngoài)","PASS  Cách ly tenant (đa tenant)","PASS  Phạm vi truy cập miền (domain:cs)"]},
+      inbox:{listT:"Hộp thư câu hỏi", draftT:"Nháp trả lời AI", srcT:"Nguồn tài liệu", routeT:"Tuyến xử lý", stepT:"Trạng thái",
+        steps:["Tiếp nhận","AI trả lời đầu","Chuyển người","Cấp duyệt xem","Xong"],
+        tickets:[
+          {id:"B2B-2041", q:"Yêu cầu dung sai và chứng nhận KS·ISO", cat:"Sản phẩm·kỹ thuật", st:"st-auto", stl:"AI trả lời ngay xong", step:1,
+           draft:"Theo catalogue công khai và phiếu thử nghiệm, dung sai và vật liệu như sau. Đã gửi kèm link bản gốc chứng nhận KS·ISO 9001·ISO 14001 và link tải bản vẽ 2D (DXF)·3D (STEP).",
+           src:["Catalogue sản phẩm","PDF chứng nhận"], route:"AI trả lời ngay 24/7", rb:"auto", rbl:"Tự đóng"},
+          {id:"B2B-2042", q:"Điều chỉnh giá 500 cái/tháng · giảm giá đặc biệt", cat:"Báo giá ngoại lệ·giảm giá", st:"st-approval", stl:"Chờ phê duyệt", step:2,
+           draft:"Đã lập nháp báo giá bậc 500 cái theo bảng giá chuẩn. Điều chỉnh giá theo yêu cầu không do AI xác nhận mà đã chuyển lên cấp phê duyệt của nhân viên KD.",
+           src:["Bảng giá công khai","Nháp báo giá"], route:"Nhân viên KD → cấp phê duyệt PPR", rb:"approval", rbl:"Cấp phê duyệt ĐD"},
+          {id:"B2B-2043", q:"Tiếp nhận A/S 3 hàng lỗi sau giao", cat:"A/S · bảo trì", st:"st-draft", stl:"Nháp AI · CS đang xem", step:2,
+           draft:"Đã cấp số tiếp nhận A/S. Để lại ngày mua, số sản phẩm, ảnh hiện tượng, chúng tôi kiểm tra bảo hành và hẹn RMA·đổi hàng·dịch vụ tại chỗ.",
+           src:["Chính sách bảo hành","Quy trình RMA"], route:"AI tiếp nhận → CS xử lý", rb:"human", rbl:"CS phụ trách"},
+          {id:"B2B-2044", q:"Hợp đồng đại lý khu vực · đề xuất NDA", cat:"Hợp đồng · gia hạn", st:"st-human", stl:"Chuyển người · chờ duyệt", step:3,
+           draft:"Đã ghi khu vực·mặt hàng·sản lượng dự kiến. Hướng dẫn NDA và nháp hợp đồng chuẩn; xem xét hợp đồng·pháp lý qua Trưởng KD lên cấp phê duyệt cuối của Đại diện.",
+           src:["Hướng dẫn đối tác","Hợp đồng chuẩn"], route:"Trưởng KD → Đại diện phê duyệt cuối", rb:"approval", rbl:"Cấp phê duyệt ĐD"}
+        ]},
+      approvals:{t:"Phê duyệt ngoại lệ (PPR) — chờ duyệt",
+        sub:"Chỉ hoàn tiền, hủy, khiếu nại, hợp đồng·gia hạn, chưa xử lý, báo giá ngoại lệ·giảm giá mới lên cấp phê duyệt Đại diện. Câu hỏi thường do AI xử lý và không xuất hiện ở đây.",
+        item:{id:"PPR-2042", type:"Báo giá ngoại lệ · giảm giá", title:"Yêu cầu điều chỉnh giá 500 cái/tháng — phương án của nhân viên KD",
+          body:"AI đã lập nháp báo giá chuẩn và nhân viên phụ trách đã gửi phương án điều chỉnh. Phê duyệt sẽ chốt báo giá; từ chối sẽ gửi lý do về nhân viên. 'Chuyển không cần phê duyệt' giao hội thoại cho nhân viên mà không qua cấp duyệt, chỉ ghi lại chuyển giao."},
+        typeL:"Loại phê duyệt", types:["Hoàn tiền","Hủy","Khiếu nại","Hợp đồng · gia hạn","Chưa xử lý (người phụ trách xác nhận)","Báo giá ngoại lệ · giảm giá"],
+        btns:[{id:"approve",l:"Phê duyệt",cls:"primary"},{id:"reject",l:"Từ chối",cls:""},{id:"handoff",l:"Chuyển không cần phê duyệt",cls:""}],
+        result:{approve:"Đã phê duyệt — chốt báo giá; ghi đồng thời vào nhật ký kiểm toán, TRACE và phản hồi KR-OFFICE (bản mẫu).",reject:"Đã từ chối — lý do được gửi tới nhân viên và ghi vào nhật ký kiểm toán, TRACE (bản mẫu).",handoff:"Đã chuyển cho nhân viên không cần phê duyệt — ghi chuyển giao vào hội thoại và đóng mục chờ duyệt (bản mẫu)."},
+        historyT:"Lịch sử phê duyệt (duyệt + từ chối)", historyEmpty:"Chưa có yêu cầu nào được quyết định phê duyệt hay từ chối.",
+        rule:"Tự phê duyệt bị máy chủ từ chối. Quyết định được ghi đồng thời vào nhật ký kiểm toán, TRACE và phản hồi KR-OFFICE."},
+      widget:{t:"Widget website · cài đặt", sub:"Dán một dòng mã dưới đây vào website hiện có là cửa hỏi đáp mở ngay. Đổi slug tenant·ngôn ngữ để tạo mã cài đặt.",
+        tenantL:"Slug tenant", prodL:"Sản phẩm", langL:"Ngôn ngữ", snippetL:"Mã cài đặt",
+        copyL:"Sao chép", copiedL:"Đã sao chép", copyFailL:"Không sao chép được — hãy chọn thủ công",
+        linkT:"Link riêng · địa chỉ", link:"cs.aidodo.kr/s/{slug}",
+        note:"Widget là đường hỏi đáp công khai nên hoạt động không cần key. Nội dung hội thoại chỉ lưu trong sổ tenant riêng của công ty, cách ly với tenant khác."},
+      flow:{t:"Mở ngay khi đăng ký — mở tenant riêng của công ty",
+        steps:[{n:"1",h:"Đăng nhập & đồng ý tại kamf.aidodo.kr",d:"Đăng nhập bằng tài khoản đại diện·phụ trách công ty và đồng ý là kích hoạt ngay."},
+          {n:"2",h:"Cấp tenant riêng của công ty",d:"Slug theo tên·tên miền công ty và sổ riêng tự động mở."},
+          {n:"3",h:"Bắt đầu dùng console CS & widget",d:"Bảng điều khiển, hộp thư, phê duyệt ngoại lệ PPR, cài widget website dùng được ngay."}],
+        note:"Địa chỉ console: cloud.aidodo.kr/cs/?tenant={slug} · đăng nhập·đồng ý là vào ngay bằng cùng tài khoản."},
+      csNote:"Các số hiển thị là dữ liệu demo. Doanh nghiệp đăng nhập kamf.aidodo.kr và đồng ý sẽ thấy console trên thực sự mở thành tenant riêng, tự dùng phiếu, phê duyệt ngoại lệ và widget.",
+      form:{t:"Mở màn hình mẫu doanh nghiệp cho công ty này", sub:"Nhập tên công ty·URL website là mẫu doanh nghiệp riêng (type=corp) mở ngay với cùng cấu trúc.",
+        nameL:"Tên công ty", urlL:"URL website", sectorL:"Ngành", geoL:"Khu vực", btn:"Mở mẫu doanh nghiệp →",
+        note:"Bản mẫu là màn hình thử dựng tự động từ website công khai, chưa công khai đến khi công ty đồng ý.",
+        defName:"베스트에프에이(주)", defUrl:"http://www.bestfa.co.kr", defSector:"제조·정밀가공", defGeo:"창원"}
+    },
+    zh: {
+      kicker:"B2B · 中小企业专用", title:"中小企业（B2B）专属 AI 客服中心",
+      desc:"加入 KAMF 的中小企业可直接使用与 cloud.aidodo.kr/cs 同等深度的 CS 控制台 — B2B 4 大专用窗口、企业知识库、负责人路由·PPR 审批线，以及注册即刻开通的 CS 控制台与网站组件。",
+      openSample:"打开企业样例画面 →", openKamf:"登录 kamf.aidodo.kr 并同意后开通", openConsole:"查看 cloud.aidodo.kr/cs CS 控制台 ↗",
+      wsTitle:"B2B 4 大专用窗口", wsNote:"产品·技术规格 · 报价·MOQ·交期 · 售后·维护 · 交易·合作 — 只通过企业采购负责人询问的 4 个窗口应答。",
+      ws:[
+        {id:"spec", num:"01", kick:"SPEC & TECH", name:"产品·技术规格", desc:"以目录·图纸·检验报告为依据，即时说明尺寸·材质·允许公差·认证", scope:["尺寸·材质·允许公差","KS·ISO·KC 认证","图纸·检验报告"], route:"AI 24 小时即时应答", cls:"auto"},
+        {id:"quote", num:"02", kick:"QUOTE · MOQ · LEAD TIME", name:"报价·MOQ·交期", desc:"按数量区间的标准单价·MOQ·交期·样品条件及报价草稿", scope:["按数量单价","MOQ·交期","FOB/EXW·样品"], route:"价格调整·特别折扣 → 销售负责人审批线", cls:"human"},
+        {id:"as", num:"03", kick:"AFTER-SALES · MAINTENANCE", name:"售后·维护", desc:"保修期·RMA·备件·定期检查·SLA 说明，即时签发 A/S 受理编号", scope:["保修·RMA","上门 A/S·备件","SLA·定期检查"], route:"紧急投诉 → CS 负责人", cls:"human"},
+        {id:"partner", num:"04", kick:"PARTNERSHIP · CONTRACT", name:"交易·合作", desc:"代理店·总经销合同，供应商注册·NDA，公共招标·交付业绩", scope:["代理店合同","供应商注册·NDA","公共招标业绩"], route:"合同·法律 → 销售本部长 → 代表审批线", cls:"approval"}
+      ],
+      kbTitle:"企业知识库 — AI 回答的依据", kbSub:"读取网站、产品目录（PDF）、认证、公共·交易记录，并为每个回答标注出处",
+      kbSrcTitle:"知识来源", kbCiteTitle:"回答 → 依据追溯示例", kbCiteQ:"“交期和认证是怎样的？”",
+      kbCiteA:"“标准交期以工作日计算，并附 KS·ISO 认证原件链接。”",
+      kbCiteFrom:["产品目录 · 交期表","认证 PDF","网站产品页"],
+      kbStatusRead:"已读取 · 自动采集", kbStatusWait:"等待连接",
+      kbSources:[
+        {t:"企业网站", d:"网站 URL", w:"公司介绍·产品·联系方式＝回答的基本依据"},
+        {t:"产品目录（PDF）", d:"一份目录 PDF", w:"提取规格·图纸·交期表 → 产品·交期回答依据"},
+        {t:"认证情况", d:"KS · ISO 9001 · ISO 14001 · KC", w:"与公开资料·认证原件核对 → 认证回答依据"},
+        {t:"公共·交易记录", d:"招标交付·交易业绩", w:"G2B·供货业绩 → 供应商注册·招标回答依据"},
+        {t:"应答话术·FAQ", d:"一份现有应答手册", w:"保修政策·应答标准 → A/S 回答依据"}
+      ],
+      kbNote:"所显示的为依据示例。注册后连接网站、目录、认证、交易记录，回答会附上真实出处与页码。没有依据的内容 AI 不会编造，而会转交负责人确认。",
+      rtTitle:"负责人路由 · PPR 审批线", rtSub:"常规产品·交期·认证咨询由 AI 24 小时即时应答，只有价格调整·特别折扣·合同/法律·紧急投诉自动转交负责人审批线",
+      rtLanes:[
+        {cls:"ai", h:"AI 24 小时即时应答", p:"无需人工直接处理", items:["产品·技术规格","认证·检验报告","标准报价草稿·MOQ·交期","A/S 受理·签发 RMA 编号"]},
+        {cls:"human", h:"转交负责人", p:"需要人工确认的咨询", items:["销售负责人 — 价格调整·特别折扣","技术负责人 — 定制设计·非标评审","CS 负责人 — 紧急投诉·上门 A/S","销售本部长 — 合同·合作"]},
+        {cls:"approve", h:"PPR 审批线", p:"最终审批·记录", items:["代表最终审批 — 合同签订·法律评审","例外报价·退款·补偿","所有转交·审批记录 PPR · TRACE 审计"]}
+      ],
+      rtTableTitle:"按咨询类型的路由规则",
+      rtRows:[
+        {q:"产品规格·认证咨询", r:"AI 24 小时即时应答", bl:"自动结束", b:"auto"},
+        {q:"标准单价·MOQ·交期", r:"AI 报价草稿", bl:"自动处理", b:"auto"},
+        {q:"价格调整·特别折扣", r:"销售负责人 → 审批线", bl:"转交负责人", b:"human"},
+        {q:"定制规格·非标", r:"技术负责人 → 审批线", bl:"转交负责人", b:"human"},
+        {q:"A/S 受理·RMA", r:"AI 受理 → CS 负责人处理", bl:"自动受理", b:"auto"},
+        {q:"紧急投诉·产线停线", r:"CS 组长立即转交 → PPR 审批", bl:"审批线", b:"approval"},
+        {q:"合同·法律·NDA·合作", r:"销售本部长 → 代表最终审批", bl:"审批线", b:"approval"}
+      ],
+      rtDemoTitle:"这条咨询去哪儿？— 点击查看路径",
+      rtDemo:[
+        {q:"索取 ISO 认证副本", lane:1, out:"AI 24 小时即时应答 · 自动发送认证 PDF 链接", bl:"自动处理", b:"auto"},
+        {q:"要求单价打折 10%", lane:2, out:"销售负责人审批线 → 记录 PPR 审批请求", bl:"转交负责人", b:"human"},
+        {q:"产线停线紧急投诉", lane:3, out:"CS 组长立即转交 → 代表最终审批线 · PPR 记录", bl:"代表审批线", b:"approval"},
+        {q:"地区代理店合同提案", lane:3, out:"销售本部长评审 → 代表最终审批线 · NDA 签订", bl:"代表审批线", b:"approval"}
+      ],
+      rtNote:"PPR（业务上下文）· TRACE — 所有咨询·转交·审批都留在 PPR，换负责人也能延续上下文，并可用 TRACE 审计·复现。自我审批会被服务器拒绝。",
+      csTitle:"注册即刻开通的企业 CS 控制台预览", csSub:"仪表盘 · 咨询收件箱与工单 · PPR 例外审批（批准/驳回/不审批仅转交）· 网站组件安装 — 与 cloud.aidodo.kr/cs 相同的控制台作为企业专属租户开通",
+      csDesk:"AIDODO 企业 CS 工作台 · 租户预览", csDemoTag:"预览 · 演示数据",
+      csTabs:[{id:"dash",l:"客服中心仪表盘"},{id:"inbox",l:"受理·咨询处理"},{id:"approvals",l:"例外审批（PPR）"},{id:"widget",l:"网站组件·安装"}],
+      dash:{kpis:[{l:"咨询受理",v:"12",h:"近 30 天 · 有答复 9 件"},{l:"自动应答率",v:"75%",h:"AI 即时应答 9 / 受理 12"},{l:"首次响应平均",v:"1.2 分钟",h:"SLA 30 分钟 · 超时 0 件"},{l:"待审批",v:"1",h:"仅退款·合同·例外报价进入代表审批线"}],
+        recentT:"最近受理", recent:["B2B-2041 · 尺寸允许公差·认证请求 · AI 即时应答完成","B2B-2042 · 月 500 个价格调整请求 · 待审批","B2B-2043 · 交付后 3 件不良 A/S 受理 · CS 评审中"],
+        pprT:"待审批", pprD:"只有退款、解约、投诉、合同·续约、未解决、例外报价·折扣上报代表审批线。当前 1 件待处理。",
+        secT:"安全·隔离", sec:["PASS  个人信息脱敏 3 点（存储·响应·外部发送）","PASS  租户隔离（多租户）","PASS  域访问范围（domain:cs）"]},
+      inbox:{listT:"咨询收件箱", draftT:"AI 答复草稿", srcT:"依据资料", routeT:"处理路径", stepT:"处理状态",
+        steps:["受理","AI 首次应答","转交负责人","审批线确认","完成"],
+        tickets:[
+          {id:"B2B-2041", q:"尺寸允许公差与 KS·ISO 认证副本请求", cat:"产品·技术规格", st:"st-auto", stl:"AI 即时应答完成", step:1,
+           draft:"依据公开目录与检验报告说明允许公差与材质。已一并发送 KS·ISO 9001·ISO 14001 认证原件链接与 2D(DXF)·3D(STEP) 图纸下载链接。",
+           src:["产品目录","认证 PDF"], route:"AI 24 小时即时应答", rb:"auto", rbl:"自动结束"},
+          {id:"B2B-2042", q:"月 500 个价格调整·特别折扣请求", cat:"例外报价·折扣", st:"st-approval", stl:"待审批", step:2,
+           draft:"已按标准价目表生成 500 个区间的报价草稿。所请求的价格调整不由 AI 确认，已上报销售负责人审批线。",
+           src:["公开价目表","报价草稿"], route:"销售负责人 → PPR 审批线", rb:"approval", rbl:"代表审批线"},
+          {id:"B2B-2043", q:"交付后 3 件不良 A/S 受理", cat:"售后·维护", st:"st-draft", stl:"AI 草稿 · CS 评审中", step:2,
+           draft:"已签发 A/S 受理编号。留下购买日期、产品编号与症状照片后，我们会核对保修范围并安排 RMA·更换·上门服务。",
+           src:["保修政策","RMA 程序"], route:"AI 受理 → CS 负责人处理", rb:"human", rbl:"CS 负责人"},
+          {id:"B2B-2044", q:"地区代理店合同·NDA 提案", cat:"合同·续约", st:"st-human", stl:"转交负责人 · 待审批", step:3,
+           draft:"已记录地区·品类·预计数量。引导 NDA 与标准合同草稿；合同·法律评审经销售本部长上报代表最终审批线。",
+           src:["合作指南","标准合同"], route:"销售本部长 → 代表最终审批", rb:"approval", rbl:"代表审批线"}
+        ]},
+      approvals:{t:"例外审批（PPR）— 待审批",
+        sub:"只有退款、解约、投诉、合同·续约、未解决、例外报价·折扣上报代表审批线。常规咨询由 AI 处理，不会出现在这里。",
+        item:{id:"PPR-2042", type:"例外报价·折扣", title:"月 500 个价格调整请求 — 销售负责人调整方案",
+          body:"AI 已生成标准报价草稿，负责人上报了调整方案。批准即确定报价；驳回会把理由回传给负责人。“不审批仅转交”会在不经过审批线的情况下把对话交给负责人，仅记录转交。"},
+        typeL:"审批类型", types:["退款","解约","投诉","合同·续约","未解决（负责人确认）","例外报价·折扣"],
+        btns:[{id:"approve",l:"批准",cls:"primary"},{id:"reject",l:"驳回",cls:""},{id:"handoff",l:"不审批仅转交",cls:""}],
+        result:{approve:"已批准 — 报价确定；已同时记入审计日志、TRACE 与 KR-OFFICE 回复（试用）。",reject:"已驳回 — 理由已回传负责人并记入审计日志、TRACE（试用）。",handoff:"已不审批仅转交负责人 — 对话中留下转交记录，待审批项已关闭（试用）。"},
+        historyT:"审批历史（批准＋驳回）", historyEmpty:"尚无经批准或驳回决定的请求。",
+        rule:"自我审批会被服务器拒绝。决定同时记入审计日志、TRACE 与 KR-OFFICE 回复。"},
+      widget:{t:"网站组件 · 安装", sub:"把下面一行代码贴到现有网站，咨询窗口立即打开。可更改租户 slug·语言生成安装代码。",
+        tenantL:"租户 slug", prodL:"产品", langL:"语言", snippetL:"安装代码",
+        copyL:"复制", copiedL:"已复制", copyFailL:"复制失败 — 请手动选择",
+        linkT:"专属链接·地址", link:"cs.aidodo.kr/s/{slug}",
+        note:"组件是公开咨询路径，无需密钥即可工作。对话只保存在企业专属租户账本中，并与其他租户隔离。"},
+      flow:{t:"注册即刻开通 — 打开企业专属租户",
+        steps:[{n:"1",h:"登录 kamf.aidodo.kr 并同意",d:"用公司代表·负责人账号登录并同意，立即开通。"},
+          {n:"2",h:"签发企业专属租户",d:"按公司名·域名生成 slug 与专属账本，自动开通。"},
+          {n:"3",h:"开始使用 CS 控制台·组件",d:"仪表盘、收件箱、PPR 例外审批、网站组件安装立即可用。"}],
+        note:"控制台地址：cloud.aidodo.kr/cs/?tenant={slug} · 登录·同意后即以同一账号进入。"},
+      csNote:"所示数字为演示数据。登录 kamf.aidodo.kr 并同意的中小企业，上方控制台会作为企业专属租户真实开通，可直接使用工单、例外审批与组件。",
+      form:{t:"用这家公司打开企业样例画面", sub:"输入公司名·网站 URL，企业专用样例（type=corp）会以相同结构打开。",
+        nameL:"公司名", urlL:"网站 URL", sectorL:"行业", geoL:"地区", btn:"打开企业样例 →",
+        note:"样例是依据公开网站自动构建的试用画面，同意前不对外公开。",
+        defName:"베스트에프에이(주)", defUrl:"http://www.bestfa.co.kr", defSector:"제조·정밀가공", defGeo:"창원"}
+    }
+  };
+
+/* ================= 기업(B2B) 전용 탭 ================= */
+var CM = { tab:"dash", ticket:0, ppr:null, pprHistory:[], routeDemo:0, copied:false };
+function cmL(){ return CORP_MAIN[state.lang] || CORP_MAIN.ko; }
+function cmTpl(s){
+  return String(s==null?"":s).split("{slug}").join("sample-company");
+}
+function cmSet(id, s){ var n=document.getElementById(id); if(n) n.textContent = s==null?"":String(s); }
+function cmItem(id){ var it=cmL().ws; for(var i=0;i<it.length;i++) if(it[i].id===id) return it[i]; return it[0]; }
+
+function pushMainIntake(cat){
+  // 창구 카드에서 바로 상담 접수(모달)로 이어 준다
+  switchView("consult");
+  state.lastCategory = cat || "기타 문의";
+  openIntake();
+}
+
+function renderCorpMain(){
+  var L = cmL();
+  cmSet("cmKicker", L.kicker); cmSet("cmTitle", L.title); cmSet("cmDesc", L.desc);
+  var sl = document.getElementById("cmSampleLink");
+  if(sl){
+    sl.textContent = L.openSample;
+    sl.href = "/sample/?name=" + encodeURIComponent("베스트에프에이(주)") + "&url=" + encodeURIComponent("http://www.bestfa.co.kr") +
+      "&type=corp&sector=" + encodeURIComponent("제조·정밀가공") + "&geo=" + encodeURIComponent("창원") + "&lang=" + encodeURIComponent(state.lang);
+  }
+  var kl = document.getElementById("cmKamfLink"); if(kl) kl.textContent = L.openKamf;
+  var cl = document.getElementById("cmConsoleLink"); if(cl) cl.textContent = L.openConsole;
+
+  /* ① 4대 창구 */
+  cmSet("cmWsTitle", L.wsTitle); cmSet("cmWsNote", L.wsNote);
+  var wins = document.getElementById("cmWins");
+  if(wins){
+    wins.innerHTML = L.ws.map(function(it){
+      return '<article class="cm-win">'+
+        '<div class="cm-win-top"><span class="cm-win-no">'+esc(it.num)+'</span><div><div class="cm-win-kick">'+esc(it.kick)+'</div><h4>'+esc(it.name)+'</h4></div></div>'+
+        '<p>'+esc(it.desc)+'</p>'+
+        '<div class="cm-chips">'+(it.scope||[]).map(function(x){ return '<span>'+esc(x)+'</span>'; }).join("")+'</div>'+
+        '<span class="route-badge '+esc(it.cls)+'">'+esc(it.route)+'</span>'+
+        '<button type="button" class="qbtn" style="border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff;text-align:left" data-cm-intake="'+esc(it.id)+'">'+esc(t("intakeSmall"))+'</button>'+
+      '</article>';
+    }).join("");
+  }
+
+  /* ② 지식베이스 */
+  cmSet("cmKbTitle", L.kbTitle); cmSet("cmKbSub", L.kbSub); cmSet("cmKbSrcTitle", L.kbSrcTitle);
+  cmSet("cmKbCiteTitle", L.kbCiteTitle); cmSet("cmKbNote", L.kbNote);
+  var kbl = document.getElementById("cmKbList");
+  if(kbl){
+    kbl.innerHTML = L.kbSources.map(function(s, i){
+      return '<li class="cm-kb-src"><div><b>'+esc(s.t)+'</b><span class="d">'+esc(s.d)+'</span></div>'+
+        '<span class="cm-st '+(i===0?'ok':'wait')+'">'+esc(i===0 ? L.kbStatusRead : L.kbStatusWait)+'</span>'+
+        '<span class="w">'+esc(s.w)+'</span></li>';
+    }).join("");
+  }
+  var kbc = document.getElementById("cmKbCite");
+  if(kbc){
+    kbc.innerHTML = '<div class="cq">'+esc(L.kbCiteQ)+'</div><div class="ca">'+esc(L.kbCiteA)+'</div>'+
+      '<div class="src-chips">'+L.kbCiteFrom.map(function(x){ return '<span class="src-chip">'+esc(x)+'</span>'; }).join("")+'</div>';
+  }
+
+  /* ③ 라우팅 · PPR */
+  cmSet("cmRtTitle", L.rtTitle); cmSet("cmRtSub", L.rtSub);
+  cmSet("cmRtTableTitle", L.rtTableTitle); cmSet("cmRtDemoTitle", L.rtDemoTitle); cmSet("cmRtNote", L.rtNote);
+  var lanes = document.getElementById("cmLanes");
+  if(lanes){
+    lanes.innerHTML = L.rtLanes.map(function(l, i){
+      return '<div class="cm-lane '+esc(l.cls)+(CM.routeDemo===i+1?' is-hot':'')+'" data-cm-lane="'+(i+1)+'">'+
+        '<h4><span class="cm-dot"></span>'+esc(l.h)+'</h4><p>'+esc(l.p)+'</p>'+
+        '<ul>'+l.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
+    }).join("");
+  }
+  var rtt = document.getElementById("cmRtTable");
+  if(rtt){
+    rtt.innerHTML = L.rtRows.map(function(r){
+      return '<div class="cm-row"><span class="q">'+esc(r.q)+'</span><span class="r">'+esc(r.r)+'</span>'+
+        '<span class="route-badge '+esc(r.b)+'">'+esc(r.bl)+'</span></div>';
+    }).join("");
+  }
+  var dbt = document.getElementById("cmDemoBtns");
+  if(dbt){
+    dbt.innerHTML = L.rtDemo.map(function(d, i){
+      return '<button type="button" data-cm-demo="'+(i+1)+'" aria-pressed="'+(CM.routeDemo===i+1)+'">'+esc(d.q)+'</button>';
+    }).join("");
+  }
+  var dout = document.getElementById("cmDemoOut");
+  if(dout){
+    var cur = L.rtDemo[Math.max(0, CM.routeDemo-1)] || L.rtDemo[0];
+    dout.innerHTML = '<span class="dd">'+esc(cur.q)+'</span><span class="route-badge '+esc(cur.b)+'">'+esc(cur.bl)+'</span><span>'+esc(cur.out)+'</span>';
+  }
+
+  /* ④ 콘솔 미리보기 */
+  cmSet("cmCsTitle", L.csTitle); cmSet("cmCsSub", L.csSub); cmSet("cmDesk", L.csDesk);
+  cmSet("cmDemoTag", L.csDemoTag); cmSet("cmCsNote", L.csNote);
+  var tabs = document.getElementById("cmTabs");
+  if(tabs){
+    tabs.innerHTML = L.csTabs.map(function(tb){
+      return '<button type="button" role="tab" class="cm-tab" data-cm-tab="'+esc(tb.id)+'" aria-selected="'+(CM.tab===tb.id)+'">'+esc(tb.l)+'</button>';
+    }).join("");
+  }
+  renderCorpMainBody();
+  var flow = document.getElementById("cmFlow");
+  if(flow){
+    var F = L.flow;
+    flow.innerHTML = '<div class="cm-label">'+esc(F.t)+'</div>'+
+      '<ol class="cm-flow-steps">'+F.steps.map(function(s){
+        return '<li><span class="n">'+esc(s.n)+'</span><div><strong>'+esc(s.h)+'</strong><p>'+esc(s.d)+'</p></div></li>';
+      }).join("")+'</ol>'+
+      '<div class="cm-flow-cta">'+
+        '<a class="btn primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer">'+esc(L.openKamf)+'</a>'+
+        '<a class="btn" href="https://cloud.aidodo.kr/cs/" target="_blank" rel="noopener noreferrer">'+esc(L.openConsole)+'</a>'+
+        '<span>'+esc(cmTpl(F.note))+'</span></div>';
+  }
+
+  /* ⑤ 회사 샘플 열기 폼 */
+  cmSet("cmFormT", L.form.t); cmSet("cmFormSub", L.form.sub);
+  cmSet("cmNameL", L.form.nameL); cmSet("cmUrlL", L.form.urlL); cmSet("cmSectorL", L.form.sectorL); cmSet("cmGeoL", L.form.geoL);
+  cmSet("cmOpenBtn", L.form.btn); cmSet("cmFormNote", L.form.note);
+  var nm = document.getElementById("cmName"); if(nm && !nm.value) nm.value = L.form.defName;
+  var ur = document.getElementById("cmUrl"); if(ur && !ur.value) ur.value = L.form.defUrl;
+  var sc = document.getElementById("cmSector"); if(sc && !sc.value) sc.value = L.form.defSector;
+  var ge = document.getElementById("cmGeo"); if(ge && !ge.value) ge.value = L.form.defGeo;
+}
+
+function renderCorpMainBody(){
+  var L = cmL();
+  var body = document.getElementById("cmBody");
+  if(!body) return;
+  var html = "";
+  if(CM.tab === "inbox"){
+    var ib = L.inbox, tk = ib.tickets[CM.ticket] || ib.tickets[0];
+    html = '<div class="cm-body">'+
+      '<div class="cm-inbox"><div class="cm-label">'+esc(ib.listT)+'</div>'+
+        ib.tickets.map(function(x, i){
+          return '<button type="button" class="cm-tk" data-cm-ticket="'+i+'" aria-pressed="'+(i===CM.ticket)+'">'+
+            '<span class="id">'+esc(x.id)+'</span><b>'+esc(x.q)+'</b><span class="st '+esc(x.st)+'">'+esc(x.stl)+'</span></button>';
+        }).join("")+
+      '</div>'+
+      '<div class="cm-detail">'+
+        '<div class="cm-tk-h"><span class="id">'+esc(tk.id)+'</span><span class="cat">'+esc(tk.cat)+'</span><span class="st '+esc(tk.st)+'">'+esc(tk.stl)+'</span></div>'+
+        '<p class="cm-q">'+esc(tk.q)+'</p>'+
+        '<div class="cm-draft"><span class="lbl">'+esc(ib.draftT)+'</span>'+esc(tk.draft)+
+          '<div class="cm-src">'+tk.src.map(function(s){ return '<span>'+esc(ib.srcT+" · "+s)+'</span>'; }).join("")+'</div></div>'+
+        '<div class="cm-meta"><b>'+esc(ib.stepT)+'</b></div>'+
+        '<div class="cm-step">'+ib.steps.map(function(s, i){ return '<span'+(i<=tk.step?' class="on"':'')+'>'+(i+1)+'. '+esc(s)+'</span>'; }).join("")+'</div>'+
+        '<div class="cm-meta"><span class="route-badge '+esc(tk.rb)+'">'+esc(tk.rbl)+'</span><span><b>'+esc(ib.routeT)+':</b> '+esc(tk.route)+'</span></div>'+
+      '</div></div>';
+  } else if(CM.tab === "approvals"){
+    var ap = L.approvals, dec = CM.ppr;
+    var selOpts = ap.types.map(function(x, i){
+      var sel = (CM.pprType === x) || (CM.pprType == null && i === 5);
+      return '<option'+(sel?' selected':'')+'>'+esc(x)+'</option>';
+    }).join("");
+    var badge = "", bh = "";
+    if(dec){
+      var bl = ""; ap.btns.forEach(function(b){ if(b.id===dec.decision) bl=b.l; });
+      var stCls = dec.decision==="approve" ? "st-auto" : dec.decision==="reject" ? "st-human" : "st-draft";
+      badge = '<span class="st '+stCls+'">'+esc(bl)+'</span>';
+      bh = '<div class="cm-result">'+esc(ap.result[dec.decision])+'</div>'+
+        '<div class="cm-meta"><b>'+esc(ap.typeL)+':</b> <span>'+esc(dec.type)+'</span></div>'+
+        '<div class="cm-meta"><button type="button" class="cm-tab" data-cm-ppr-reset="1">↻</button></div>';
+    } else {
+      bh = '<div class="cm-meta"><label for="cmPprType"><b>'+esc(ap.typeL)+'</b></label>'+
+        '<select id="cmPprType" class="cm-sel">'+selOpts+'</select></div>'+
+        '<div class="cm-demo-btns cm-appr-btns">'+ap.btns.map(function(b){
+          return '<button type="button" data-cm-approve="'+esc(b.id)+'"'+(b.cls==="primary"?' class="cs-primary"':'')+'>'+esc(b.l)+'</button>';
+        }).join("")+'</div>';
+    }
+    var hist = CM.pprHistory.length
+      ? CM.pprHistory.map(function(h){ return '<div class="cm-hist"><b>'+esc(h.label)+'</b><span>'+esc(h.when)+'</span></div>'; }).join("")
+      : '<p class="cm-p">'+esc(ap.historyEmpty)+'</p>';
+    html = '<div class="cm-appr">'+
+      '<div class="cm-label">'+esc(ap.t)+'</div><p class="cm-p">'+esc(ap.sub)+'</p>'+
+      '<div class="cm-appr-card">'+
+        '<div class="cm-tk-h"><span class="id">'+esc(ap.item.id)+'</span><span class="cat">'+esc(ap.item.type)+'</span>'+badge+'</div>'+
+        '<p class="cm-q">'+esc(ap.item.title)+'</p><p class="cm-p">'+esc(ap.item.body)+'</p>'+bh+
+      '</div>'+
+      '<div class="cm-label" style="margin-top:10px">'+esc(ap.historyT)+'</div>'+hist+
+      '<p class="cm-p" style="margin-top:8px">'+esc(ap.rule)+'</p>'+
+    '</div>';
+  } else if(CM.tab === "widget"){
+    var w = L.widget;
+    var snippet = '<script src="https://api.aidodo.kr/v1/cs-suite/widget.js" data-tenant="sample-company" data-lang="'+state.lang+'" defer></'+'script>';
+    html = '<div class="cm-widget">'+
+      '<div class="cm-label">'+esc(w.t)+'</div><p class="cm-p">'+esc(w.sub)+'</p>'+
+      '<div class="cm-kpis" style="margin-top:9px">'+
+        '<div class="cm-kpi"><span class="l">'+esc(w.tenantL)+'</span><code>sample-company</code></div>'+
+        '<div class="cm-kpi"><span class="l">'+esc(w.langL)+'</span><code>'+esc(state.lang)+'</code></div>'+
+        '<div class="cm-kpi"><span class="l">'+esc(w.linkT)+'</span><code>'+esc(cmTpl(w.link))+'</code></div>'+
+      '</div>'+
+      '<div class="cm-label" style="margin-top:10px">'+esc(w.snippetL)+'</div>'+
+      '<div class="cm-code"><code id="cmSnippet">'+esc(snippet)+'</code>'+
+        '<button type="button" class="qbtn" style="border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:#fff" data-cm-copy="1">'+esc(CM.copied ? w.copiedL : w.copyL)+'</button></div>'+
+      '<p class="cm-p" style="margin-top:8px">'+esc(w.note)+'</p>'+
+    '</div>';
+  } else {
+    var d = L.dash;
+    html = '<div class="cm-dash">'+
+      '<div class="cm-kpis">'+d.kpis.map(function(k){
+        return '<div class="cm-kpi"><span class="l">'+esc(k.l)+'</span><b>'+esc(k.v)+'</b><span class="h">'+esc(k.h)+'</span></div>';
+      }).join("")+'</div>'+
+      '<div class="cm-dash-grid">'+
+        '<div class="cm-panel"><div class="cm-label">'+esc(d.recentT)+'</div>'+
+          d.recent.map(function(x, i){ return '<button type="button" class="cm-recent" data-cm-ticket="'+i+'">'+esc(x)+'</button>'; }).join("")+'</div>'+
+        '<div class="cm-panel"><div class="cm-label">'+esc(d.pprT)+'</div><p class="cm-p">'+esc(d.pprD)+'</p>'+
+          '<div class="cm-demo-btns" style="margin-top:8px"><button type="button" data-cm-tab="approvals">'+esc(L.csTabs[2].l)+' →</button></div></div>'+
+      '</div>'+
+      '<div class="cm-panel" style="margin-top:10px"><div class="cm-label">'+esc(d.secT)+'</div>'+
+        d.sec.map(function(x){ return '<div class="cm-sec">'+esc(x)+'</div>'; }).join("")+'</div>'+
+    '</div>';
+  }
+  body.innerHTML = html;
+}
+
+/* 기업 탭 이벤트 위임 */
+document.getElementById("view-corp").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-cm-tab],[data-cm-ticket],[data-cm-approve],[data-cm-copy],[data-cm-demo],[data-cm-ppr-reset],[data-cm-intake]") : null;
+  if(!b) return;
+  if(b.hasAttribute("data-cm-intake")){
+    var cat = b.getAttribute("data-cm-intake");
+    var map = { spec:"기술지원", quote:"견적 요청 (영업기회)", as:"기술지원", partner:"계약 의향" };
+    pushMainIntake(map[cat] || "기타 문의");
+    return;
+  }
+  if(b.hasAttribute("data-cm-demo")){
+    CM.routeDemo = Number(b.getAttribute("data-cm-demo")) || 0;
+    renderCorpMain(); return;
+  }
+  if(b.hasAttribute("data-cm-tab")){
+    CM.tab = b.getAttribute("data-cm-tab"); renderCorpMain(); return;
+  }
+  if(b.hasAttribute("data-cm-ticket")){
+    CM.ticket = Number(b.getAttribute("data-cm-ticket")) || 0;
+    CM.tab = "inbox"; renderCorpMain(); return;
+  }
+  if(b.hasAttribute("data-cm-approve")){
+    var dec = b.getAttribute("data-cm-approve");
+    var ap = cmL().approvals;
+    var sel = document.getElementById("cmPprType");
+    var tval = sel ? sel.value : ap.types[5];
+    var bl = ""; ap.btns.forEach(function(x){ if(x.id===dec) bl = x.l; });
+    CM.pprType = tval; CM.ppr = {decision:dec, type:tval};
+    var now = new Date();
+    var hh = ("0"+now.getHours()).slice(-2), mm = ("0"+now.getMinutes()).slice(-2);
+    CM.pprHistory.unshift({label: bl + " · " + tval, when: hh+":"+mm});
+    renderCorpMain(); return;
+  }
+  if(b.hasAttribute("data-cm-ppr-reset")){ CM.ppr = null; renderCorpMain(); return; }
+  if(b.hasAttribute("data-cm-copy")){
+    var codeEl = document.getElementById("cmSnippet");
+    var txt = codeEl ? codeEl.textContent : "";
+    var done = function(){ CM.copied = true; renderCorpMain();
+      setTimeout(function(){ CM.copied = false; renderCorpMain(); }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){
+        try{ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); }catch(e){}
+      });
+    } else { try{ var ta2=document.createElement("textarea"); ta2.value=txt; document.body.appendChild(ta2); ta2.select(); document.execCommand("copy"); document.body.removeChild(ta2); done(); }catch(e){} }
+    return;
+  }
+});
+
+document.getElementById("cmOpenBtn").addEventListener("click", function(){
+  var nm = (document.getElementById("cmName").value || "").trim();
+  var ur = (document.getElementById("cmUrl").value || "").trim();
+  var sc = (document.getElementById("cmSector").value || "").trim();
+  var ge = (document.getElementById("cmGeo").value || "").trim();
+  var q = "/sample/?type=corp&lang=" + encodeURIComponent(state.lang);
+  if(nm) q += "&name=" + encodeURIComponent(nm);
+  if(ur) q += "&url=" + encodeURIComponent(ur);
+  if(sc) q += "&sector=" + encodeURIComponent(sc);
+  if(ge) q += "&geo=" + encodeURIComponent(ge);
+  window.open(q, "_blank", "noopener");
+});
 
 /* ================= 상태 ================= */
 var state = { lang:"ko", site:"aidodo", agent:"manager", questions:0, recs:0, intakes:[], byAgent:{}, topics:{},
@@ -1454,6 +2423,7 @@ function switchView(name){
   for (var j=0;j<views.length;j++) views[j].classList.toggle("active", views[j].id==="view-"+name);
   if (name==="trace") renderTrace();
   if (name==="geo") renderGeo();
+  if (name==="corp") renderCorpMain();
 }
 
 /* ================= TRACE ================= */
@@ -1626,6 +2596,7 @@ $("langSelect").addEventListener("change", function(){
   state.lang = this.value;
   applyI18n(); renderSiteSelect(); renderChips(); renderAgentGrid(); renderScenarios(); renderChoices(); renderCategories(); agentHeader(); updateSessionPanel(); renderTrace(); renderGeo();
   setAgent(state.agent,{keepLog:false});
+  renderCorpMain();
   $("receiptBox").innerHTML="";
 });
 
@@ -1641,7 +2612,7 @@ $("langSelect").addEventListener("change", function(){
   if (agent && agentMeta(agent).id===agent) state.agent = agent;
   else if (state.site !== "aidodo") state.agent = state.site;
   setAgent(state.agent);
-  updateSessionPanel(); renderTrace(); renderGeo();
+  updateSessionPanel(); renderTrace(); renderGeo(); renderCorpMain();
 })();
 </script>
 <script>
@@ -1760,7 +2731,7 @@ $("langSelect").addEventListener("change", function(){
 
   /* 첫 진입 해시(#view-agents 등)도 받아 준다 */
   var hash = (location.hash || "").replace(/^#/, "");
-  if (/^view-(consult|agents|trace|geo)$/.test(hash) && typeof window.switchView === "function") {
+  if (/^view-(consult|corp|agents|trace|geo)$/.test(hash) && typeof window.switchView === "function") {
     window.switchView(hash.slice(5));
   }
   paint();

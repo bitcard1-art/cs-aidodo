@@ -1,0 +1,356 @@
+{
+ "tag": "local",
+ "ok": true,
+ "checks": [
+  {
+   "name": "corp: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "corp: 하단 CTA 문구·링크 유지",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "corp: 기업 전용 섹션·데이터 반영",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "store: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "store: 하단 CTA 문구·링크 유지",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "store: 기업 전용 섹션·데이터 반영",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "public: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "public: 하단 CTA 문구·링크 유지",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "public: 기업 전용 섹션·데이터 반영",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "main: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "main: 기업 B2B 탭·섹션 반영",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "main: 기업 샘플 연결(/sample/?type=corp)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "main: 콘솔·kamf 연결",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "corp: 기업 전용 섹션 표시",
+   "pass": true,
+   "detail": "False"
+  },
+  {
+   "name": "corp: B2B 4대 전용 창구 4개",
+   "pass": true,
+   "detail": "['제품·기술 사양', '견적·MOQ·납기', 'A/S·유지보수', '거래·파트너십']"
+  },
+  {
+   "name": "corp: 지식베이스 소스 5개",
+   "pass": true,
+   "detail": "5"
+  },
+  {
+   "name": "corp: 라우팅 레인 3 · 규칙 7 · 데모 4",
+   "pass": true,
+   "detail": "(3, 7, 4)"
+  },
+  {
+   "name": "corp: CS 콘솔 탭 4개(대시보드·인박스·PPR·위젯)",
+   "pass": true,
+   "detail": "['고객센터 대시보드', '접수·상담 처리', '예외 승인(PPR)', '홈페이지 위젯·설치']"
+  },
+  {
+   "name": "corp: 대시보드 KPI 4 · 개통 흐름 3단계",
+   "pass": true,
+   "detail": "(4, 3)"
+  },
+  {
+   "name": "corp: 개통 흐름에 kamf 로그인·콘솔 링크",
+   "pass": true,
+   "detail": "['https://kamf.aidodo.kr/?mode=owner', 'https://cloud.aidodo.kr/cs/']"
+  },
+  {
+   "name": "corp: 하단 CTA 제목 유지",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "corp: 하단 CTA 버튼/링크 유지",
+   "pass": true,
+   "detail": "('kamf.aidodo.kr 로그인·동의하기', 'https://kamf.aidodo.kr/?mode=owner')"
+  },
+  {
+   "name": "corp: 하단 CTA 안내 유지",
+   "pass": true,
+   "detail": "('별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.', '지금 kamf.aidodo.kr에 로그인해 동의하시면 베스트에프에이(주) 전용 AI 고객센터가 바로 정상 가동됩니다')"
+  },
+  {
+   "name": "corp: 매장용 표현(예약·영업시간·사장님·매장) 없음",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "corp: 채팅 빠른 질문 = B2B 4대 창구",
+   "pass": true,
+   "detail": "['제품·기술 사양', '견적·MOQ·납기', 'A/S·유지보수', '거래·파트너십']"
+  },
+  {
+   "name": "corp: 지식베이스 실측 시각 반영",
+   "pass": true,
+   "detail": "bestfa.co.kr · 읽음 · 자동 점검 2026-12-18 22:00"
+  },
+  {
+   "name": "corp: 1440 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "corp: 1440 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "corp: 창구 질문 → 채팅 응답 + 근거 표시",
+   "pass": true,
+   "detail": "시범 응답\n\n공개 카탈로그와 시험성적서 기준으로 안내드립니다. 정밀가공은 재질·표면처리·허용공차(±0.01~0.05mm)·검사성적서가 핵심 기준입니다. KS·ISO 9001·ISO 14001·KC 인증은 지식베이스에서 해당 여부를 확인해 인증서 원본 링크와 함께 제시하고, 상세 도면은 "
+  },
+  {
+   "name": "corp: 인박스 4건 + AI 답변 초안",
+   "pass": true,
+   "detail": "치수 허용공차와 KS·ISO 인증서 요청"
+  },
+  {
+   "name": "corp: 티켓 선택 → 상세 전환",
+   "pass": true,
+   "detail": "납품 후 불량 3건 A/S 접수"
+  },
+  {
+   "name": "corp: PPR 예외 승인 — 승인/반려/승인 없이 이관만 3버튼 · 승인 유형 6",
+   "pass": true,
+   "detail": "(['승인', '반려', '승인 없이 이관만'], 6)"
+  },
+  {
+   "name": "corp: 반려 결정 → 결과·승인 이력 기록",
+   "pass": true,
+   "detail": "{'res': '반려했습니다 — 사유가 담당자에게 전달되고 감사로그·TRACE에 남았습니다(시범).', 'hist': 1}"
+  },
+  {
+   "name": "corp: 위젯 설치 코드(테넌트 slug·data-lang) · 복사 버튼",
+   "pass": true,
+   "detail": "<script src=\"https://api.aidodo.kr/v1/cs-suite/widget.js\" data-tenant=\"bestfa\" data-lang=\"ko\" defer></script>"
+  },
+  {
+   "name": "corp: 복사 클릭 → 복사됨 표시",
+   "pass": true,
+   "detail": "복사했습니다"
+  },
+  {
+   "name": "corp: 라우팅 데모 → 승인선 하이라이트",
+   "pass": true,
+   "detail": "{'hot': 'PPR 승인선', 'out': '라인 중단 긴급 클레임\\n대표 승인선\\nCS 팀장 즉시 이관 → 대표 최종 승인선 · PPR 기록'}"
+  },
+  {
+   "name": "corp lang en: 렌더·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'en', 'over': 0, 'title': 'Four dedicated B2B windows', 'wins': 4, 'kb': 5, 'tabs': 4}, [])"
+  },
+  {
+   "name": "corp lang en: 번역 제목 반환",
+   "pass": true,
+   "detail": "Four dedicated B2B windows"
+  },
+  {
+   "name": "corp lang ja: 렌더·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ja', 'over': 0, 'title': 'B2B専用 4つの窓口', 'wins': 4, 'kb': 5, 'tabs': 4}, [])"
+  },
+  {
+   "name": "corp lang ja: 번역 제목 반환",
+   "pass": true,
+   "detail": "B2B専用 4つの窓口"
+  },
+  {
+   "name": "corp lang vi: 렌더·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'vi', 'over': 0, 'title': 'Bốn cửa chuyên biệt B2B', 'wins': 4, 'kb': 5, 'tabs': 4}, [])"
+  },
+  {
+   "name": "corp lang vi: 번역 제목 반환",
+   "pass": true,
+   "detail": "Bốn cửa chuyên biệt B2B"
+  },
+  {
+   "name": "corp lang zh: 렌더·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'zh', 'over': 0, 'title': 'B2B 4 大专用窗口', 'wins': 4, 'kb': 5, 'tabs': 4}, [])"
+  },
+  {
+   "name": "corp lang zh: 번역 제목 반환",
+   "pass": true,
+   "detail": "B2B 4 大专用窗口"
+  },
+  {
+   "name": "corp lang ko: 렌더·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ko', 'over': 0, 'title': 'B2B 4대 전용 창구', 'wins': 4, 'kb': 5, 'tabs': 4}, [])"
+  },
+  {
+   "name": "corp 390: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "corp 390: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "corp 390 PPR 탭: 넘침·잘림 0",
+   "pass": true,
+   "detail": "{'over': 0, 'clipped': [], 'innerW': 390}"
+  },
+  {
+   "name": "corp 390 위젯 탭: 넘침·잘림 0",
+   "pass": true,
+   "detail": "{'over': 0, 'clipped': [], 'innerW': 390}"
+  },
+  {
+   "name": "store: 기업 전용 섹션 숨김 · 번호 3 유지",
+   "pass": true,
+   "detail": "(True, '3')"
+  },
+  {
+   "name": "store: CTA 유지 · 넘침 0",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "public: 기업 전용 섹션 숨김 · 번호 3 유지",
+   "pass": true,
+   "detail": "(True, '3')"
+  },
+  {
+   "name": "public: CTA 유지 · 넘침 0",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "main corp: 탭 전환 → view-corp 활성",
+   "pass": true,
+   "detail": "중소기업(B2B) 전용 AI 고객센터"
+  },
+  {
+   "name": "main corp: 4대 창구·지식베이스·라우팅·콘솔 구성",
+   "pass": true,
+   "detail": "{'active': 'view-corp', 'over': 0, 'wins': 4, 'kb': 5, 'lanes': 3, 'rows': 7, 'tabs': 4, 'kpis': 4, 'flow': 3, 'sample': '/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4(%EC%A3%BC)&url=http%3A%2F%2Fwww.bestfa.co.kr&type=corp&sector=%EC%A0%9C%EC%A1%B0%C2%B7%EC%A0%95%EB%B0%80%EA%B0%80%EA%B3%B5&geo=%EC%B0%BD%EC%9B%90&lang=ko', 'desc': '중소기업(B2B) 전용 AI 고객센터'}"
+  },
+  {
+   "name": "main corp: 샘플 링크에 type=corp + 회사 정보",
+   "pass": true,
+   "detail": "/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4(%EC%A3%BC)&url=http%3A%2F%2Fwww.bestfa.co.kr&type=corp&sector=%EC%A0%9C%EC%A1%B0%C"
+  },
+  {
+   "name": "main corp: 1440 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "main corp: 1440 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "main corp: PPR 예외 승인 3버튼·유형 6",
+   "pass": true,
+   "detail": "{'btns': ['승인', '반려', '승인 없이 이관만'], 'opts': 6}"
+  },
+  {
+   "name": "main corp: 승인 없이 이관만 → 결과 표시",
+   "pass": true,
+   "detail": "승인 없이 담당자에게만 이관했습니다 — 대화에 이관 기록이 남고 승인 대기는 닫혔습니다(시범)."
+  },
+  {
+   "name": "main corp: 위젯 설치 코드 표시",
+   "pass": true,
+   "detail": "<script src=\"https://api.aidodo.kr/v1/cs-suite/widget.js\" data-tenant=\"sample-company\" data-lang=\"ko\" defer></script>"
+  },
+  {
+   "name": "main corp: 라우팅 데모 하이라이트",
+   "pass": true,
+   "detail": "담당자 이관"
+  },
+  {
+   "name": "main corp lang en: 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'en', 'over': 0, 'title': 'AI customer centre for SMEs (B2B)'}, [])"
+  },
+  {
+   "name": "main corp lang ja: 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ja', 'over': 0, 'title': '中小企業（B2B）専用 AIカスタマーセンター'}, [])"
+  },
+  {
+   "name": "main corp lang vi: 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'vi', 'over': 0, 'title': 'Trung tâm CSKH AI dành riêng cho doanh nghiệp (B2B)'}, [])"
+  },
+  {
+   "name": "main corp lang zh: 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'zh', 'over': 0, 'title': '中小企业（B2B）专属 AI 客服中心'}, [])"
+  },
+  {
+   "name": "main corp lang ko: 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ko', 'over': 0, 'title': '중소기업(B2B) 전용 AI 고객센터'}, [])"
+  },
+  {
+   "name": "main corp 390: 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'over': 0, 'active': 'view-corp'}, [])"
+  },
+  {
+   "name": "main: 상담 탭 회귀 없음",
+   "pass": true,
+   "detail": "{'active': 'view-consult', 'over': 0, 'log': True}"
+  },
+  {
+   "name": "콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}
