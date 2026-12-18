@@ -118,7 +118,7 @@
    "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 서울식당 전용 AI 예약·문의 매니저가 바로 정상 가동됩니다."
   },
   {
-   "name": "store: 본문에 승인 대기 표현 없음",
+   "name": "store: 하단 CTA에 승인 대기 표현 없음",
    "pass": true,
    "detail": "승인 count=0"
   },
@@ -163,7 +163,7 @@
    "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 베스트에프에이(주) 전용 AI 고객센터가 바로 정상 가동됩니다"
   },
   {
-   "name": "corp: 본문에 승인 대기 표현 없음",
+   "name": "corp: 하단 CTA에 승인 대기 표현 없음",
    "pass": true,
    "detail": "승인 count=0"
   },
@@ -208,7 +208,7 @@
    "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 전주시청 전용 AI 민원 안내가 바로 정상 가동됩니다"
   },
   {
-   "name": "public: 본문에 승인 대기 표현 없음",
+   "name": "public: 하단 CTA에 승인 대기 표현 없음",
    "pass": true,
    "detail": "승인 count=0"
   },
