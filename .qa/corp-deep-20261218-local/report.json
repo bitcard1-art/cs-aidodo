@@ -283,6 +283,11 @@
    "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
   },
   {
+   "name": "main: ☰ 로 사이드 메뉴 열림",
+   "pass": true,
+   "detail": "csRail"
+  },
+  {
    "name": "main corp: 탭 전환 → view-corp 활성",
    "pass": true,
    "detail": "중소기업(B2B) 전용 AI 고객센터"
@@ -358,9 +363,9 @@
    "detail": "({'over': 0, 'active': 'view-corp'}, [])"
   },
   {
-   "name": "main: 상담 탭 회귀 없음",
+   "name": "main: 상담 화면 회귀 없음 · 드로어 닫힘",
    "pass": true,
-   "detail": "{'active': 'view-consult', 'over': 0, 'log': True}"
+   "detail": "{'active': 'view-consult', 'over': 0, 'log': True, 'railOpen': False}"
   },
   {
    "name": "콘솔·페이지 오류 0",

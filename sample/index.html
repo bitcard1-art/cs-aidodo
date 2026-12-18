@@ -42,40 +42,34 @@ p{margin:0}
 .demo-bar b{font-weight:800}
 .demo-bar .sep{color:#c99a3c}
 
-/* ── header ───────────────────────────────────── */
-header.top{background:linear-gradient(120deg,#0f1e40,#17305c 55%,#0d2a45);color:#fff;padding:18px 0 26px}
-.top-inner{max-width:1200px;margin:0 auto;padding:0 20px}
-.brand-row{display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand-id{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#c6d2e8}
-.brand-id .dot{width:22px;height:22px;border-radius:7px;background:var(--accent);display:inline-flex;
-  align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#04302a}
+/* ── header — 2026-12-18 ☰ 사이드 메뉴 중심 단일 바 ─────────── */
+header.top{background:linear-gradient(120deg,#0f1e40,#17305c 55%,#0d2a45);color:#fff}
+.top-inner{max-width:1200px;margin:0 auto;padding:0 20px;min-height:58px;display:flex;align-items:center;gap:10px}
+.brand-id{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;color:#e8f0fb;letter-spacing:.05em;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-id .dot{width:24px;height:24px;border-radius:7px;background:var(--accent);display:inline-flex;
+  align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#04302a;flex:0 0 auto}
+.brand-id small{font-weight:600;color:#9fb2d2;font-size:11px;letter-spacing:.02em}
 .lang-pick{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.4);
-  border-radius:10px;padding:0 8px;min-height:38px;background:rgba(255,255,255,.1)}
+  border-radius:10px;padding:0 8px;min-height:36px;background:rgba(255,255,255,.1);flex:0 0 auto;margin-left:auto}
 .lang-pick span[aria-hidden]{font-size:13px;line-height:1}
-.lang-pick select{min-height:36px;border:0;background:transparent;color:#fff;padding:0 20px 0 2px;font-weight:700;
+.lang-pick select{min-height:34px;border:0;background:transparent;color:#fff;padding:0 20px 0 2px;font-weight:700;
   appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/></svg>");
   background-repeat:no-repeat;background-position:right 4px center}
 .lang-pick select option{color:#111f3c}
-.org{margin-top:18px}
-.org .kind{display:inline-flex;align-items:center;gap:6px;background:rgba(94,234,212,.14);
-  border:1px solid rgba(94,234,212,.45);color:#a7f3e6;font-size:11.5px;font-weight:800;
+/* 기관·기업 제목 — 본문 상단 (헤더는 ☰·브랜드·언어만) */
+.org{margin:0 0 16px;padding:2px 0 0}
+.org .kind{display:inline-flex;align-items:center;gap:6px;background:var(--navy);
+  border:1px solid var(--navy);color:#a7f3e6;font-size:11.5px;font-weight:800;
   padding:3px 10px;border-radius:999px;letter-spacing:.02em}
-.org h1{margin-top:10px;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.02em}
-.org h1 .lbl{color:#5eead4}
-.org .meta{margin-top:10px;display:flex;gap:7px 9px;flex-wrap:wrap;align-items:center}
-.org .meta .mtag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
-  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#dbe6f7;max-width:100%}
-.org .meta .mbasis{color:#9fb2d2;font-size:12.5px}
-.org .meta a{color:#a7f3e6;text-decoration:none;font-size:12.5px}
+.org h1{margin-top:8px;font-size:clamp(21px,3.2vw,28px);letter-spacing:-.02em;color:var(--ink)}
+.org h1 .lbl{color:var(--accent-ink)}
+.org .meta{margin-top:9px;display:flex;gap:7px 9px;flex-wrap:wrap;align-items:center}
+.org .meta .mtag{background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#33415c;max-width:100%}
+.org .meta .mbasis{color:var(--muted);font-size:12.5px}
+.org .meta a{color:var(--accent-ink);text-decoration:none;font-size:12.5px}
 .org .meta a:hover{text-decoration:underline}
-.preset-bar{max-width:1200px;margin:0 auto;padding:10px 20px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.preset-bar[hidden]{display:none}
-.preset-bar .plbl{font-size:11.5px;font-weight:800;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
-.preset-bar button{border:1px solid var(--line);background:#fff;color:#33415c;border-radius:999px;
-  padding:4px 11px;font-size:12px;font-weight:700}
-.preset-bar button:hover{border-color:var(--accent);color:var(--accent-ink)}
-.preset-bar button[aria-pressed="true"]{background:#0f1e40;border-color:#0f1e40;color:#fff}
 
 /* ── layout ───────────────────────────────────── */
 main{max-width:1200px;margin:0 auto;padding:22px 20px 44px}
@@ -444,6 +438,79 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
   .typing i{animation:none}
 }
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================================================
+   2026-12-18 — ☰ 사이드 드로어 (cs.aidodo.kr 메인과 같은 테마 문법)
+   기본 접힘 · ☰ 클릭 시 300px 열림 · 베일·✕·ESC·메뉴 클릭으로 닫힘
+   ============================================================ */
+.cs-rail{position:fixed;top:0;left:-320px;bottom:0;width:min(300px,86vw);z-index:46;
+  background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;
+  transition:left .22s ease;visibility:hidden;box-shadow:0 24px 60px -28px rgba(15,23,42,.5)}
+.cs-rail .rail-top{flex:0 0 auto;height:66px;display:flex;align-items:center;gap:10px;
+  padding:0 12px 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.cs-rail .rail-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.cs-rail .rail-brand .brand-mark{width:26px;height:26px;flex:0 0 auto}
+.cs-rail .rail-brand span{display:flex;flex-direction:column;line-height:1.16;min-width:0}
+.cs-rail .rail-brand b{font-size:14.5px;font-weight:800;letter-spacing:.13em;color:var(--navy)}
+.cs-rail .rail-brand i{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-rail .rail-x{margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:30px;height:30px;border-radius:9px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto;
+  align-items:center;justify-content:center;display:inline-flex}
+.cs-rail .rail-nav{padding:14px 11px 12px;display:flex;flex-direction:column;gap:15px;flex:1 1 auto;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#D7DEE8 transparent}
+.cs-rail .rail-nav::-webkit-scrollbar{width:9px}
+.cs-rail .rail-nav::-webkit-scrollbar-thumb{background:#D7DEE8;border-radius:9px;border:3px solid #fff}
+.cs-rail .rail-nav::-webkit-scrollbar-track{background:transparent}
+.cs-rail .rail-grp{display:flex;flex-direction:column;gap:1px}
+.cs-rail .rail-grp[hidden]{display:none}
+.cs-rail .rail-h{margin:0 0 5px;padding:0 8px;font-size:10.2px;font-weight:850;letter-spacing:.11em;
+  text-transform:uppercase;color:#8A97AB;line-height:1.6}
+.cs-rail .rail-a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:9px;
+  text-decoration:none;color:#3D4A63;font-size:13.4px;font-weight:640;line-height:1.4;
+  transition:background .14s,color .14s}
+.cs-rail .rail-a > b{flex:0 0 14px;font-size:10.4px;font-weight:850;color:#B7C1CF;
+  font-variant-numeric:tabular-nums;text-align:right}
+.cs-rail .rail-a > span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.cs-rail .rail-a:hover{background:var(--surface2);color:var(--navy)}
+.cs-rail .rail-a[aria-current="true"]{background:#E8F4F2;color:var(--accent-ink);font-weight:800}
+.cs-rail .rail-a[aria-current="true"] > b{color:#B08344}
+.cs-rail .rail-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 8px}
+.cs-rail .rail-seg a{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;
+  border-radius:9px;border:1px solid var(--line);background:#fff;color:#3D4A63;text-decoration:none;
+  font-size:12px;font-weight:700;line-height:1.3;min-width:0}
+.cs-rail .rail-seg a:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.cs-rail .rail-seg a[aria-current="page"]{background:#0f1e40;border-color:#0f1e40;color:#fff}
+.cs-rail .rail-presets{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px}
+.cs-rail .rail-presets[hidden]{display:none}
+.cs-rail .rail-presets button{border:1px solid var(--line);background:#fff;color:#33415c;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.cs-rail .rail-presets button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.cs-rail .rail-presets button[aria-pressed="true"]{background:#0f1e40;border-color:#0f1e40;color:#fff}
+.cs-rail .rail-plat{display:flex;flex-direction:column;gap:4px;padding:6px 9px 8px;border-radius:9px}
+.cs-rail .rail-plat:hover{background:var(--surface2)}
+.cs-rail .rail-plat-k{font-size:12.6px;font-weight:800;color:var(--navy);letter-spacing:.01em}
+.cs-rail .rail-plat-l{display:flex;flex-wrap:wrap;gap:4px}
+.cs-rail .rail-plat-l a{text-decoration:none;font-size:10.8px;font-weight:700;letter-spacing:.02em;color:#3D4A63;
+  padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.cs-rail .rail-plat-l a:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.cs-rail .rail-foot{flex:0 0 auto;padding:8px 11px 14px;background:#fff;border-top:1px solid var(--line)}
+.cs-rail .rail-cta{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;
+  padding:11px 13px;border:0;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;
+  font-family:inherit;font-size:13.2px;font-weight:750;line-height:1.35;text-align:left;cursor:pointer}
+.cs-rail .rail-cta:hover{background:var(--navy2)}
+.cs-rail .rail-cta span{display:flex;flex-direction:column;min-width:0}
+.cs-rail .rail-cta i{font-style:normal;font-size:10px;font-weight:600;color:#AEBBD0;letter-spacing:.02em}
+.cs-rail .rail-cta b{font-weight:700;color:#D9BE93;flex:0 0 auto}
+.rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:45}
+.rail-veil[hidden]{display:none}
+.rail-toggle{display:inline-flex;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(255,255,255,.45);
+  border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.rail-toggle:hover{background:#eef1f7}
+.rail-toggle svg{width:19px;height:19px}
+body.rail-open .cs-rail{left:0;visibility:visible}
+body.rail-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.cs-rail{transition:none}}
+@media (max-width:560px){.brand-id small{display:none}}
 </style>
 </head>
 <body>
@@ -456,44 +523,100 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
   </div>
 </div>
 
-<header class="top">
-  <div class="top-inner">
-    <div class="brand-row">
-      <div class="brand-id"><span class="dot">AI</span> AIDODO · cs.aidodo.kr</div>
-      <label class="lang-pick" for="langSelect">
-        <span aria-hidden="true">🌐</span>
-        <select id="langSelect" aria-label="언어 선택 · Language">
-          <option value="ko">KO</option>
-          <option value="en">EN</option>
-          <option value="ja">JA</option>
-          <option value="vi">VI</option>
-          <option value="zh">ZH</option>
-        </select>
-      </label>
+<!-- ☰ 사이드 드로어 — 고객센터 · 샘플 유형 전환 · 캄프 · AIDODO 패밀리. 기본 접힘 -->
+<aside class="cs-rail" id="sampleRail" aria-label="샘플 메뉴 · Sample menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="https://cs.aidodo.kr/" aria-label="AIDODO AI CS">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AIDODO</b><i>CS · SAMPLE</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="메뉴 닫기 · Close menu">✕</button>
+  </div>
+  <nav class="rail-nav" aria-label="샘플 메뉴 · Sample menu">
+    <div class="rail-grp">
+      <p class="rail-h" data-k="railhCs">고객센터</p>
+      <a class="rail-a" href="https://cs.aidodo.kr/"><b>01</b><span data-k="railCsHome">CS 메인 홈</span></a>
+      <a class="rail-a" href="https://cs.aidodo.kr/#view-corp"><b>02</b><span data-k="railCorp">기업 B2B CS</span></a>
+      <a class="rail-a" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer"><b>03</b><span data-k="railKamf">캄프 로그인·동의</span></a>
     </div>
-    <div class="org">
-      <span class="kind" id="kindChip">기업</span>
-      <h1><span id="orgName">—</span> <span class="lbl" data-k="h1lbl">AI 고객센터 샘플</span></h1>
-      <div class="meta">
-        <span class="mtag" id="orgSector" hidden></span>
-        <span class="mtag" id="orgGeo" hidden></span>
-        <span class="mbasis" data-k="metaBasis">공개 홈페이지 기준 자동 구성 · 실계약 아님</span>
-        <a id="orgHost" rel="noopener noreferrer nofollow"></a>
+    <div class="rail-grp">
+      <p class="rail-h" data-k="railhType">샘플 유형 전환</p>
+      <div class="rail-seg" role="group" aria-label="샘플 유형 전환">
+        <a data-sample-type="store" href="#"><span data-k="railTypeStore">매장</span></a>
+        <a data-sample-type="corp" href="#"><span data-k="railTypeCorp">기업 B2B</span></a>
+        <a data-sample-type="public" href="#"><span data-k="railTypePublic">공공기관</span></a>
       </div>
     </div>
+    <div class="rail-grp" id="presetWrap" hidden>
+      <p class="rail-h" data-k="presetLbl">예시 보기</p>
+      <div class="rail-presets" id="presetBar" role="group" aria-label="예시 보기" hidden>
+        <button type="button" data-preset="0">케이알시스</button>
+        <button type="button" data-preset="1">코스메카코리아</button>
+        <button type="button" data-preset="2">전주시청</button>
+        <button type="button" data-preset="3">AIDODO</button>
+        <button type="button" data-preset="4">익산 서울식당</button>
+      </div>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h" data-k="railhPlat">AIDODO 플랫폼</p>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-k="railTrade">거래·매출</span>
+        <span class="rail-plat-l"><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://pay.aidodo.kr/">Pay</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-k="railOps">AI 운영·BPO</span>
+        <span class="rail-plat-l"><a href="https://axc.aidodo.kr/">AXC</a><a href="https://cloud.aidodo.kr/">AX Cloud</a><a href="https://bpo.aidodo.kr/">BPO</a><a href="https://cs.aidodo.kr/" aria-current="page">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k" data-k="railPlaces">매장·검색·기록</span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://showcase.aidodo.kr/">Showcase</a></span>
+      </div>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h" data-k="railhLink">연결 · 계정</p>
+      <a class="rail-a" href="https://aidodo.kr/"><span data-k="railHub">대표 허브 · aidodo.kr</span></a>
+      <a class="rail-a" href="https://cloud.aidodo.kr/account/?next=https%3A%2F%2Fcs.aidodo.kr%2F"><span data-k="railSso">통합 회원 (SSO)</span></a>
+    </div>
+  </nav>
+  <div class="rail-foot">
+    <a class="rail-cta" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer">
+      <span><span data-k="railCta">캄프 로그인·동의하기</span><i data-k="railCtaSub">kamf.aidodo.kr · 바로 개통</i></span><b aria-hidden="true">→</b>
+    </a>
+  </div>
+</aside>
+<div class="rail-veil" id="sampleRailVeil" data-rail-close hidden></div>
+<noscript><style>.cs-rail,.rail-veil,.rail-toggle{display:none}</style></noscript>
+
+<header class="top">
+  <div class="top-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="sampleRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="brand-id"><span class="dot">AI</span> AIDODO AI CS <small>cs.aidodo.kr/sample</small></div>
+    <label class="lang-pick" for="langSelect">
+      <span aria-hidden="true">🌐</span>
+      <select id="langSelect" aria-label="언어 선택 · Language">
+        <option value="ko">KO</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="vi">VI</option>
+        <option value="zh">ZH</option>
+      </select>
+    </label>
   </div>
 </header>
 
-<div class="preset-bar" id="presetBar" role="group" aria-label="예시 보기" hidden>
-  <span class="plbl" data-k="presetLbl">예시 보기</span>
-  <button type="button" data-preset="0">케이알시스</button>
-  <button type="button" data-preset="1">코스메카코리아</button>
-  <button type="button" data-preset="2">전주시청</button>
-  <button type="button" data-preset="3">AIDODO</button>
-  <button type="button" data-preset="4">익산 서울식당</button>
-</div>
-
 <main>
+  <div class="org">
+    <span class="kind" id="kindChip">기업</span>
+    <h1><span id="orgName">—</span> <span class="lbl" data-k="h1lbl">AI 고객센터 샘플</span></h1>
+    <div class="meta">
+      <span class="mtag" id="orgSector" hidden></span>
+      <span class="mtag" id="orgGeo" hidden></span>
+      <span class="mbasis" data-k="metaBasis">공개 홈페이지 기준 자동 구성 · 실계약 아님</span>
+      <a id="orgHost" rel="noopener noreferrer nofollow"></a>
+    </div>
+  </div>
   <div class="grid-top">
     <!-- ① GEO 진단 요약 -->
     <section class="panel" aria-labelledby="geoH">
@@ -739,6 +862,11 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
       unseenLvlCorp:"AI 미인식 · 공개 정보 없음",
       unseenNoteCorp:"공개 홈페이지를 찾지 못해 16항목을 읽지 못했습니다. 홈페이지 주소를 넣으면 그 자리에서 실측합니다. 지금은 AI가 인용할 페이지가 없어 <b>0/100</b>입니다.",
       presetLbl:"예시 보기",
+      railhCs:"고객센터", railCsHome:"CS 메인 홈", railCorp:"기업 B2B CS", railKamf:"캄프 로그인·동의",
+      railhType:"샘플 유형 전환", railTypeStore:"매장", railTypeCorp:"기업 B2B", railTypePublic:"공공기관",
+      railhPlat:"AIDODO 플랫폼", railTrade:"거래·매출", railOps:"AI 운영·BPO", railPlaces:"매장·검색·기록",
+      railhLink:"연결 · 계정", railHub:"대표 허브 · aidodo.kr", railSso:"통합 회원 (SSO)",
+      railCta:"캄프 로그인·동의하기", railCtaSub:"kamf.aidodo.kr · 바로 개통",
       store:{
         kindStore:"소상공인 매장",
         demoNotice:"공개 매장 정보·KAMF 디렉토리 기반 시범 샘플 · 사장님 동의 전 대외 비공개 · 공식 제휴 아님",
@@ -880,6 +1008,11 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
       unseenLvlCorp:"Unseen by AI · no public page",
       unseenNoteCorp:"No public website was found, so the sixteen items could not be read. Add the website address and it is measured on the spot. For now there is no page for AI to cite, so <b>0/100</b>.",
       presetLbl:"Examples",
+      railhCs:"Customer centre", railCsHome:"CS home", railCorp:"B2B CS", railKamf:"KAMF sign-in & consent",
+      railhType:"Sample type", railTypeStore:"Store", railTypeCorp:"B2B company", railTypePublic:"Public agency",
+      railhPlat:"AIDODO platforms", railTrade:"Trade & revenue", railOps:"AI ops & BPO", railPlaces:"Places · search · records",
+      railhLink:"Contact & account", railHub:"Main hub · aidodo.kr", railSso:"Account (SSO)",
+      railCta:"Sign in & consent at KAMF", railCtaSub:"kamf.aidodo.kr · instant activation",
       store:{
         kindStore:"Small business store",
         demoNotice:"Trial sample from public store information and the KAMF directory · Not public until the owner consents · No official partnership",
@@ -1021,6 +1154,11 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
       unseenLvlCorp:"AI未認識 · 公開情報なし",
       unseenNoteCorp:"公開ホームページが見つからず、16項目を読めませんでした。URLを入れるとその場で実測します。今はAIが引用できるページがなく<b>0/100</b>です。",
       presetLbl:"例を見る",
+      railhCs:"顧客センター", railCsHome:"CS ホーム", railCorp:"企業B2B CS", railKamf:"KAMF ログイン・同意",
+      railhType:"サンプル種別", railTypeStore:"店舗", railTypeCorp:"企業B2B", railTypePublic:"公共機関",
+      railhPlat:"AIDODO プラットフォーム", railTrade:"取引・売上", railOps:"AI 運用・BPO", railPlaces:"店舗・検索・記録",
+      railhLink:"連携・アカウント", railHub:"代表ハブ · aidodo.kr", railSso:"統合会員 (SSO)",
+      railCta:"KAMF にログインして同意", railCtaSub:"kamf.aidodo.kr · すぐ開通",
       store:{
         kindStore:"小規模店舗",
         demoNotice:"公開店舗情報・KAMFディレクトリによる試験サンプル · 店主の同意前は非公開 · 公式提携ではありません",
@@ -1162,6 +1300,11 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
       unseenLvlCorp:"AI chưa nhận diện · không có trang công khai",
       unseenNoteCorp:"Không tìm thấy website công khai nên chưa đọc được 16 mục. Nhập địa chỉ website để đo ngay tại chỗ. Hiện chưa có trang để AI trích dẫn nên là <b>0/100</b>.",
       presetLbl:"Xem ví dụ",
+      railhCs:"Trung tâm CSKH", railCsHome:"Trang CS chính", railCorp:"CS B2B doanh nghiệp", railKamf:"Đăng nhập & đồng ý KAMF",
+      railhType:"Loại mẫu", railTypeStore:"Cửa hàng", railTypeCorp:"Doanh nghiệp B2B", railTypePublic:"Cơ quan công",
+      railhPlat:"Nền tảng AIDODO", railTrade:"Giao dịch & doanh thu", railOps:"Vận hành AI & BPO", railPlaces:"Cửa hàng · tìm kiếm · ghi chép",
+      railhLink:"Kết nối & tài khoản", railHub:"Cổng chính · aidodo.kr", railSso:"Thành viên hợp nhất (SSO)",
+      railCta:"Đăng nhập & đồng ý tại KAMF", railCtaSub:"kamf.aidodo.kr · kích hoạt ngay",
       store:{
         kindStore:"Hộ kinh doanh nhỏ",
         demoNotice:"Bản mẫu thử từ thông tin cửa hàng công khai và danh bạ KAMF · Chưa công khai đến khi chủ quán đồng ý · Không phải đối tác chính thức",
@@ -1303,6 +1446,11 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
       unseenLvlCorp:"AI 未识别 · 无公开信息",
       unseenNoteCorp:"未找到公开网站，无法读取 16 项。填入网站地址即可当场实测。目前没有可供 AI 引用的页面，因此为 <b>0/100</b>。",
       presetLbl:"查看示例",
+      railhCs:"客服中心", railCsHome:"CS 首页", railCorp:"企业 B2B CS", railKamf:"KAMF 登录·同意",
+      railhType:"示例类型切换", railTypeStore:"门店", railTypeCorp:"企业 B2B", railTypePublic:"公共机构",
+      railhPlat:"AIDODO 平台", railTrade:"交易·营收", railOps:"AI 运营·BPO", railPlaces:"门店·搜索·记录",
+      railhLink:"连接与账户", railHub:"主门户 · aidodo.kr", railSso:"统一会员 (SSO)",
+      railCta:"登录 KAMF 并同意", railCtaSub:"kamf.aidodo.kr · 立即开通",
       store:{
         kindStore:"小微门店",
         demoNotice:"依据公开门店信息与 KAMF 目录的试用样例 · 店主同意前不对外公开 · 非官方合作",
@@ -3245,6 +3393,24 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
     el.ctaNext.innerHTML = t("ctaNext", {name:"<b>"+esc(pretty(state.name))+"</b>"});
     el.footNote.textContent = t("footNote");
     el.lang.value = state.lang;
+    /* ☰ 사이드 메뉴 — 샘플 유형 전환 링크(현재 이름·주소·언어 유지)와 현재 유형 표시 */
+    var typeLinks = document.querySelectorAll("[data-sample-type]");
+    for (var ti=0; ti<typeLinks.length; ti++){
+      var tl = typeLinks[ti], tp = tl.getAttribute("data-sample-type");
+      if (tp === state.type){
+        var cu = new URL(location.href); cu.hash = "";
+        tl.setAttribute("href", cu.toString());
+        tl.setAttribute("aria-current", "page");
+      } else {
+        var tu = new URL(location.href); tu.hash = ""; tu.search = "";
+        if (state.name) tu.searchParams.set("name", state.name);
+        if (state.url) tu.searchParams.set("url", state.url);
+        tu.searchParams.set("type", tp);
+        tu.searchParams.set("lang", state.lang);
+        tl.setAttribute("href", tu.toString());
+        tl.removeAttribute("aria-current");
+      }
+    }
     renderBenefits();
     renderChat(true);
     renderCorp();
@@ -3604,11 +3770,12 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
   /* ── 프리셋 전환 (파라미터 없이 들어왔을 때만 노출) ── */
   (function presetBar(){
     var bar=document.getElementById("presetBar");
+    var wrap=document.getElementById("presetWrap");
     var hasName=!!qs.get("name");
     var force=qs.get("presets")==="1" || qs.get("presets")==="true";
     if(!bar) return;
-    if(hasName && !force){ bar.hidden=true; return; }
-    bar.hidden=false;
+    if(hasName && !force){ bar.hidden=true; if(wrap) wrap.hidden=true; return; }
+    bar.hidden=false; if(wrap) wrap.hidden=false;
     function mark(){
       Array.prototype.forEach.call(bar.querySelectorAll("[data-preset]"),function(b){
         var p=PRESETS[Number(b.getAttribute("data-preset"))];
@@ -3633,6 +3800,29 @@ html[lang="ko"] .b2b-card h3,html[lang="ko"] .b2b-desc,html[lang="ko"] .rt-lane 
   })();
 
   renderShell();
+})();
+</script>
+<script>
+/* ☰ 사이드 드로어 — 열기/닫기 · 베일 · ESC · 2026-12-18 */
+(function(){
+  "use strict";
+  var body = document.body;
+  var rail = document.getElementById("sampleRail");
+  if (!rail) return;
+  var toggles = [].slice.call(document.querySelectorAll("[data-rail-open]"));
+  var closers = [].slice.call(document.querySelectorAll("[data-rail-close]"));
+  var veil = document.getElementById("sampleRailVeil");
+  function isOpen(){ return body.classList.contains("rail-open"); }
+  function sync(){
+    toggles.forEach(function(b){ b.setAttribute("aria-expanded", isOpen() ? "true" : "false"); });
+    if (veil) veil.hidden = !isOpen();
+  }
+  function openRail(){ body.classList.add("rail-open"); sync(); }
+  function closeRail(){ body.classList.remove("rail-open"); sync(); }
+  toggles.forEach(function(b){ b.addEventListener("click", function(){ isOpen() ? closeRail() : openRail(); }); });
+  closers.forEach(function(b){ b.addEventListener("click", closeRail); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen()) closeRail(); });
+  sync();
 })();
 </script>
 </body>

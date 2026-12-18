@@ -1,0 +1,301 @@
+{
+ "tag": "local",
+ "ok": true,
+ "checks": [
+  {
+   "name": "main: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "main: ☰ 드로어·뷰 링크 유지",
+   "pass": true,
+   "detail": "rail markup"
+  },
+  {
+   "name": "main: 상단 nav.tabs 제거",
+   "pass": true,
+   "detail": "nav.tabs"
+  },
+  {
+   "name": "main: 기업 B2B·5개국어 로직 유지",
+   "pass": true,
+   "detail": "CORP_MAIN"
+  },
+  {
+   "name": "sample: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "sample: ☰ 드로어 신설",
+   "pass": true,
+   "detail": "sample rail"
+  },
+  {
+   "name": "sample: 드로어 안 CS홈·기업 B2B·캄프·유형 전환·패밀리 링크",
+   "pass": true,
+   "detail": "drawer links"
+  },
+  {
+   "name": "sample: 상단 preset-bar 제거 → 드로어 안 presetBar",
+   "pass": true,
+   "detail": "presetBar"
+  },
+  {
+   "name": "sample: 하단 로그인 CTA 유지",
+   "pass": true,
+   "detail": "CTA"
+  },
+  {
+   "name": "main 1440: 헤더 단일 바(≤66px) · 탭 없음 · 넘침 0",
+   "pass": true,
+   "detail": "{'h': 60, 'kids': 3, 'tops': [12, 7, 11], 'oneRow': True, 'buttons': 1, 'hasTabs': False, 'hasOrg': False, 'over': 0, 'innerW': 1440}"
+  },
+  {
+   "name": "main 1440: 드로어 기본 접힘",
+   "pass": true,
+   "detail": "{'left': -320, 'width': 300, 'right': -20, 'vis': 'hidden', 'open': False, 'expanded': 'false', 'veilShown': False, 'bodyOverflow': 'visible'}"
+  },
+  {
+   "name": "main 1440: ☰ 클릭 → 300px 드로어 열림 · 베일",
+   "pass": true,
+   "detail": "{'left': 0, 'width': 300, 'right': 300, 'vis': 'visible', 'open': True, 'expanded': 'true', 'veilShown': True, 'bodyOverflow': 'hidden'}"
+  },
+  {
+   "name": "main 1440: ✕ 클릭 → 드로어 닫힘",
+   "pass": true,
+   "detail": "{'left': -320, 'width': 300, 'right': -20, 'vis': 'hidden', 'open': False, 'expanded': 'false', 'veilShown': False, 'bodyOverflow': 'visible'}"
+  },
+  {
+   "name": "main 1440: ESC → 드로어 닫힘",
+   "pass": true,
+   "detail": "{'left': -320, 'width': 300, 'right': -20, 'vis': 'hidden', 'open': False, 'expanded': 'false', 'veilShown': False, 'bodyOverflow': 'visible'}"
+  },
+  {
+   "name": "main 1440: 베일 클릭 → 드로어 닫힘",
+   "pass": true,
+   "detail": "{'left': -320, 'width': 300, 'right': -20, 'vis': 'hidden', 'open': False, 'expanded': 'false', 'veilShown': False, 'bodyOverflow': 'visible'}"
+  },
+  {
+   "name": "main 1440: 드로어 '기업 B2B CS' → view-corp 전환 · 닫힘 · 넘침 0",
+   "pass": true,
+   "detail": "{'active': 'view-corp', 'open': False, 'hash': '#view-corp', 'current': 'corp', 'over': 0}"
+  },
+  {
+   "name": "main 1440: 드로어 '상담' → view-consult 복귀",
+   "pass": true,
+   "detail": "{'active': 'view-consult', 'hash': '#view-consult'}"
+  },
+  {
+   "name": "main 1440: 드로어 FAQ 앵커 → 닫힘 + FAQ 위치로 이동",
+   "pass": true,
+   "detail": "{'open': False, 'y': 982, 'faqTop': 78}"
+  },
+  {
+   "name": "main 1440: 드로어 접속 프로젝트 선택 → 값 반영 · 닫힘",
+   "pass": true,
+   "detail": "{'val': 'kamf', 'open': False}"
+  },
+  {
+   "name": "main 1440: 드로어 CTA → 상담 접수 모달 · 드로어 닫힘",
+   "pass": true,
+   "detail": "{'open': False, 'modal': True, 'active': 'view-consult'}"
+  },
+  {
+   "name": "main 1440: #view-corp 해시 직접 진입 유지",
+   "pass": true,
+   "detail": "{'active': 'view-corp', 'current': 'corp', 'open': False}"
+  },
+  {
+   "name": "main 1440: #view-trace 해시 직접 진입 유지",
+   "pass": true,
+   "detail": "{'active': 'view-trace', 'over': 0}"
+  },
+  {
+   "name": "main 1440: 콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "main 390: 상단 바 1줄(≤62px) · 넘침 0 · 버튼 ☰만",
+   "pass": true,
+   "detail": "{'h': 56, 'kids': 3, 'tops': [10, 17, 9], 'oneRow': True, 'buttons': 1, 'hasTabs': False, 'hasOrg': False, 'over': 0, 'innerW': 390}"
+  },
+  {
+   "name": "main 390: ☰ → 드로어 300px · 화면 안 · 베일",
+   "pass": true,
+   "detail": "{'left': 0, 'width': 300, 'right': 300, 'vis': 'visible', 'open': True, 'expanded': 'true', 'veilShown': True, 'bodyOverflow': 'hidden'}"
+  },
+  {
+   "name": "main 390: 드로어 텍스트 잘림 0 · 넘침 0",
+   "pass": true,
+   "detail": "{'bad': [], 'sw': 299, 'cw': 299}"
+  },
+  {
+   "name": "main 390: 베일 탭 → 닫힘",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "main 390 lang ko: 드로어 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ko', 'label': '상담 · 첫 화면', 'info': '이 화면 안내', 'selectLabel': '접속 프로젝트', 'over': 0}, [])"
+  },
+  {
+   "name": "main 390 lang en: 드로어 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'en', 'label': 'Consult · Start', 'info': 'About this screen', 'selectLabel': 'Entry project', 'over': 0}, [])"
+  },
+  {
+   "name": "main 390 lang ja: 드로어 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ja', 'label': '相談・最初の画面', 'info': 'この画面について', 'selectLabel': '接続プロジェクト', 'over': 0}, [])"
+  },
+  {
+   "name": "main 390 lang vi: 드로어 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'vi', 'label': 'Tư vấn · Màn hình đầu', 'info': 'Giới thiệu màn hình này', 'selectLabel': 'Dự án truy cập', 'over': 0}, [])"
+  },
+  {
+   "name": "main 390 lang zh: 드로어 번역·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'zh', 'label': '咨询 · 首页', 'info': '本页说明', 'selectLabel': '进入项目', 'over': 0}, [])"
+  },
+  {
+   "name": "main 390: 콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "sample 1440: 헤더 = ☰·브랜드·언어만(≤64px) · #orgName은 본문으로 이동",
+   "pass": true,
+   "detail": "{'h': 58, 'kids': 3, 'tops': [54, 61, 55], 'oneRow': True, 'buttons': 1, 'hasTabs': False, 'hasOrg': False, 'over': 0, 'innerW': 1440}"
+  },
+  {
+   "name": "sample 1440: 기관 제목·메타는 main 상단 유지",
+   "pass": true,
+   "detail": "{'inMain': True, 'name': '베스트에프에이(주)', 'headerHasOrg': False}"
+  },
+  {
+   "name": "sample 1440: 드로어 기본 접힘",
+   "pass": true,
+   "detail": "{'left': -320, 'width': 300, 'right': -20, 'vis': 'hidden', 'open': False, 'expanded': 'false', 'veilShown': False, 'bodyOverflow': 'visible'}"
+  },
+  {
+   "name": "sample 1440: ☰ 클릭 → 300px 드로어 열림 · 베일",
+   "pass": true,
+   "detail": "{'left': 0, 'width': 300, 'right': 300, 'vis': 'visible', 'open': True, 'expanded': 'true', 'veilShown': True, 'bodyOverflow': 'hidden'}"
+  },
+  {
+   "name": "sample 1440: 드로어 구성(CS홈·기업 B2B·캄프·패밀리 · 유형 3개 · 현재 corp)",
+   "pass": true,
+   "detail": "{'csHome': True, 'corp': True, 'kamf': True, 'family': 10, 'types': [{'t': 'store', 'cur': None, 'href': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=store&lang=ko'}, {'t': 'corp', 'cur': 'page', 'href': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=corp&sector=%EC%A0%9C%EC%A1%B0%C2%B7%EC%A0%95%EB%B0%80%EA%B0%80%EA%B3%B5&geo=%EC%B0%BD%EC%9B%90&lang=ko'}, {'t': 'public', 'cur': N"
+  },
+  {
+   "name": "sample 1440: name 파라미터 샘플은 예시 보기 숨김",
+   "pass": true,
+   "detail": "True"
+  },
+  {
+   "name": "sample 1440: 드로어 텍스트 잘림 0 · 넘침 0",
+   "pass": true,
+   "detail": "{'bad': [], 'sw': 299, 'cw': 299}"
+  },
+  {
+   "name": "sample 1440: ✕ 클릭 → 드로어 닫힘",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sample 1440: ESC → 드로어 닫힘",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sample 1440: 베일 클릭 → 드로어 닫힘",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sample 1440: 드로어 '공공기관' → public 샘플 전환(기업 섹션 숨김) · 넘침 0",
+   "pass": true,
+   "detail": "{'kind': '공공기관', 'deepHidden': True, 'cur': 'public', 'name': '베스트에프에이(주)', 'over': 0, 'open': False}"
+  },
+  {
+   "name": "sample 1440: 드로어 '매장' → store 샘플 전환 · URL 유지 · 넘침 0",
+   "pass": true,
+   "detail": "{'kind': '소상공인 매장', 'deepHidden': True, 'cur': 'store', 'hasUrl': True, 'over': 0}"
+  },
+  {
+   "name": "sample 1440: 드로어 '기업 B2B' → corp 복귀(기업 전용 섹션 표시)",
+   "pass": true,
+   "detail": "{'kind': '기업', 'deepHidden': False, 'cur': 'corp', 'over': 0}"
+  },
+  {
+   "name": "sample no-param: 드로어 안 '예시 보기' 5개 노출(상단 아님)",
+   "pass": true,
+   "detail": "{'wrapHidden': False, 'barHidden': False, 'n': 5, 'topHasPreset': False}"
+  },
+  {
+   "name": "sample 1440: 드로어 예시 '전주시청' → 샘플 전환",
+   "pass": true,
+   "detail": "{'name': '전주시청', 'kind': '공공기관', 'pressed': '전주시청'}"
+  },
+  {
+   "name": "sample 1440: 콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "sample 390: 상단 바 1줄(≤62px) · ☰·브랜드·언어만 · 넘침 0",
+   "pass": true,
+   "detail": "{'h': 58, 'kids': 3, 'tops': [100, 107, 101], 'oneRow': True, 'buttons': 1, 'hasTabs': False, 'hasOrg': False, 'over': 0, 'innerW': 390}"
+  },
+  {
+   "name": "sample 390: ☰ → 드로어 300px · 화면 안 · 베일",
+   "pass": true,
+   "detail": "{'left': 0, 'width': 300, 'right': 300, 'vis': 'visible', 'open': True, 'expanded': 'true', 'veilShown': True, 'bodyOverflow': 'hidden'}"
+  },
+  {
+   "name": "sample 390: 드로어 텍스트 잘림 0 · 넘침 0",
+   "pass": true,
+   "detail": "{'bad': [], 'sw': 299, 'cw': 299}"
+  },
+  {
+   "name": "sample 390: 베일 탭 → 닫힘",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "sample 390 lang ko: 드로어 번역·유형 링크 언어 유지·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ko', 'home': 'CS 메인 홈', 'typeH': '샘플 유형 전환', 'publicHref': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=public&lang=ko', 'over': 0}, [])"
+  },
+  {
+   "name": "sample 390 lang en: 드로어 번역·유형 링크 언어 유지·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'en', 'home': 'CS home', 'typeH': 'Sample type', 'publicHref': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=public&lang=en', 'over': 0}, [])"
+  },
+  {
+   "name": "sample 390 lang ja: 드로어 번역·유형 링크 언어 유지·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'ja', 'home': 'CS ホーム', 'typeH': 'サンプル種別', 'publicHref': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=public&lang=ja', 'over': 0}, [])"
+  },
+  {
+   "name": "sample 390 lang vi: 드로어 번역·유형 링크 언어 유지·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'vi', 'home': 'Trang CS chính', 'typeH': 'Loại mẫu', 'publicHref': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=public&lang=vi', 'over': 0}, [])"
+  },
+  {
+   "name": "sample 390 lang zh: 드로어 번역·유형 링크 언어 유지·넘침 0·잘림 0",
+   "pass": true,
+   "detail": "({'lang': 'zh', 'home': 'CS 首页', 'typeH': '示例类型切换', 'publicHref': 'http://127.0.0.1:43099/sample/?name=%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%97%90%ED%94%84%EC%97%90%EC%9D%B4%28%EC%A3%BC%29&url=http%3A%2F%2Fwww.bestfa.co.kr&type=public&lang=zh', 'over': 0}, [])"
+  },
+  {
+   "name": "sample 390: 콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ]
+}

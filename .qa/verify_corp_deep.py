@@ -318,9 +318,11 @@ with sync_playwright() as p:
         check("%s: CTA 유지 · 넘침 0" % label, d["ctaH"].strip() == KO_T and d["btn"].strip() == KO_BTN and d["apply"] == CTA_HREF and d["over"] == 0, d["ctaH"])
         pg.screenshot(path="%s/%s-1440-regress.png" % (OUT, label), full_page=True)
 
-    # ── 6) main 기업 B2B 탭 ───────────────────────────────────────────
+    # ── 6) main 기업 B2B 화면 — 2026-12-18 ☰ 사이드 메뉴(드로어)로 전환 ──
     pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(1800 if BASE else 700)
-    pg.click('nav.tabs button[data-view="corp"]'); pg.wait_for_timeout(500)
+    pg.click("[data-rail-open]"); pg.wait_for_timeout(300)
+    check("main: ☰ 로 사이드 메뉴 열림", pg.evaluate("() => document.body.classList.contains('rail-open') && document.getElementById('csRail').getBoundingClientRect().left === 0"), "csRail")
+    pg.click('.cs-rail [data-rail-view="corp"]'); pg.wait_for_timeout(500)
     md = pg.evaluate("""() => ({
       active: document.querySelector('.view.active').id,
       over: document.documentElement.scrollWidth - window.innerWidth,
@@ -369,11 +371,12 @@ with sync_playwright() as p:
     check("main corp 390: 넘침 0·잘림 0", d390["over"] == 0 and not m390["clipped"] and d390["active"] == "view-corp", (d390, m390["clipped"][:3]))
     pg.screenshot(path="%s/main-corp-390-ko.png" % OUT, full_page=True)
 
-    # ── 7) main 상담 탭 회귀 ─────────────────────────────────────────
+    # ── 7) main 상담 화면 회귀 — ☰ 드로어로 전환 ─────────────────────
     pg.set_viewport_size({"width": 1440, "height": 900})
-    pg.click('nav.tabs button[data-view="consult"]'); pg.wait_for_timeout(300)
-    c = pg.evaluate("() => ({active: document.querySelector('.view.active').id, over: document.documentElement.scrollWidth - window.innerWidth, log: !!document.getElementById('chatLog')})")
-    check("main: 상담 탭 회귀 없음", c["active"] == "view-consult" and c["over"] == 0 and c["log"], c)
+    pg.click("[data-rail-open]"); pg.wait_for_timeout(300)
+    pg.click('.cs-rail [data-rail-view="consult"]'); pg.wait_for_timeout(300)
+    c = pg.evaluate("() => ({active: document.querySelector('.view.active').id, over: document.documentElement.scrollWidth - window.innerWidth, log: !!document.getElementById('chatLog'), railOpen: document.body.classList.contains('rail-open')})")
+    check("main: 상담 화면 회귀 없음 · 드로어 닫힘", c["active"] == "view-consult" and c["over"] == 0 and c["log"] and c["railOpen"] is False, c)
 
     check("콘솔·페이지 오류 0", len(errs) == 0, errs[:5])
     b.close()
