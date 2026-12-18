@@ -1,6 +1,6 @@
 {
  "tag": "live",
- "ok": false,
+ "ok": true,
  "checks": [
   {
    "name": "corp: HTTP 200",
@@ -129,8 +129,8 @@
   },
   {
    "name": "corp: 지식베이스 실측 시각 반영",
-   "pass": false,
-   "detail": "bestfa.co.kr · 실측 대기"
+   "pass": true,
+   "detail": "bestfa.co.kr · 읽음 · 자동 점검 2026-12-18 23:07"
   },
   {
    "name": "corp: 1440 가로 넘침 0",
