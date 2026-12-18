@@ -8,9 +8,9 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>AIDODO AI 고객센터 샘플 — cs.aidodo.kr/sample</title>
-<meta name="description" content="공개 홈페이지 정보를 바탕으로 미리 구성한 도입 전 시범 샘플입니다. 대표·담당자 승인 전에는 대외 비공개이며 공식 제휴가 아닙니다.">
+<meta name="description" content="공개 홈페이지 정보를 바탕으로 미리 구성한 도입 전 시범 샘플입니다. 동의 전에는 대외 비공개이며 공식 제휴가 아닙니다.">
 <meta property="og:title" content="AIDODO AI 고객센터 샘플">
-<meta property="og:description" content="공개 홈페이지 기반 자동 생성 시범 샘플 · 승인 전 대외 비공개">
+<meta property="og:description" content="공개 홈페이지 기반 자동 생성 시범 샘플 · 동의 전 대외 비공개">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <style>
@@ -228,7 +228,7 @@ html[lang="ko"] .bcard h3, html[lang="ko"] .bcard p, html[lang="ko"] .bcard .bki
 html[lang="ko"] .sec-note, html[lang="ko"] .cta-next, html[lang="ko"] .p-head h2,
 html[lang="ko"] .sec-ben .p-head .aside{word-break:keep-all;overflow-wrap:break-word}
 
-/* ── 승인 CTA ─────────────────────────────────── */
+/* ── 로그인·동의 CTA ──────────────────────────── */
 .cta{margin-top:18px;border-radius:18px;background:linear-gradient(120deg,#0f1e40,#17305c 60%,#0d2a45);
   color:#fff;padding:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta .txt{min-width:0;flex:1 1 320px}
@@ -237,7 +237,8 @@ html[lang="ko"] .sec-ben .p-head .aside{word-break:keep-all;overflow-wrap:break-
 .cta .side{display:flex;flex-direction:column;gap:9px;align-items:flex-start;flex:none;max-width:100%}
 .cta .cta-next{font-size:13px;font-weight:800;color:#a7f3e6;line-height:1.5;max-width:440px}
 .cta .cta-next b{color:#fff}
-.btn-cta{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:12px;
+.btn-cta{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;
+  background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:12px;
   padding:13px 20px;font-weight:800;font-size:15px;min-height:50px;box-shadow:0 8px 20px rgba(14,159,138,.28)}
 .btn-cta:hover{background:#0b8a77;border-color:#0b8a77}
 .cta .side small{color:#9fb2d2;font-size:11.5px}
@@ -247,38 +248,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
 .foot-in{max-width:1200px;margin:0 auto;display:flex;gap:10px 24px;justify-content:space-between;
   flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.7}
 .foot-in b{color:#2b3a57}
-
-/* ── 모달 ─────────────────────────────────────── */
-.overlay{position:fixed;inset:0;background:rgba(9,20,40,.55);z-index:60;display:flex;
-  align-items:center;justify-content:center;padding:16px;overflow:auto}
-.modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto;
-  box-shadow:0 26px 60px rgba(9,20,40,.35)}
-.modal-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
-.modal-head h3{font-size:16px}
-.modal-head .x{margin-left:auto;border:0;background:transparent;font-size:21px;line-height:1;color:var(--muted);padding:2px 6px}
-.modal-body{padding:16px 18px}
-.modal-foot{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;
-  flex-wrap:wrap;background:#fbfcff}
-.fld{margin-bottom:13px}
-.fld label{display:block;font-size:12px;font-weight:800;color:#485772;margin-bottom:5px}
-.fld input,.fld textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;
-  padding:9px 11px;background:#fff;color:var(--ink)}
-.fld input:focus,.fld textarea:focus{outline:2px solid rgba(14,159,138,.32);outline-offset:1px;border-color:var(--accent)}
-.fld .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
-.fld.err input{border-color:#d64545;background:#fff6f6}
-.errmsg{display:none;font-size:11.5px;color:#b42323;font-weight:700;margin-top:4px}
-.fld.err .errmsg{display:block}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.summary{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;
-  font-size:12.5px;color:#3a4a68;margin-bottom:14px;line-height:1.6}
-.summary b{color:var(--ink)}
-.done-ic{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
-  display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;margin-bottom:12px}
-.receipt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:800;
-  background:#f1fbf9;border:1px dashed var(--accent);border-radius:10px;padding:11px 13px;text-align:center;
-  letter-spacing:.04em;margin:12px 0;color:var(--accent-ink)}
-.done p{font-size:13px;color:#3a4a68;line-height:1.65}
-.done p + p{margin-top:8px}
 
 @media (max-width:900px){
   .grid-top{grid-template-columns:1fr}
@@ -299,7 +268,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   .cta{padding:18px}
   .btn-cta{width:100%;text-align:center}
   .cta .side{width:100%}
-  .two{grid-template-columns:1fr}
   .chat-log{max-height:none;min-height:200px}
   .score-wrap{flex-direction:column;align-items:flex-start;gap:10px}
 }
@@ -315,7 +283,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
 <div class="demo-bar" role="note">
   <div class="demo-bar-in">
     <span class="demo-tag">시범 샘플</span>
-    <span id="demoNotice" data-k="demoNotice">공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님</span>
+    <span id="demoNotice" data-k="demoNotice">공개 홈페이지 기반 자동 생성 시범 샘플 · 동의 전 대외 비공개 · 공식 제휴 아님</span>
   </div>
 </div>
 
@@ -415,16 +383,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     <div class="sec-note" id="benNote"></div>
   </section>
 
-  <!-- ④ 원클릭 전환 -->
+  <!-- ④ 로그인·동의 직결 -->
   <section class="cta" aria-labelledby="ctaH">
     <div class="txt">
-      <h2 id="ctaH" data-k="ctaT">대표 승인 한 번이면 정식 연동입니다</h2>
+      <h2 id="ctaH" data-k="ctaT">kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다</h2>
       <p id="ctaLead"></p>
     </div>
     <div class="side">
       <p class="cta-next" id="ctaNext"></p>
-      <button class="btn-cta" id="applyBtn" type="button" data-k="ctaBtn">대표 승인 및 정식 연동 신청</button>
-      <small data-k="ctaNote">승인 전까지 이 샘플은 검색에 노출되지 않습니다(noindex).</small>
+      <a class="btn-cta" id="applyBtn" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener noreferrer" data-k="ctaBtn">kamf.aidodo.kr 로그인·동의하기</a>
+      <small data-k="ctaNote">이 샘플은 검색에 노출되지 않습니다(noindex).</small>
     </div>
   </section>
 </main>
@@ -439,8 +407,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     <div id="footNote"></div>
   </div>
 </footer>
-
-<div id="modalRoot"></div>
 
 <script>
 (function(){
@@ -458,7 +424,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
   /* ── 사전 ───────────────────────────────────── */
   var T = {
     ko:{
-      demoNotice:"공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님",
+      demoNotice:"공개 홈페이지 기반 자동 생성 시범 샘플 · 동의 전 대외 비공개 · 공식 제휴 아님",
       h1lbl:"AI 고객센터 샘플", kindCorp:"기업", kindPublic:"공공기관",
       metaJoin:" · ", metaBasis:"공개 홈페이지 기준 자동 구성 · 실계약 아님",
       geoT:"GEO 진단 요약", geoAside:"AI 검색 준비도",
@@ -509,8 +475,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ben4k:"설치·학습", ben4t:"회사 자료 1개만 주시면 오늘 바로 가동", ben4q:"자료 1장 + 코드 1줄",
       ben4d:"회사 소개서·FAQ·상담 스크립트 엑셀 1장만 올리면 학습이 끝나고, 홈페이지 코드 1줄로 바로 열립니다.",
       ben4c:["스크립트 1장 학습","코드 1줄 설치"],
-      benNote:"이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 실제 홈페이지·전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
-      ctaNext:"지금 승인하시면 {name} 전용 웹 AI 상담 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다",
+      benNote:"이 화면은 시범 샘플입니다. kamf.aidodo.kr에 로그인해 동의하시면 위 4가지가 실제 홈페이지·전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+      ctaNext:"지금 kamf.aidodo.kr에 로그인해 동의하시면 {name} 전용 AI 고객센터가 바로 정상 가동됩니다",
       pubO:{
         benT:"정식 연동 시 우리 기관이 바로 얻는 4가지",
         ben1t:"밤 10시·주말 민원 문의도 3초 응대", ben1q:"응대 공백 0건",
@@ -521,27 +487,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben4t:"기관 자료 1개만 주시면 오늘 바로 가동",
         ben4d:"기관 소개서·FAQ·민원 안내 엑셀 1장만 올리면 학습이 끝나고, 홈페이지 코드 1줄로 바로 열립니다.",
         ben4c:["안내문 1장 학습","코드 1줄 설치"],
-        benNote:"이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 기관 홈페이지·대표전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
-        ctaNext:"지금 승인하시면 {name} 전용 웹 AI 민원 안내 + 전화 착신전환 세팅 일정을 바로 잡아 드립니다"
+        benNote:"이 화면은 시범 샘플입니다. kamf.aidodo.kr에 로그인해 동의하시면 위 4가지가 기관 홈페이지·대표전화에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+        ctaNext:"지금 kamf.aidodo.kr에 로그인해 동의하시면 {name} 전용 AI 민원 안내가 바로 정상 가동됩니다"
       },
-      ctaT:"대표 승인 한 번이면 정식 연동입니다",
-      ctaLead:"샘플을 보시고 방향이 맞으면 아래 버튼으로 정식 연동을 신청하실 수 있습니다. 담당자·연락처만 남기면 되고, 연동 일정과 범위는 AIDODO 담당자가 확인해 안내합니다.",
-      ctaBtn:"대표 승인 및 정식 연동 신청",
-      ctaNote:"승인 전까지 이 샘플은 검색에 노출되지 않습니다(noindex).",
+      ctaT:"kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다",
+      ctaLead:"별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.",
+      ctaBtn:"kamf.aidodo.kr 로그인·동의하기",
+      ctaNote:"이 샘플은 검색에 노출되지 않습니다(noindex).",
       footNote:"이 페이지는 공개된 홈페이지 정보만으로 자동 구성한 시범 샘플입니다. 상표·로고·제휴 표시를 하지 않으며, 실제 서비스가 아닙니다.",
-      mT:"대표 승인 및 정식 연동 신청",
-      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
-      mName:"담당자명", mNamePh:"예) 홍길동", mRole:"직함 (선택)", mRolePh:"예) 대표 / 이사",
-      mContact:"연락처 (전화 또는 이메일)", mContactPh:"010-0000-0000 또는 name@company.com",
-      mMemo:"메모 (선택)", mMemoPh:"궁금한 점이나 원하는 연동 범위",
-      mAgree:"위 내용으로 정식 연동 검토를 요청합니다. (시범 화면이며 실제 발송은 없습니다)",
-      mCancel:"취소", mSubmit:"신청 접수",
-      mErrName:"담당자명을 입력해 주세요.", mErrContact:"연락처를 전화번호나 이메일 형식으로 입력해 주세요.", mErrAgree:"확인 항목에 체크해 주세요.",
-      mDoneT:"정식 연동 신청이 접수되었습니다",
-      mDone1:"담당자 <b>{who}</b> · {contact}",
-      mDone2:"이 화면은 시연용이므로 실제 전송·저장은 이루어지지 않습니다. AIDODO 담당자가 확인하면 정식 연동 일정과 범위를 안내합니다.",
-      mDone3:"승인 전까지 이 샘플은 검색에 노출되지 않고 외부에 공개되지 않습니다.",
-      mClose:"닫기",
       unitUnseen:"/ 100 · 미인식",
       srcRate:"호출 잠시 제한", rateLvl:"잠시 후 다시",
       rateDesc:"실측 엔진 호출이 잠시 몰려 지금은 점수를 받지 못했습니다. 1~2분 뒤 새로고침하면 표시되고, 한 번 측정한 샘플은 캐시로 바로 열립니다.",
@@ -551,7 +504,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       presetLbl:"예시 보기",
       store:{
         kindStore:"소상공인 매장",
-        demoNotice:"공개 매장 정보·KAMF 디렉토리 기반 시범 샘플 · 사장님 승인 전 대외 비공개 · 공식 제휴 아님",
+        demoNotice:"공개 매장 정보·KAMF 디렉토리 기반 시범 샘플 · 사장님 동의 전 대외 비공개 · 공식 제휴 아님",
         h1lbl:"AI 매장 매니저 샘플",
         metaBasis:"공개 매장 정보 기준 구성 · 실계약 아님",
         geoAside:"AI 검색 노출도",
@@ -577,18 +530,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben3k:"기록·봉일", ben3t:"손님 AI 비서와 자동 교신해 단골·만족도 기록 봉인", ben3q:"TRACE 자동기록",
         ben3d:"손님의 AI 비서가 대신 묻고 예약하면 그 대화가 자동으로 기록·봉인됩니다. 누가 언제 무엇을 요청했는지 남아 단골 관리와 분쟁 대응이 쉬워집니다.",
         ben3c:["AI 비서 자동 교신","대화 봉인"],
-        ben4k:"설치·체험", ben4t:"가게 QR·지도 링크 1개면 10초 만에 바로 가동", ben4q:"손님 무료 · 사장님 500원 체험",
-        ben4d:"홈페이지도, 앱 설치도 필요 없습니다. 가게 QR과 지도 링크에 연결하면 10초 만에 열리고, 손님은 무료로, 사장님은 500원 체험으로 먼저 확인하실 수 있습니다.",
-        ben4c:["QR 1개","500원 체험"],
-        benNote:"이 화면은 시범 샘플입니다. 승인하시면 위 4가지가 실제 매장 QR·지도 링크에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
-        ctaT:"사장님 승인 한 번이면 정식 연동입니다",
-        ctaLead:"샘플을 보시고 방향이 맞으면 아래 버튼으로 정식 연동을 신청하실 수 있습니다. 사장님 성함과 연락처만 남기면 되고, 연동 일정과 범위는 AIDODO 담당자가 확인해 안내합니다.",
-        ctaBtn:"사장님 승인 및 정식 연동 신청",
-        ctaNext:"지금 승인하시면 {name} 전용 AI 예약·문의 매니저를 바로 열어 드립니다.",
-        mT:"사장님 승인 및 정식 연동 신청",
-        mSum:"<b>{name}</b> · {sector} · {geo}",
-        mName:"사장님 성함", mNamePh:"예) 홍길동", mRole:"직함 (선택)", mRolePh:"예) 대표 / 사장",
-        mAgree:"위 내용으로 정식 연동 검토를 요청합니다. (시범 화면이며 실제 발송은 없습니다)",
+        ben4k:"설치·가동", ben4t:"가게 QR·지도 링크 1개면 10초 만에 바로 가동", ben4q:"첫 3개월 무료 파일럿 · 이후 월 29,000원부터(VAT 별도)",
+        ben4d:"홈페이지도, 앱 설치도 필요 없습니다. 가게 QR과 지도 링크에 연결하면 10초 만에 열립니다. 손님은 무료이고, 사장님은 첫 3개월 무료 파일럿, 이후 월 29,000원부터(VAT 별도)입니다.",
+        ben4c:["QR 1개","첫 3개월 무료 파일럿","월 29,000원부터(VAT 별도)"],
+        benNote:"이 화면은 시범 샘플입니다. kamf.aidodo.kr에 로그인해 동의하시면 위 4가지가 실제 매장 QR·지도 링크에 연결되고, 지금 보시는 응대는 예시로만 동작합니다.",
+        ctaT:"kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다",
+        ctaLead:"별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.",
+        ctaBtn:"kamf.aidodo.kr 로그인·동의하기",
+        ctaNext:"지금 kamf.aidodo.kr에 로그인해 동의하시면 {name} 전용 AI 예약·문의 매니저가 바로 정상 가동됩니다.",
         footNote:"이 페이지는 공개된 매장 정보와 KAMF 디렉토리 정보만으로 구성한 시범 샘플입니다. 상표·로고·제휴 표시를 하지 않으며, 실제 서비스가 아닙니다.",
         measuringDesc:"KAMF 매장 디렉토리에서 매장을 찾아 7항목을 확인하고 있습니다. 보통 3~5초 걸립니다.",
         hook:"AI가 우리 매장을 모르면 손님에게는 없는 곳과 같습니다. 지금 경쟁사가 먼저 AI 추천을 가져가고 있습니다.",
@@ -616,7 +565,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       }
     },
     en:{
-      demoNotice:"Auto-generated trial sample from the public website · Not public until the owner approves · No official partnership",
+      demoNotice:"Auto-generated trial sample from the public website · Not public until you consent · No official partnership",
       h1lbl:"AI Customer Centre — Sample", kindCorp:"Company", kindPublic:"Public agency",
       metaJoin:" · ", metaBasis:"Built from the public website · not a contract",
       geoT:"GEO readiness summary", geoAside:"AI search readiness",
@@ -667,8 +616,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ben4k:"Setup & training", ben4t:"Give us one company document and it runs today", ben4q:"One file + one line of code",
       ben4d:"Upload one company profile, FAQ or script spreadsheet and training is done; one line of code on your site opens it.",
       ben4c:["Learn from one file","One-line install"],
-      benNote:"This screen is a trial sample. Once you approve, all four are wired to your real website and phone line; the replies you see now are examples only.",
-      ctaNext:"Approve now and we book the setup slot for {name}'s own web AI desk and phone call forwarding right away",
+      benNote:"This screen is a trial sample. Once you sign in at kamf.aidodo.kr and consent, all four are wired to your real website and phone line; the replies you see now are examples only.",
+      ctaNext:"Sign in at kamf.aidodo.kr and consent now — {name}'s own AI customer centre goes live right away",
       pubO:{
         benT:"Four things your agency gains the day it goes live",
         ben1t:"Answered in 3 seconds, even at 10 pm or on weekends", ben1q:"Zero unanswered windows",
@@ -679,27 +628,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben4t:"Give us one document and it runs today",
         ben4d:"Upload one agency profile, FAQ or guidance spreadsheet and training is done; one line of code on your site opens it.",
         ben4c:["Learn from one file","One-line install"],
-        benNote:"This screen is a trial sample. Once you approve, all four are wired to your real website and main phone line; the replies you see now are examples only.",
-        ctaNext:"Approve now and we book the setup slot for {name}'s own web AI desk and phone call forwarding right away"
+        benNote:"This screen is a trial sample. Once you sign in at kamf.aidodo.kr and consent, all four are wired to your real website and main phone line; the replies you see now are examples only.",
+        ctaNext:"Sign in at kamf.aidodo.kr and consent now — {name}'s own AI enquiry desk goes live right away"
       },
-      ctaT:"One approval from the owner and it goes live",
-      ctaLead:"If the direction fits, request the live setup with the button below. Only a contact name and number are needed; AIDODO confirms the scope and schedule.",
-      ctaBtn:"Owner approval & request live setup",
-      ctaNote:"Until approved, this sample is not indexed (noindex).",
+      ctaT:"Sign in at kamf.aidodo.kr and consent — it goes live right away",
+      ctaLead:"No paperwork and no waiting: sign in at kamf.aidodo.kr and consent, and it is activated on the spot.",
+      ctaBtn:"Sign in & consent at kamf.aidodo.kr",
+      ctaNote:"This sample is not indexed (noindex).",
       footNote:"This page is a trial sample assembled only from public website information. No trademark, logo or partnership is implied, and it is not a live service.",
-      mT:"Owner approval & live setup request",
-      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
-      mName:"Contact name", mNamePh:"e.g. Jane Doe", mRole:"Title (optional)", mRolePh:"e.g. CEO / Director",
-      mContact:"Phone or email", mContactPh:"+82 10-0000-0000 or name@company.com",
-      mMemo:"Note (optional)", mMemoPh:"Questions or the scope you want",
-      mAgree:"I would like this reviewed for live setup. (Trial screen — nothing is actually sent.)",
-      mCancel:"Cancel", mSubmit:"Submit request",
-      mErrName:"Please enter a contact name.", mErrContact:"Please enter a valid phone number or email.", mErrAgree:"Please tick the confirmation box.",
-      mDoneT:"Your live setup request is received",
-      mDone1:"Contact <b>{who}</b> · {contact}",
-      mDone2:"This is a demo screen, so nothing is actually sent or stored. An AIDODO manager will confirm the schedule and scope.",
-      mDone3:"Until approval, this sample stays unindexed and is not public.",
-      mClose:"Close",
       unitUnseen:"/ 100 · unseen",
       srcRate:"Briefly limited", rateLvl:"Try again shortly",
       rateDesc:"The measurement engine is briefly at its call limit, so no score came back. Refresh in a minute or two and it appears; a sample measured once opens straight from cache.",
@@ -709,7 +645,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       presetLbl:"Examples",
       store:{
         kindStore:"Small business store",
-        demoNotice:"Trial sample from public store information and the KAMF directory · Not public until the owner approves · No official partnership",
+        demoNotice:"Trial sample from public store information and the KAMF directory · Not public until the owner consents · No official partnership",
         h1lbl:"AI store manager sample",
         metaBasis:"Built from public store information · not a contract",
         geoAside:"AI search visibility",
@@ -735,18 +671,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben3k:"Record & seal", ben3t:"Talks with the guest's AI assistant are recorded and sealed", ben3q:"TRACE auto-log",
         ben3d:"When a guest's AI assistant asks and books on their behalf, the conversation is recorded and sealed automatically — who asked what, and when — making regulars and disputes easier to handle.",
         ben3c:["AI-to-AI conversation","Sealed record"],
-        ben4k:"Setup & trial", ben4t:"One store QR or map link and it runs in 10 seconds", ben4q:"Free for guests · 500 KRW owner trial",
-        ben4d:"No website, no app install. Connect it to your store QR and map link and it opens in 10 seconds — free for guests, and owners can check it first with a 500 KRW trial.",
-        ben4c:["One QR","500 KRW trial"],
-        benNote:"This screen is a trial sample. Once you approve, all four attach to your real store QR and map link; the replies you see now are examples only.",
-        ctaT:"One approval from the owner and it goes live",
-        ctaLead:"If the direction fits, request the live setup with the button below. Only the owner's name and contact are needed; AIDODO confirms the scope and schedule.",
-        ctaBtn:"Owner approval & request live setup",
-        ctaNext:"Approve now and we open {name}'s own AI booking and enquiry manager right away.",
-        mT:"Owner approval & live setup request",
-        mSum:"<b>{name}</b> · {sector} · {geo}",
-        mName:"Owner name", mNamePh:"e.g. Jane Doe", mRole:"Title (optional)", mRolePh:"e.g. Owner / CEO",
-        mAgree:"I would like this reviewed for live setup. (Trial screen — nothing is actually sent.)",
+        ben4k:"Setup & activation", ben4t:"One store QR or map link and it runs in 10 seconds", ben4q:"First 3 months free pilot · after that from ₩29,000/month (VAT excluded)",
+        ben4d:"No website, no app install. Connect it to your store QR and map link and it opens in 10 seconds. Guests use it free; owners get the first 3 months as a free pilot, then from ₩29,000 a month (VAT excluded).",
+        ben4c:["One QR","First 3 months free pilot","from ₩29,000/mo (VAT excl.)"],
+        benNote:"This screen is a trial sample. Once you sign in at kamf.aidodo.kr and consent, all four attach to your real store QR and map link; the replies you see now are examples only.",
+        ctaT:"Sign in at kamf.aidodo.kr and consent — it goes live right away",
+        ctaLead:"No paperwork and no waiting: sign in at kamf.aidodo.kr and consent, and it is activated on the spot.",
+        ctaBtn:"Sign in & consent at kamf.aidodo.kr",
+        ctaNext:"Sign in at kamf.aidodo.kr and consent now and {name}'s own AI booking and enquiry manager goes live right away.",
         footNote:"This page is a trial sample assembled only from public store information and the KAMF directory. No trademark, logo or partnership is implied, and it is not a live service.",
         measuringDesc:"Looking up the store in the KAMF store directory and checking seven items. This usually takes 3–5 seconds.",
         hook:"If AI does not know your store, to customers it is the same as a store that does not exist. Competitors are taking the AI recommendations first, right now.",
@@ -774,7 +706,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       }
     },
     ja:{
-      demoNotice:"公開ホームページによる自動生成の試験サンプル · 代表/担当者の承認前は非公開 · 公式提携ではありません",
+      demoNotice:"公開ホームページによる自動生成の試験サンプル · 同意前は非公開 · 公式提携ではありません",
       h1lbl:"AIカスタマーセンター サンプル", kindCorp:"企業", kindPublic:"公共機関",
       metaJoin:" · ", metaBasis:"公開ホームページをもとに自動構成 · 正式契約ではありません",
       geoT:"GEO診断サマリー", geoAside:"AI検索準備度",
@@ -825,8 +757,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ben4k:"設置・学習", ben4t:"会社資料が1つあれば今日から稼働", ben4q:"資料1枚＋コード1行",
       ben4d:"会社案内・FAQ・応対スクリプトのExcelが1枚あれば学習が終わり、ホームページにコード1行で開きます。",
       ben4c:["スクリプト1枚で学習","コード1行で設置"],
-      benNote:"この画面は試験サンプルです。承認後、この4つが実際のホームページと電話に接続され、今ご覧の応対は例としてのみ動作します。",
-      ctaNext:"今すぐ承認いただければ、{name} 専用のWeb AI応対＋電話転送の設定日程をすぐに確保します",
+      benNote:"この画面は試験サンプルです。kamf.aidodo.kr にログインして同意すると、この4つが実際のホームページと電話に接続され、今ご覧の応対は例としてのみ動作します。",
+      ctaNext:"今すぐ kamf.aidodo.kr にログインして同意すると、{name} 専用のWeb AI応対がすぐに正常稼働します",
       pubO:{
         benT:"正式連携した日から、御庁がすぐ得る4つ",
         ben1t:"夜10時・週末の問い合わせも3秒で応答", ben1q:"応対の空白0件",
@@ -837,27 +769,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben4t:"機関の資料が1つあれば今日から稼働",
         ben4d:"機関案内・FAQ・案内文のExcelが1枚あれば学習が終わり、ホームページにコード1行で開きます。",
         ben4c:["案内文1枚で学習","コード1行で設置"],
-        benNote:"この画面は試験サンプルです。承認後、この4つが実際のホームページと代表電話に接続され、今ご覧の応対は例としてのみ動作します。",
-        ctaNext:"今すぐ承認いただければ、{name} 専用のWeb AI案内＋電話転送の設定日程をすぐに確保します"
+        benNote:"この画面は試験サンプルです。kamf.aidodo.kr にログインして同意すると、この4つが実際のホームページと代表電話に接続され、今ご覧の応対は例としてのみ動作します。",
+        ctaNext:"今すぐ kamf.aidodo.kr にログインして同意すると、{name} 専用のWeb AI案内がすぐに正常稼働します"
       },
-      ctaT:"代表の承認ひとつで正式連携です",
-      ctaLead:"方向性が合えば、下のボタンから正式連携をご依頼いただけます。担当者名と連絡先だけで結構です。範囲と日程はAIDODO担当者が確認してご案内します。",
-      ctaBtn:"代表承認・正式連携を申し込む",
-      ctaNote:"承認まではこのサンプルは検索に表示されません(noindex)。",
+      ctaT:"kamf.aidodo.kr にログインして同意すると、すぐに正常稼働します",
+      ctaLead:"手続きも返信待ちも不要です。kamf.aidodo.kr にログインして同意すると、その場で開通します。",
+      ctaBtn:"kamf.aidodo.kr でログイン・同意する",
+      ctaNote:"このサンプルは検索に表示されません(noindex)。",
       footNote:"このページは公開ホームページの情報のみで自動構成した試験サンプルです。商標・ロゴ・提携表示は行わず、実際のサービスではありません。",
-      mT:"代表承認・正式連携のお申し込み",
-      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
-      mName:"ご担当者名", mNamePh:"例) 山田 太郎", mRole:"役職（任意）", mRolePh:"例) 代表 / 部長",
-      mContact:"連絡先（電話またはメール）", mContactPh:"+82 10-0000-0000 または name@company.com",
-      mMemo:"メモ（任意）", mMemoPh:"ご質問や希望する連携範囲",
-      mAgree:"上記内容で正式連携の検討を依頼します。（試験画面のため実際の送信はありません）",
-      mCancel:"キャンセル", mSubmit:"申し込む",
-      mErrName:"ご担当者名を入力してください。", mErrContact:"電話番号またはメール形式で連絡先を入力してください。", mErrAgree:"確認項目にチェックしてください。",
-      mDoneT:"正式連携のお申し込みを受け付けました",
-      mDone1:"担当 <b>{who}</b> · {contact}",
-      mDone2:"この画面はデモのため、実際の送信・保存は行われません。AIDODO担当者が確認し、日程と範囲をご案内します。",
-      mDone3:"承認まではこのサンプルは検索に表示されず、外部に公開されません。",
-      mClose:"閉じる",
       unitUnseen:"/ 100 · 未認識",
       srcRate:"呼び出し制限中", rateLvl:"しばらくして再試行",
       rateDesc:"実測エンジンの呼び出しが一時的に混み合い、いまはスコアを取得できませんでした。1〜2分後に再読み込みすると表示され、一度測定したサンプルはキャッシュからすぐ開きます。",
@@ -867,7 +786,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       presetLbl:"例を見る",
       store:{
         kindStore:"小規模店舗",
-        demoNotice:"公開店舗情報・KAMFディレクトリによる試験サンプル · 店主の承認前は非公開 · 公式提携ではありません",
+        demoNotice:"公開店舗情報・KAMFディレクトリによる試験サンプル · 店主の同意前は非公開 · 公式提携ではありません",
         h1lbl:"AI店舗マネージャー サンプル",
         metaBasis:"公開店舗情報をもとに構成 · 正式契約ではありません",
         geoAside:"AI検索露出度",
@@ -893,18 +812,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben3k:"記録・封印", ben3t:"お客様のAI秘書と自動交信し、常連・満足度の記録を封印", ben3q:"TRACE 自動記録",
         ben3d:"お客様のAI秘書が代わりに尋ねて予約すると、その会話が自動で記録・封印されます。誰がいつ何を依頼したかが残り、常連管理やトラブル対応が容易になります。",
         ben3c:["AI秘書と自動交信","会話を封印"],
-        ben4k:"設置・体験", ben4t:"店のQR・地図リンク1つで10秒で稼働", ben4q:"お客様無料 · 店主500ウォン体験",
-        ben4d:"ホームページもアプリも不要。店のQRと地図リンクにつなげば10秒で開き、お客様は無料、店主は500ウォンの体験で先に確認できます。",
-        ben4c:["QR1つ","500ウォン体験"],
-        benNote:"この画面は試験サンプルです。承認後、この4つが実際の店のQR・地図リンクに接続され、今ご覧の応対は例としてのみ動作します。",
-        ctaT:"店主の承認ひとつで正式連携です",
-        ctaLead:"方向性が合えば、下のボタンから正式連携をご依頼いただけます。店主のお名前と連絡先だけで結構です。範囲と日程はAIDODO担当者が確認してご案内します。",
-        ctaBtn:"店主承認・正式連携を申し込む",
-        ctaNext:"今すぐ承認いただければ、{name} 専用のAI予約・問い合わせマネージャーをすぐに開きます。",
-        mT:"店主承認・正式連携のお申し込み",
-        mSum:"<b>{name}</b> · {sector} · {geo}",
-        mName:"店主のお名前", mNamePh:"例) 山田 太郎", mRole:"役職（任意）", mRolePh:"例) 代表 / 店主",
-        mAgree:"上記内容で正式連携の検討を依頼します。（試験画面のため実際の送信はありません）",
+        ben4k:"設置・稼働", ben4t:"店のQR・地図リンク1つで10秒で稼働", ben4q:"最初の3か月は無料パイロット · その後 月29,000ウォンから（VAT別）",
+        ben4d:"ホームページもアプリも不要。店のQRと地図リンクにつなげば10秒で開きます。お客様は無料、店主は最初の3か月が無料パイロット、その後は月29,000ウォンから（VAT別）です。",
+        ben4c:["QR1つ","最初の3か月無料パイロット","月29,000ウォンから（VAT別）"],
+        benNote:"この画面は試験サンプルです。kamf.aidodo.kr にログインして同意すると、この4つが実際の店のQR・地図リンクに接続され、今ご覧の応対は例としてのみ動作します。",
+        ctaT:"kamf.aidodo.kr にログインして同意すると、すぐに正常稼働します",
+        ctaLead:"手続きも返信待ちも不要です。kamf.aidodo.kr にログインして同意すると、その場で開通します。",
+        ctaBtn:"kamf.aidodo.kr でログイン・同意する",
+        ctaNext:"今すぐ kamf.aidodo.kr にログインして同意すると、{name} 専用のAI予約・問い合わせマネージャーがすぐに正常稼働します。",
         footNote:"このページは公開店舗情報とKAMFディレクトリ情報のみで構成した試験サンプルです。商標・ロゴ・提携表示は行わず、実際のサービスではありません。",
         measuringDesc:"KAMF店舗ディレクトリで店舗を探し、7項目を確認しています。通常3〜5秒です。",
         hook:"AIがお店を知らないと、お客様には「存在しない店」と同じです。今、競合が先にAIのおすすめを取っています。",
@@ -932,7 +847,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       }
     },
     vi:{
-      demoNotice:"Bản mẫu thử tạo tự động từ website công khai · Chưa công khai đến khi đại diện duyệt · Không phải đối tác chính thức",
+      demoNotice:"Bản mẫu thử tạo tự động từ website công khai · Chưa công khai đến khi đồng ý · Không phải đối tác chính thức",
       h1lbl:"Trung tâm CSKH AI — Bản mẫu", kindCorp:"Doanh nghiệp", kindPublic:"Cơ quan công quyền",
       metaJoin:" · ", metaBasis:"Dựng tự động từ website công khai · không phải hợp đồng",
       geoT:"Tóm tắt chẩn đoán GEO", geoAside:"Mức sẵn sàng cho tìm kiếm AI",
@@ -983,8 +898,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ben4k:"Cài đặt · huấn luyện", ben4t:"Chỉ cần một tài liệu của công ty là chạy ngay hôm nay", ben4q:"1 tệp + 1 dòng mã",
       ben4d:"Chỉ cần tải một tệp giới thiệu, FAQ hoặc bảng kịch bản tư vấn là xong huấn luyện; một dòng mã trên website là mở được.",
       ben4c:["Học từ 1 tệp","Cài 1 dòng mã"],
-      benNote:"Đây là bản mẫu thử. Sau khi duyệt, cả bốn sẽ được nối vào website và điện thoại thật; các phản hồi bạn thấy hiện chỉ là ví dụ.",
-      ctaNext:"Duyệt ngay, chúng tôi sẽ đặt lịch thiết lập AI tư vấn web riêng cho {name} và chuyển cuộc gọi ngay",
+      benNote:"Đây là bản mẫu thử. Khi bạn đăng nhập kamf.aidodo.kr và đồng ý, cả bốn sẽ được nối vào website và điện thoại thật; các phản hồi bạn thấy hiện chỉ là ví dụ.",
+      ctaNext:"Đăng nhập kamf.aidodo.kr và đồng ý ngay để trung tâm CS AI riêng cho {name} chạy chính thức ngay",
       pubO:{
         benT:"Bốn điều cơ quan nhận được ngay khi kết nối chính thức",
         ben1t:"10 giờ đêm hay cuối tuần vẫn trả lời trong 3 giây", ben1q:"Không còn khoảng trống tiếp nhận",
@@ -995,27 +910,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben4t:"Chỉ cần một tài liệu của cơ quan là chạy ngay hôm nay",
         ben4d:"Chỉ cần tải một tệp giới thiệu, FAQ hoặc bảng hướng dẫn là xong huấn luyện; một dòng mã trên website là mở được.",
         ben4c:["Học từ 1 tệp","Cài 1 dòng mã"],
-        benNote:"Đây là bản mẫu thử. Sau khi duyệt, cả bốn sẽ được nối vào website và số điện thoại chính; các phản hồi bạn thấy hiện chỉ là ví dụ.",
-        ctaNext:"Duyệt ngay, chúng tôi sẽ đặt lịch thiết lập AI hướng dẫn web riêng cho {name} và chuyển cuộc gọi ngay"
+        benNote:"Đây là bản mẫu thử. Khi bạn đăng nhập kamf.aidodo.kr và đồng ý, cả bốn sẽ được nối vào website và số điện thoại chính; các phản hồi bạn thấy hiện chỉ là ví dụ.",
+        ctaNext:"Đăng nhập kamf.aidodo.kr và đồng ý ngay để hướng dẫn web AI riêng cho {name} chạy chính thức ngay"
       },
-      ctaT:"Chỉ một lần duyệt của đại diện là kết nối chính thức",
-      ctaLead:"Nếu hướng đi phù hợp, quý vị có thể yêu cầu kết nối chính thức bằng nút bên dưới. Chỉ cần tên và liên hệ của người phụ trách; AIDODO sẽ xác nhận phạm vi và lịch.",
-      ctaBtn:"Đại diện duyệt & yêu cầu kết nối chính thức",
-      ctaNote:"Trước khi duyệt, bản mẫu này không được lập chỉ mục (noindex).",
+      ctaT:"Đăng nhập kamf.aidodo.kr và đồng ý là chạy chính thức ngay",
+      ctaLead:"Không cần thủ tục hay chờ phản hồi. Đăng nhập kamf.aidodo.kr và đồng ý là được kích hoạt ngay lập tức.",
+      ctaBtn:"Đăng nhập & đồng ý tại kamf.aidodo.kr",
+      ctaNote:"Bản mẫu này không được lập chỉ mục (noindex).",
       footNote:"Trang này là bản mẫu thử dựng chỉ từ thông tin website công khai. Không thể hiện nhãn hiệu, logo hay quan hệ đối tác, và không phải dịch vụ thật.",
-      mT:"Đại diện duyệt & yêu cầu kết nối chính thức",
-      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
-      mName:"Tên người phụ trách", mNamePh:"Ví dụ: Nguyễn Văn A", mRole:"Chức vụ (không bắt buộc)", mRolePh:"Ví dụ: Giám đốc",
-      mContact:"Điện thoại hoặc email", mContactPh:"+82 10-0000-0000 hoặc name@company.com",
-      mMemo:"Ghi chú (không bắt buộc)", mMemoPh:"Câu hỏi hoặc phạm vi muốn kết nối",
-      mAgree:"Tôi muốn được xem xét kết nối chính thức với nội dung trên. (Màn hình thử — không gửi thật.)",
-      mCancel:"Hủy", mSubmit:"Gửi yêu cầu",
-      mErrName:"Vui lòng nhập tên người phụ trách.", mErrContact:"Vui lòng nhập số điện thoại hoặc email hợp lệ.", mErrAgree:"Vui lòng tích ô xác nhận.",
-      mDoneT:"Đã tiếp nhận yêu cầu kết nối chính thức",
-      mDone1:"Người phụ trách <b>{who}</b> · {contact}",
-      mDone2:"Đây là màn hình demo nên không có dữ liệu nào được gửi hay lưu. Quản lý AIDODO sẽ xác nhận lịch và phạm vi.",
-      mDone3:"Trước khi duyệt, bản mẫu này không được lập chỉ mục và không công khai.",
-      mClose:"Đóng",
       unitUnseen:"/ 100 · chưa nhận diện",
       srcRate:"Tạm giới hạn gọi", rateLvl:"Thử lại sau ít phút",
       rateDesc:"Công cụ đo đang tạm chạm giới hạn gọi nên chưa có điểm. Tải lại sau 1–2 phút sẽ hiển thị; mẫu đã đo một lần sẽ mở ngay từ bộ nhớ đệm.",
@@ -1025,7 +927,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       presetLbl:"Xem ví dụ",
       store:{
         kindStore:"Hộ kinh doanh nhỏ",
-        demoNotice:"Bản mẫu thử từ thông tin cửa hàng công khai và danh bạ KAMF · Chưa công khai đến khi chủ quán duyệt · Không phải đối tác chính thức",
+        demoNotice:"Bản mẫu thử từ thông tin cửa hàng công khai và danh bạ KAMF · Chưa công khai đến khi chủ quán đồng ý · Không phải đối tác chính thức",
         h1lbl:"Bản mẫu quản lý cửa hàng AI",
         metaBasis:"Dựng từ thông tin cửa hàng công khai · không phải hợp đồng",
         geoAside:"Mức hiện diện trên tìm kiếm AI",
@@ -1051,18 +953,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben3k:"Ghi nhận · niêm phong", ben3t:"Tự trao đổi với trợ lý AI của khách, niêm phong hồ sơ khách quen", ben3q:"TRACE tự ghi",
         ben3d:"Khi trợ lý AI của khách hỏi và đặt bàn thay khách, cuộc trao đổi được ghi và niêm phong tự động — ai hỏi gì, khi nào — giúp chăm khách quen và xử lý tranh chấp dễ dàng.",
         ben3c:["AI giao tiếp AI","Niêm phong hội thoại"],
-        ben4k:"Cài đặt · trải nghiệm", ben4t:"Một mã QR hoặc link bản đồ, chạy ngay trong 10 giây", ben4q:"Khách miễn phí · chủ quán dùng thử 500 KRW",
-        ben4d:"Không cần website, không cần cài app. Gắn vào mã QR và link bản đồ của quán là mở trong 10 giây — khách miễn phí, chủ quán xem trước bằng gói dùng thử 500 KRW.",
-        ben4c:["Một mã QR","Dùng thử 500 KRW"],
-        benNote:"Đây là bản mẫu thử. Sau khi duyệt, cả bốn sẽ gắn vào mã QR và link bản đồ thật của quán; phản hồi bạn thấy hiện chỉ là ví dụ.",
-        ctaT:"Chỉ một lần duyệt của chủ quán là kết nối chính thức",
-        ctaLead:"Nếu hướng đi phù hợp, quý vị có thể yêu cầu kết nối chính thức bằng nút bên dưới. Chỉ cần tên và liên hệ của chủ quán; AIDODO sẽ xác nhận phạm vi và lịch.",
-        ctaBtn:"Chủ quán duyệt & yêu cầu kết nối",
-        ctaNext:"Duyệt ngay, chúng tôi mở ngay quản lý đặt bàn và tư vấn AI riêng cho {name}.",
-        mT:"Chủ quán duyệt & yêu cầu kết nối chính thức",
-        mSum:"<b>{name}</b> · {sector} · {geo}",
-        mName:"Tên chủ quán", mNamePh:"Ví dụ: Nguyễn Văn A", mRole:"Chức vụ (không bắt buộc)", mRolePh:"Ví dụ: Giám đốc",
-        mAgree:"Tôi muốn được xem xét kết nối chính thức với nội dung trên. (Màn hình thử — không gửi thật.)",
+        ben4k:"Cài đặt · kích hoạt", ben4t:"Một mã QR hoặc link bản đồ, chạy ngay trong 10 giây", ben4q:"3 tháng đầu dùng thử miễn phí · sau đó từ 29.000 KRW/tháng (chưa VAT)",
+        ben4d:"Không cần website, không cần cài app. Gắn vào mã QR và link bản đồ của quán là mở trong 10 giây. Khách dùng miễn phí; chủ quán dùng thử miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT).",
+        ben4c:["Một mã QR","3 tháng đầu miễn phí","từ 29.000 KRW/tháng (chưa VAT)"],
+        benNote:"Đây là bản mẫu thử. Khi bạn đăng nhập kamf.aidodo.kr và đồng ý, cả bốn sẽ gắn vào mã QR và link bản đồ thật của quán; phản hồi bạn thấy hiện chỉ là ví dụ.",
+        ctaT:"Đăng nhập kamf.aidodo.kr và đồng ý là chạy chính thức ngay",
+        ctaLead:"Không cần thủ tục hay chờ phản hồi. Đăng nhập kamf.aidodo.kr và đồng ý là được kích hoạt ngay lập tức.",
+        ctaBtn:"Đăng nhập & đồng ý tại kamf.aidodo.kr",
+        ctaNext:"Đăng nhập kamf.aidodo.kr và đồng ý ngay để quản lý đặt bàn và tư vấn AI riêng cho {name} chạy chính thức ngay.",
         footNote:"Trang này là bản mẫu thử dựng chỉ từ thông tin cửa hàng công khai và danh bạ KAMF. Không thể hiện nhãn hiệu, logo hay quan hệ đối tác, và không phải dịch vụ thật.",
         measuringDesc:"Đang tìm cửa hàng trong danh bạ KAMF và kiểm tra 7 mục. Thường mất 3–5 giây.",
         hook:"Nếu AI không biết cửa hàng của bạn, với khách nó cũng như một cửa hàng không tồn tại. Ngay lúc này đối thủ đang giành được gợi ý của AI trước.",
@@ -1090,7 +988,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       }
     },
     zh:{
-      demoNotice:"依据公开网站自动生成的试用样例 · 代表/负责人批准前不对外公开 · 非官方合作",
+      demoNotice:"依据公开网站自动生成的试用样例 · 同意前不对外公开 · 非官方合作",
       h1lbl:"AI 客服中心 样例", kindCorp:"企业", kindPublic:"公共机构",
       metaJoin:" · ", metaBasis:"依据公开网站自动生成 · 非正式合同",
       geoT:"GEO 诊断摘要", geoAside:"AI 搜索准备度",
@@ -1141,8 +1039,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       ben4k:"安装 · 学习", ben4t:"只要一份公司资料，今天就能上线", ben4q:"一份资料 + 一行代码",
       ben4d:"公司介绍、FAQ 或应答话术 Excel 只需一份即可完成学习，网站加一行代码即可打开。",
       ben4c:["一份话术学习","一行代码安装"],
-      benNote:"本画面为试用样例。审批后，这四项会接入真实网站与电话；现在看到的应答仅为示例。",
-      ctaNext:"现在审批，我们立即为 {name} 安排专属网页 AI 客服与来电转接的设置日程",
+      benNote:"本画面为试用样例。登录 kamf.aidodo.kr 并同意后，这 4 项会接入真实网站与电话；现在看到的应答仅为示例。",
+      ctaNext:"现在登录 kamf.aidodo.kr 并同意，{name} 专属网页 AI 客服立即正常启用",
       pubO:{
         benT:"正式接入当天，贵机构立刻得到的 4 件事",
         ben1t:"晚上 10 点、周末的咨询也 3 秒应答", ben1q:"应答不留空档",
@@ -1153,27 +1051,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben4t:"只要一份机构资料，今天就能上线",
         ben4d:"机构介绍、FAQ 或办事指引 Excel 只需一份即可完成学习，网站加一行代码即可打开。",
         ben4c:["一份指引学习","一行代码安装"],
-        benNote:"本画面为试用样例。审批后，这四项会接入真实网站与代表电话；现在看到的应答仅为示例。",
-        ctaNext:"现在审批，我们立即为 {name} 安排专属网页 AI 指引与来电转接的设置日程"
+        benNote:"本画面为试用样例。登录 kamf.aidodo.kr 并同意后，这 4 项会接入真实网站与代表电话；现在看到的应答仅为示例。",
+        ctaNext:"现在登录 kamf.aidodo.kr 并同意，{name} 专属网页 AI 指引立即正常启用"
       },
-      ctaT:"代表审批一次即可正式接入",
-      ctaLead:"若方向合适，可通过下方按钮申请正式接入。只需留下负责人与联系方式，AIDODO 负责人会确认范围与日程。",
-      ctaBtn:"代表审批并申请正式接入",
-      ctaNote:"审批前该样例不会被检索收录(noindex)。",
+      ctaT:"登录 kamf.aidodo.kr 并同意后，立即正常启用",
+      ctaLead:"无需其他手续或等待回复。登录 kamf.aidodo.kr 并同意，即刻开通。",
+      ctaBtn:"登录 kamf.aidodo.kr 并同意",
+      ctaNote:"该样例不会被检索收录(noindex)。",
       footNote:"本页仅用公开网站信息自动生成的试用样例。不标示商标、标志或合作关系，也不是真实服务。",
-      mT:"代表审批与正式接入申请",
-      mSum:"<b>{name}</b> · {sector} · {geo}<br>{url}",
-      mName:"负责人姓名", mNamePh:"例) 张伟", mRole:"职务（选填）", mRolePh:"例) 代表 / 部长",
-      mContact:"联系方式（电话或邮箱）", mContactPh:"+82 10-0000-0000 或 name@company.com",
-      mMemo:"备注（选填）", mMemoPh:"疑问或希望的接入范围",
-      mAgree:"同意以上内容并申请正式接入评估。（试用画面，不会实际发送。）",
-      mCancel:"取消", mSubmit:"提交申请",
-      mErrName:"请填写负责人姓名。", mErrContact:"请填写有效的电话或邮箱。", mErrAgree:"请勾选确认项。",
-      mDoneT:"已收到正式接入申请",
-      mDone1:"负责人 <b>{who}</b> · {contact}",
-      mDone2:"本画面为演示，不会实际发送或保存。AIDODO 负责人确认后会告知日程与范围。",
-      mDone3:"审批前该样例不被检索收录，也不对外公开。",
-      mClose:"关闭",
       unitUnseen:"/ 100 · 未被识别",
       srcRate:"调用暂受限", rateLvl:"请稍后重试",
       rateDesc:"实测引擎调用暂时拥挤，未能取得分数。1–2 分钟后刷新即可显示；已测量过的样例会直接从缓存打开。",
@@ -1183,7 +1068,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       presetLbl:"查看示例",
       store:{
         kindStore:"小微门店",
-        demoNotice:"依据公开门店信息与 KAMF 目录的试用样例 · 店主批准前不对外公开 · 非官方合作",
+        demoNotice:"依据公开门店信息与 KAMF 目录的试用样例 · 店主同意前不对外公开 · 非官方合作",
         h1lbl:"AI 门店经理 样例",
         metaBasis:"依据公开门店信息生成 · 非正式合同",
         geoAside:"AI 搜索曝光度",
@@ -1209,18 +1094,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         ben3k:"记录 · 封存", ben3t:"与客人 AI 助理自动沟通，封存常客与满意度记录", ben3q:"TRACE 自动留档",
         ben3d:"客人的 AI 助理代为询问并预订时，对话会自动记录并封存——谁在何时提出什么要求——便于常客管理与争议处理。",
         ben3c:["AI 与 AI 沟通","对话封存"],
-        ben4k:"安装 · 体验", ben4t:"一个门店二维码或地图链接，10 秒即可启动", ben4q:"客人免费 · 店主 500 韩元体验",
-        ben4d:"不需要网站，也不需要安装 App。接到门店二维码与地图链接上，10 秒即可打开；客人免费，店主可先用 500 韩元体验确认。",
-        ben4c:["一个二维码","500 韩元体验"],
-        benNote:"本画面为试用样例。审批后，这四项会接到真实门店二维码与地图链接；现在看到的应答仅为示例。",
-        ctaT:"店主审批一次即可正式接入",
-        ctaLead:"若方向合适，可通过下方按钮申请正式接入。只需留下店主姓名与联系方式，AIDODO 负责人会确认范围与日程。",
-        ctaBtn:"店主审批并申请正式接入",
-        ctaNext:"现在审批，我们立即为 {name} 打开专属 AI 预订与咨询经理。",
-        mT:"店主审批与正式接入申请",
-        mSum:"<b>{name}</b> · {sector} · {geo}",
-        mName:"店主姓名", mNamePh:"例) 张伟", mRole:"职务（选填）", mRolePh:"例) 代表 / 店主",
-        mAgree:"同意以上内容并申请正式接入评估。（试用画面，不会实际发送。）",
+        ben4k:"安装 · 启用", ben4t:"一个门店二维码或地图链接，10 秒即可启动", ben4q:"前 3 个月免费试办 · 之后月 29,000 韩元起（VAT 另计）",
+        ben4d:"不需要网站，也不需要安装 App。接到门店二维码与地图链接上，10 秒即可打开；客人免费，店主前 3 个月免费试办，之后月 29,000 韩元起（VAT 另计）。",
+        ben4c:["一个二维码","前 3 个月免费试办","月 29,000 韩元起（VAT 另计）"],
+        benNote:"本画面为试用样例。登录 kamf.aidodo.kr 并同意后，这 4 项会接到真实门店二维码与地图链接；现在看到的应答仅为示例。",
+        ctaT:"登录 kamf.aidodo.kr 并同意后，立即正常启用",
+        ctaLead:"无需其他手续或等待回复。登录 kamf.aidodo.kr 并同意，即刻开通。",
+        ctaBtn:"登录 kamf.aidodo.kr 并同意",
+        ctaNext:"现在登录 kamf.aidodo.kr 并同意，{name} 专属 AI 预订与咨询经理立即正常启用。",
         footNote:"本页仅用公开门店信息与 KAMF 目录生成试用样例。不标示商标、标志或合作关系，也不是真实服务。",
         measuringDesc:"正在 KAMF 门店目录中查找门店并核对 7 项，通常需要 3–5 秒。",
         hook:"AI 不认识您的门店，在客人看来就等于不存在。此刻竞争对手正在先一步拿走 AI 推荐。",
@@ -2035,84 +1916,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     return "info";
   }
 
-  /* ── 승인 모달 ─────────────────────────────── */
-  function openModal(){
-    var root=document.getElementById("modalRoot");
-    root.innerHTML =
-      '<div class="overlay" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTt">'+
-        '<div class="modal-head"><h3 id="mTt">'+esc(t("mT"))+'</h3>'+
-          '<button class="x" type="button" data-close="1" aria-label="'+esc(t("mClose"))+'">×</button></div>'+
-        '<div class="modal-body">'+
-          '<div class="summary">'+t("mSum",{name:esc(pretty(state.name)),sector:esc(pretty(state.sector)),geo:esc(pretty(state.geo)),url:esc(displayUrl(state.url)||"—")})+'</div>'+
-          '<form id="mForm" autocomplete="off" novalidate>'+
-            '<div class="fld" id="fName"><label for="mName">'+esc(t("mName"))+'</label>'+
-              '<input id="mName" type="text" placeholder="'+esc(t("mNamePh"))+'" maxlength="40">'+
-              '<div class="errmsg">'+esc(t("mErrName"))+'</div></div>'+
-            '<div class="fld"><label for="mRole">'+esc(t("mRole"))+'</label>'+
-              '<input id="mRole" type="text" placeholder="'+esc(t("mRolePh"))+'" maxlength="40"></div>'+
-            '<div class="fld" id="fContact"><label for="mContact">'+esc(t("mContact"))+'</label>'+
-              '<input id="mContact" type="text" placeholder="'+esc(t("mContactPh"))+'" maxlength="80">'+
-              '<div class="errmsg">'+esc(t("mErrContact"))+'</div></div>'+
-            '<div class="fld"><label for="mMemo">'+esc(t("mMemo"))+'</label>'+
-              '<textarea id="mMemo" rows="2" placeholder="'+esc(t("mMemoPh"))+'" maxlength="400"></textarea></div>'+
-            '<div class="fld" id="fAgree" style="margin-bottom:4px">'+
-              '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:12.2px;color:#3a4a68">'+
-                '<input id="mAgree" type="checkbox" style="width:18px;height:18px;min-height:0;margin-top:1px;flex:none">'+
-                '<span>'+esc(t("mAgree"))+'</span></label>'+
-              '<div class="errmsg">'+esc(t("mErrAgree"))+'</div></div>'+
-          '</form>'+
-        '</div>'+
-        '<div class="modal-foot">'+
-          '<button class="btn ghost" type="button" data-close="1">'+esc(t("mCancel"))+'</button>'+
-          '<button class="btn primary" type="button" id="mSubmit">'+esc(t("mSubmit"))+'</button>'+
-        '</div>'+
-      '</div></div>';
-    var ov=document.getElementById("ov");
-    ov.addEventListener("click",function(e){
-      if(e.target.id==="ov"||e.target.closest("[data-close]")) closeModal();
-    });
-    document.addEventListener("keydown",escHandler);
-    var focus=document.getElementById("mName"); if(focus) focus.focus();
-    document.getElementById("mSubmit").addEventListener("click",submitModal);
-  }
-  function escHandler(e){ if(e.key==="Escape") closeModal(); }
-  function closeModal(){
-    document.getElementById("modalRoot").innerHTML="";
-    document.removeEventListener("keydown",escHandler);
-  }
-  function validContact(v){
-    v=String(v||"").trim();
-    if(!v) return false;
-    var email=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    var phone=/^[+()\d][\d\s\-().]{6,}$/;
-    return email.test(v)||phone.test(v);
-  }
-  function submitModal(){
-    var name=document.getElementById("mName"), contact=document.getElementById("mContact"),
-        agree=document.getElementById("mAgree"), role=document.getElementById("mRole");
-    var ok=true;
-    var fName=document.getElementById("fName"), fContact=document.getElementById("fContact"), fAgree=document.getElementById("fAgree");
-    if(!name.value.trim()){ fName.classList.add("err"); ok=false; } else fName.classList.remove("err");
-    if(!validContact(contact.value)){ fContact.classList.add("err"); ok=false; } else fContact.classList.remove("err");
-    if(!agree.checked){ fAgree.classList.add("err"); ok=false; } else fAgree.classList.remove("err");
-    if(!ok) return;
-    var d=new Date();
-    var ymd = d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
-    var code = "SP-"+ymd+"-"+String(Math.floor(Math.random()*9000)+1000);
-    var who = name.value.trim() + (role.value.trim()? " ("+role.value.trim()+")" : "");
-    document.querySelector("#ov .modal").innerHTML =
-      '<div class="modal-head"><h3>'+esc(t("mDoneT"))+'</h3>'+
-        '<button class="x" type="button" data-close="1" aria-label="'+esc(t("mClose"))+'">×</button></div>'+
-      '<div class="modal-body done">'+
-        '<div class="done-ic">✓</div>'+
-        '<div class="receipt mono">'+esc(code)+'</div>'+
-        '<p>'+t("mDone1",{who:esc(who),contact:esc(contact.value.trim())})+'</p>'+
-        '<p>'+esc(t("mDone2"))+'</p>'+
-        '<p style="color:#8a5a00;background:#fff7e6;border:1px solid #f2c14e;border-radius:9px;padding:9px 11px">'+esc(t("mDone3"))+'</p>'+
-      '</div>'+
-      '<div class="modal-foot"><button class="btn primary" type="button" data-close="1">'+esc(t("mClose"))+'</button></div>';
-  }
-
   /* ── 이벤트 ─────────────────────────────────── */
   el.quick.addEventListener("click",function(e){
     var b=e.target.closest("[data-intent]"); if(!b) return;
@@ -2125,7 +1928,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     addUser(v); el.chatInput.value="";
     respond(detectIntent(v));
   });
-  document.getElementById("applyBtn").addEventListener("click",openModal);
   el.lang.addEventListener("change",function(){
     state.lang = T[this.value] ? this.value : "ko";
     var u=new URL(location.href); u.searchParams.set("lang",state.lang);

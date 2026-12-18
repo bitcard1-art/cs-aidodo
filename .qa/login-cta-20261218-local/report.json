@@ -1,0 +1,351 @@
+{
+ "tag": "local",
+ "ok": true,
+ "checks": [
+  {
+   "name": "store: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "store: 새 제목 반영",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "store: 새 버튼 링크 반영",
+   "pass": true,
+   "detail": "applyBtn anchor"
+  },
+  {
+   "name": "store: 구 문구 '사장님 승인 한 번이면' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "store: '500원 체험' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "store: 새 요금 문구",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "corp: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "corp: 새 제목 반영",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "corp: 새 버튼 링크 반영",
+   "pass": true,
+   "detail": "applyBtn anchor"
+  },
+  {
+   "name": "corp: 구 문구 '사장님 승인 한 번이면' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "corp: '500원 체험' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "corp: 새 요금 문구",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "public: HTTP 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "name": "public: 새 제목 반영",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "public: 새 버튼 링크 반영",
+   "pass": true,
+   "detail": "applyBtn anchor"
+  },
+  {
+   "name": "public: 구 문구 '사장님 승인 한 번이면' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "public: '500원 체험' 제거",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "public: 새 요금 문구",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "store: 제목 = 새 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "store: 버튼 <a> + kamf 로그인 직결",
+   "pass": true,
+   "detail": "('A', 'https://kamf.aidodo.kr/?mode=owner', '_blank', 'noopener noreferrer')"
+  },
+  {
+   "name": "store: 버튼 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr 로그인·동의하기"
+  },
+  {
+   "name": "store: 안내 문구에 담당자/신청 대기 없음",
+   "pass": true,
+   "detail": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다."
+  },
+  {
+   "name": "store: 다음 행동 문구에 정상 가동·전용 매니저/CS",
+   "pass": true,
+   "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 서울식당 전용 AI 예약·문의 매니저가 바로 정상 가동됩니다."
+  },
+  {
+   "name": "store: 본문에 승인 대기 표현 없음",
+   "pass": true,
+   "detail": "승인 count=0"
+  },
+  {
+   "name": "store: 1440 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "store: 1440 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "store: 버튼 CTA 영역 안",
+   "pass": true,
+   "detail": "(255, 51)"
+  },
+  {
+   "name": "corp: 제목 = 새 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "corp: 버튼 <a> + kamf 로그인 직결",
+   "pass": true,
+   "detail": "('A', 'https://kamf.aidodo.kr/?mode=owner', '_blank', 'noopener noreferrer')"
+  },
+  {
+   "name": "corp: 버튼 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr 로그인·동의하기"
+  },
+  {
+   "name": "corp: 안내 문구에 담당자/신청 대기 없음",
+   "pass": true,
+   "detail": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다."
+  },
+  {
+   "name": "corp: 다음 행동 문구에 정상 가동·전용 매니저/CS",
+   "pass": true,
+   "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 베스트에프에이(주) 전용 AI 고객센터가 바로 정상 가동됩니다"
+  },
+  {
+   "name": "corp: 본문에 승인 대기 표현 없음",
+   "pass": true,
+   "detail": "승인 count=0"
+  },
+  {
+   "name": "corp: 1440 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "corp: 1440 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "corp: 버튼 CTA 영역 안",
+   "pass": true,
+   "detail": "(255, 51)"
+  },
+  {
+   "name": "public: 제목 = 새 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다"
+  },
+  {
+   "name": "public: 버튼 <a> + kamf 로그인 직결",
+   "pass": true,
+   "detail": "('A', 'https://kamf.aidodo.kr/?mode=owner', '_blank', 'noopener noreferrer')"
+  },
+  {
+   "name": "public: 버튼 문구",
+   "pass": true,
+   "detail": "kamf.aidodo.kr 로그인·동의하기"
+  },
+  {
+   "name": "public: 안내 문구에 담당자/신청 대기 없음",
+   "pass": true,
+   "detail": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다."
+  },
+  {
+   "name": "public: 다음 행동 문구에 정상 가동·전용 매니저/CS",
+   "pass": true,
+   "detail": "지금 kamf.aidodo.kr에 로그인해 동의하시면 전주시청 전용 AI 민원 안내가 바로 정상 가동됩니다"
+  },
+  {
+   "name": "public: 본문에 승인 대기 표현 없음",
+   "pass": true,
+   "detail": "승인 count=0"
+  },
+  {
+   "name": "public: 1440 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "public: 1440 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "public: 버튼 CTA 영역 안",
+   "pass": true,
+   "detail": "(255, 51)"
+  },
+  {
+   "name": "lang ko: CTA 번역·링크·레이아웃",
+   "pass": true,
+   "detail": "('kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다', 'kamf.aidodo.kr 로그인·동의하기', 0, [])"
+  },
+  {
+   "name": "lang ko: ④ 카드에 새 요금·구 500원 없음",
+   "pass": true,
+   "detail": "터(VAT 별도)\n\n홈페이지도, 앱 설치도 필요 없습니다. 가게 QR과 지도 링크에 연결하면 10초 만에 열립니다. 손님은 무료이고, 사장님은 첫 3개월 무료 파일럿, 이후 월 29,000원부터(VAT 별도)입니다.\n\nQR 1개\n첫 3개월 무료 파일럿\n월 29,000원부터(VAT 별도)"
+  },
+  {
+   "name": "lang en: CTA 번역·링크·레이아웃",
+   "pass": true,
+   "detail": "('Sign in at kamf.aidodo.kr and consent — it goes live right away', 'Sign in & consent at kamf.aidodo.kr', 0, [])"
+  },
+  {
+   "name": "lang en: 요금 표기(3개월 무료·29,000·VAT)",
+   "pass": true,
+   "detail": " it free; owners get the first 3 months as a free pilot, then from ₩29,000 a month (VAT excluded).\n\nOne QR\nFirst 3 months free pilot\nfrom ₩29,000/mo (VAT excl.)"
+  },
+  {
+   "name": "lang ja: CTA 번역·링크·레이아웃",
+   "pass": true,
+   "detail": "('kamf.aidodo.kr にログインして同意すると、すぐに正常稼働します', 'kamf.aidodo.kr でログイン・同意する', 0, [])"
+  },
+  {
+   "name": "lang ja: ④ 카드 29,000 표기·500 없음",
+   "pass": true,
+   "detail": "料パイロット · その後 月29,000ウォンから（VAT別）\n\nホームページもアプリも不要。店のQRと地図リンクにつなげば10秒で開きます。お客様は無料、店主は最初の3か月が無料パイロット、その後は月29,000ウォンから（VAT別）です。\n\nQR1つ\n最初の3か月無料パイロット\n月29,000ウォンから（VAT別）"
+  },
+  {
+   "name": "lang vi: CTA 번역·링크·레이아웃",
+   "pass": true,
+   "detail": "('Đăng nhập kamf.aidodo.kr và đồng ý là chạy chính thức ngay', 'Đăng nhập & đồng ý tại kamf.aidodo.kr', 0, [])"
+  },
+  {
+   "name": "lang vi: ④ 카드 29,000 표기·500 없음",
+   "pass": true,
+   "detail": "ách dùng miễn phí; chủ quán dùng thử miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT).\n\nMột mã QR\n3 tháng đầu miễn phí\ntừ 29.000 KRW/tháng (chưa VAT)"
+  },
+  {
+   "name": "lang zh: CTA 번역·링크·레이아웃",
+   "pass": true,
+   "detail": "('登录 kamf.aidodo.kr 并同意后，立即正常启用', '登录 kamf.aidodo.kr 并同意', 0, [])"
+  },
+  {
+   "name": "lang zh: ④ 카드 29,000 표기·500 없음",
+   "pass": true,
+   "detail": "启动\n前 3 个月免费试办 · 之后月 29,000 韩元起（VAT 另计）\n\n不需要网站，也不需要安装 App。接到门店二维码与地图链接上，10 秒即可打开；客人免费，店主前 3 个月免费试办，之后月 29,000 韩元起（VAT 另计）。\n\n一个二维码\n前 3 个月免费试办\n月 29,000 韩元起（VAT 另计）"
+  },
+  {
+   "name": "390: 가로 넘침 0",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "name": "390: 텍스트 잘림 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390: 버튼 폭이 화면 안",
+   "pass": true,
+   "detail": "(326, True)"
+  },
+  {
+   "name": "corp 390: 가로 넘침 0·잘림 0",
+   "pass": true,
+   "detail": "(0, [])"
+  },
+  {
+   "name": "콘솔·페이지 오류 0",
+   "pass": true,
+   "detail": "[]"
+  }
+ ],
+ "store": {
+  "lang": "ko",
+  "ctaH": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다",
+  "ctaLead": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.",
+  "ctaNext": "지금 kamf.aidodo.kr에 로그인해 동의하시면 서울식당 전용 AI 예약·문의 매니저가 바로 정상 가동됩니다.",
+  "ctaBtn": "kamf.aidodo.kr 로그인·동의하기",
+  "ctaNote": "이 샘플은 검색에 노출되지 않습니다(noindex).",
+  "applyTag": "A",
+  "applyHref": "https://kamf.aidodo.kr/?mode=owner",
+  "applyTarget": "_blank",
+  "applyW": 255,
+  "applyH": 51,
+  "over": 0,
+  "clipped": []
+ },
+ "corp": {
+  "lang": "ko",
+  "ctaH": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다",
+  "ctaLead": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.",
+  "ctaNext": "지금 kamf.aidodo.kr에 로그인해 동의하시면 베스트에프에이(주) 전용 AI 고객센터가 바로 정상 가동됩니다",
+  "ctaBtn": "kamf.aidodo.kr 로그인·동의하기",
+  "ctaNote": "이 샘플은 검색에 노출되지 않습니다(noindex).",
+  "applyTag": "A",
+  "applyHref": "https://kamf.aidodo.kr/?mode=owner",
+  "applyTarget": "_blank",
+  "applyW": 255,
+  "applyH": 51,
+  "over": 0,
+  "clipped": []
+ },
+ "public": {
+  "lang": "ko",
+  "ctaH": "kamf.aidodo.kr에 로그인해 동의하시면 바로 정상 가동됩니다",
+  "ctaLead": "별도 절차 없이, kamf.aidodo.kr에 로그인해 동의하는 즉시 개통됩니다.",
+  "ctaNext": "지금 kamf.aidodo.kr에 로그인해 동의하시면 전주시청 전용 AI 민원 안내가 바로 정상 가동됩니다",
+  "ctaBtn": "kamf.aidodo.kr 로그인·동의하기",
+  "ctaNote": "이 샘플은 검색에 노출되지 않습니다(noindex).",
+  "applyTag": "A",
+  "applyHref": "https://kamf.aidodo.kr/?mode=owner",
+  "applyTarget": "_blank",
+  "applyW": 255,
+  "applyH": 51,
+  "over": 0,
+  "clipped": []
+ }
+}
