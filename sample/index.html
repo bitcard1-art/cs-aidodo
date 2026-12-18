@@ -596,8 +596,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         unseenLvl:"AI 미인식 · 미등록 매장",
         unseenNote:"KAMF 매장 디렉토리에 아직 등록되지 않은 매장입니다. 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약) 중 확인된 항목이 0개라 <b>0/100</b>입니다. 등록하면 이 자리부터 채워집니다.",
         srcKamf:"KAMF 7항목 실측 · {at}", srcUnseen:"KAMF 디렉토리 미등록",
+        srcKamfOpen:"KAMF 동의·개통 실측 · {at}",
         kamfNote:"※ <b>실측값</b>입니다. KAMF 매장 디렉토리의 7항목(매장정보·디렉토리·사장님 동의·홈페이지·메뉴·영업시간·예약)을 기준으로 계산했고, 등록되지 않은 항목은 0점입니다.",
-        kamfDesc:"매장 정보와 디렉토리 등록은 확인했습니다. 사장님 동의·홈페이지·메뉴·영업시간·예약을 채우면 AI가 손님에게 우리 매장을 소개할 수 있습니다.",
+        kamfOpenNote:"※ <b>실측값</b>입니다. 사장님 동의(개통)가 완료되어 KAMF 전용 AI 페이지 8항목(매장정보·디렉토리·동의·JSON-LD·AI 매니저·다국어·MCP·업종/서비스·홈페이지)을 기준으로 계산했습니다.",
+        kamfDesc:"매장 정보와 디렉토리 등록은 확인했습니다. 캄프에 로그인·동의(개통)하면 AI 페이지·JSON-LD·MCP가 바로 열려 점수가 크게 올라갑니다.",
+        kamfOpenDesc:"사장님 동의(개통)가 완료되어 KAMF 전용 AI 페이지·JSON-LD·AI 매니저·다국어·MCP가 열려 있습니다. AI가 이 매장을 소개할 근거가 갖춰졌습니다.",
         nbT:"같은 동네 동종 매장 AI 노출 비교",
         nbSub:"KAMF 디렉토리 실측 · {area}",
         nbMine:"우리 매장",
@@ -751,8 +754,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         unseenLvl:"Unseen by AI · not listed",
         unseenNote:"This store is not listed in the KAMF store directory yet. None of the seven items (store info, directory listing, owner consent, website, menu, hours, booking) is confirmed, so the score is <b>0/100</b>. Listing it starts filling this in.",
         srcKamf:"KAMF 7-item measurement · {at}", srcUnseen:"Not in the KAMF directory",
+        srcKamfOpen:"KAMF consent/AI page measurement · {at}",
         kamfNote:"※ These are <b>measured values</b> based on the seven KAMF directory items (store info, directory listing, owner consent, website, menu, hours, booking). Items not registered score zero.",
-        kamfDesc:"The store information and directory listing are confirmed. Filling owner consent, website, menu, hours and booking lets AI introduce your store to customers.",
+        kamfOpenNote:"※ These are <b>measured values</b> based on the eight KAMF dedicated AI page items (store info, directory, consent, JSON-LD, AI manager, multilingual/MCP, category/service, website) after owner consent was completed.",
+        kamfDesc:"The store information and directory listing are confirmed. Signing in to KAMF and giving consent opens the AI page, JSON-LD and MCP right away and raises the score.",
+        kamfOpenDesc:"Owner consent is completed — the KAMF dedicated AI page, JSON-LD, AI manager, multilingual copy and MCP are open. AI has the grounds to describe this store.",
         nbT:"AI visibility of other stores in your neighbourhood",
         nbSub:"Measured from the KAMF directory · {area}",
         nbMine:"Your store",
@@ -906,8 +912,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         unseenLvl:"AI未認識 · 未登録店舗",
         unseenNote:"この店舗はまだKAMF店舗ディレクトリに登録されていません。7項目（店舗情報・ディレクトリ・店主同意・ホームページ・メニュー・営業時間・予約）のうち確認できたものは0のため<b>0/100</b>です。登録するとここから埋まります。",
         srcKamf:"KAMF 7項目実測 · {at}", srcUnseen:"KAMFディレクトリ未登録",
+        srcKamfOpen:"KAMF 同意・開通実測 · {at}",
         kamfNote:"※ <b>実測値</b>です。KAMF店舗ディレクトリの7項目（店舗情報・ディレクトリ・店主同意・ホームページ・メニュー・営業時間・予約）で計算し、未登録の項目は0点です。",
-        kamfDesc:"店舗情報とディレクトリ登録は確認できました。店主同意・ホームページ・メニュー・営業時間・予約を埋めると、AIがお客様にお店を紹介できます。",
+        kamfOpenNote:"※ <b>実測値</b>です。オーナー同意（開通）の完了後、KAMF 専用 AI ページの8項目（店舗情報・ディレクトリ・同意・JSON-LD・AIマネージャー・多言語/MCP・業種/サービス・ホームページ）で計算しました。",
+        kamfDesc:"店舗情報とディレクトリ登録は確認できました。KAMF にログインして同意（開通）すると AI ページ・JSON-LD・MCP がすぐに開き、スコアが大きく上がります。",
+        kamfOpenDesc:"オーナー同意（開通）が完了し、KAMF 専用 AI ページ・JSON-LD・AIマネージャー・多言語・MCP が開いています。AI がこの店を紹介する根拠が整いました。",
         nbT:"同じ地域の同業店舗のAI露出比較",
         nbSub:"KAMFディレクトリ実測 · {area}",
         nbMine:"当店",
@@ -1061,8 +1070,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         unseenLvl:"AI chưa nhận diện · chưa đăng ký",
         unseenNote:"Cửa hàng chưa được đăng ký trong danh bạ KAMF. Không có mục nào trong 7 mục (thông tin quán, danh bạ, đồng ý của chủ quán, website, thực đơn, giờ mở cửa, đặt bàn) được xác nhận nên điểm là <b>0/100</b>. Đăng ký sẽ bắt đầu điền vào đây.",
         srcKamf:"Đo 7 mục KAMF · {at}", srcUnseen:"Chưa có trong danh bạ KAMF",
+        srcKamfOpen:"Đo KAMF (đồng ý·kích hoạt) · {at}",
         kamfNote:"※ Đây là <b>giá trị đo thực tế</b> theo 7 mục của danh bạ KAMF (thông tin quán, danh bạ, đồng ý của chủ quán, website, thực đơn, giờ mở cửa, đặt bàn). Mục chưa đăng ký tính 0 điểm.",
-        kamfDesc:"Thông tin quán và đăng ký danh bạ đã được xác nhận. Điền đồng ý của chủ quán, website, thực đơn, giờ mở cửa và đặt bàn để AI giới thiệu quán với khách.",
+        kamfOpenNote:"※ Đây là <b>giá trị đo thực tế</b> theo 8 mục của trang AI riêng KAMF (thông tin quán, danh bạ, đồng ý, JSON-LD, AI quản lý, đa ngôn ngữ/MCP, ngành/dịch vụ, website) sau khi chủ quán đồng ý (kích hoạt).",
+        kamfDesc:"Thông tin quán và đăng ký danh bạ đã được xác nhận. Đăng nhập KAMF và đồng ý (kích hoạt) sẽ mở ngay trang AI, JSON-LD và MCP, nâng điểm mạnh.",
+        kamfOpenDesc:"Chủ quán đã đồng ý (kích hoạt) — trang AI riêng của KAMF, JSON-LD, AI quản lý, đa ngôn ngữ và MCP đã mở. AI có căn cứ giới thiệu quán này.",
         nbT:"So sánh mức hiện diện AI của các quán cùng khu",
         nbSub:"Đo từ danh bạ KAMF · {area}",
         nbMine:"Quán của bạn",
@@ -1216,8 +1228,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         unseenLvl:"AI 未识别 · 未登记门店",
         unseenNote:"该门店尚未登记在 KAMF 门店目录中。7 个项目（门店信息、目录登记、店主同意、网站、菜单、营业时间、预订）中确认项为 0，因此为 <b>0/100</b>。登记后会从这里开始填补。",
         srcKamf:"KAMF 7 项实测 · {at}", srcUnseen:"未登记于 KAMF 目录",
+        srcKamfOpen:"KAMF 同意·开通实测 · {at}",
         kamfNote:"※ 以上为<b>实测值</b>，按 KAMF 门店目录 7 个项目（门店信息、目录登记、店主同意、网站、菜单、营业时间、预订）计算，未登记项目计 0 分。",
-        kamfDesc:"已确认门店信息与目录登记。补齐店主同意、网站、菜单、营业时间与预订后，AI 就能把门店介绍给客人。",
+        kamfOpenNote:"※ 以上为<b>实测值</b>。老板同意（开通）完成后，按 KAMF 专用 AI 页面 8 个项目（门店信息、目录、同意、JSON-LD、AI 经理、多语言/MCP、行业/服务、网站）计算。",
+        kamfDesc:"已确认门店信息与目录登记。登录 KAMF 并同意（开通）后，AI 页面、JSON-LD 与 MCP 立即开放，分数大幅提升。",
+        kamfOpenDesc:"老板同意（开通）已完成——KAMF 专用 AI 页面、JSON-LD、AI 经理、多语言与 MCP 已开放，AI 有了介绍这家门店的依据。",
         nbT:"同区同类门店 AI 曝光对比",
         nbSub:"KAMF 目录实测 · {area}",
         nbMine:"本店",
@@ -1418,7 +1433,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       website:{ko:"홈페이지",en:"Website",ja:"ホームページ",vi:"Website",zh:"网站"},
       menu:{ko:"메뉴 등록",en:"Menu",ja:"メニュー登録",vi:"Thực đơn",zh:"菜单登记"},
       hours:{ko:"영업시간 등록",en:"Opening hours",ja:"営業時間登録",vi:"Giờ mở cửa",zh:"营业时间登记"},
-      booking:{ko:"예약 접수",en:"Booking",ja:"予約受付",vi:"Đặt bàn",zh:"预订接待"}
+      booking:{ko:"예약 접수",en:"Booking",ja:"予約受付",vi:"Đặt bàn",zh:"预订接待"},
+      jsonld:{ko:"구조화 데이터(JSON-LD)",en:"Structured data (JSON-LD)",ja:"構造化データ（JSON-LD）",vi:"Dữ liệu cấu trúc (JSON-LD)",zh:"结构化数据（JSON-LD）"},
+      ai_manager:{ko:"AI 매니저·예약/CS 개통",en:"AI manager · booking/CS",ja:"AIマネージャー·予約/CS開通",vi:"AI quản lý · đặt chỗ/CS",zh:"AI 经理·预订/客服开通"},
+      multilingual_mcp:{ko:"다국어·MCP 연결",en:"Multilingual · MCP",ja:"多言語·MCP 連携",vi:"Đa ngôn ngữ · MCP",zh:"多语言·MCP 连接"},
+      menu_service:{ko:"기본 정보·메뉴/서비스",en:"Basic info · menu/service",ja:"基本情報·メニュー/サービス",vi:"Thông tin cơ bản · thực đơn/dịch vụ",zh:"基本信息·菜单/服务"}
     },
     cache:{}, monPromise:null
   };
@@ -1554,8 +1573,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
         if(state.type==="store" && kr && kr.available && kr.value != null){
           return geoCacheSet(key, {status:"kamf", src:"kamf", at:j.at || new Date().toISOString(),
             value:kr.value, grade:kr.grade,
+            scenario:kr.scenario || null,
+            aiPageOpen:Boolean(kr.ai_page && kr.ai_page.open) || kr.scenario==="ai_page_open",
+            upgrade:(kr.upgrade && kr.upgrade.available) ? kr.upgrade : null,
             items:(kr.items||[]).map(function(i){
-              return {key:i.key, got:(i.status==="pass" ? (READINESS_W[i.key]||0) : 0), max:READINESS_W[i.key]||0, status:i.status};
+              var mx = (i.max != null) ? i.max : (READINESS_W[i.key]||0);
+              var got = (i.points != null) ? i.points : (i.status==="pass" ? mx : 0);
+              return {key:i.key, got:got, max:mx, status:i.status};
             }),
             name:res.name || j.name || q, area:res.area || "", address:res.address || "", matches:matches});
         }
@@ -1773,9 +1797,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
       {host:esc(v.host||""), at:esc(geoWhen(v.at)), n:(v.items||[]).length});
     el.geoLink.textContent = t("geoLink");
   }
-  /* KAMF 매장 — 홈페이지 없이 7항목 실측값 */
+  /* KAMF 매장 — 홈페이지 없이 실측값 (미동의 7항목 / 동의·개통 KAMF 전용 AI 페이지 8항목) */
   function renderGeoKamf(v){
     var low = Number(v.value) < 60;
+    var open = Boolean(v.aiPageOpen);
     geoNum(v.value);
     el.scoreUnit.textContent = t("scoreUnit");
     geoRingSet(v.value);
@@ -1783,11 +1808,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:20px;margin-top:
     el.ring.classList.toggle("is-low", low);
     el.scoreLvl.textContent = t("gradePfx",{g:v.grade||"—"}) + " · " +
       (v.value>=85 ? t("lvlHigh") : v.value>=70 ? t("lvlMid") : t("lvlLow"));
-    setDesc(low ? t("hook") : t("kamfDesc"), low);
+    setDesc(low ? t("hook") : t(open ? "kamfOpenDesc" : "kamfDesc"), low);
     el.geoSrc.className = "src" + (low ? " low" : "");
-    el.geoSrc.textContent = t("srcKamf", {at:geoWhen(v.at)});
+    el.geoSrc.textContent = t(open ? "srcKamfOpen" : "srcKamf", {at:geoWhen(v.at)});
     geoItems(v.items);
-    el.geoNote.innerHTML = t("kamfNote") + (v.address ? "<br>📍 "+esc(v.address) : "");
+    var upMsg = (v.upgrade && v.upgrade.message) ? (v.upgrade.message[state.lang] || v.upgrade.message.en || v.upgrade.message.ko || "") : "";
+    el.geoNote.innerHTML = t(open ? "kamfOpenNote" : "kamfNote") +
+      (upMsg ? "<br><b style=\"color:#0E5B52\">⬆ " + esc(upMsg) + "</b>" : "") +
+      (v.address ? "<br>📍 "+esc(v.address) : "");
     el.geoLink.textContent = t("geoLink");
   }
   /* 등록 전 매장·기업 — 빈 칸 대신 0/100 과 AI 미인식 상태를 분명하게 */
