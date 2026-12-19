@@ -1013,7 +1013,7 @@ body.rail-open{overflow:hidden}
 
 <footer>
   <div class="panel">
-    <p style="margin:0 0 6px"><b>AIDODO 도리(Dori)</b> · cs.aidodo.kr</p>
+    <p style="margin:0 0 6px" data-i18n="footBrand"><b>AIDODO 도리(Dori)</b> · cs.aidodo.kr</p>
     <p style="margin:0" data-i18n="footerNote">GEO는 고객이 AIDODO를 발견하도록 돕고, AI 고객센터는 요구를 파악하며, PANC는 고객 맥락을 이해하고, Cloud는 사업 기회를 관리합니다. 수익·노출·환불·성과는 보장하지 않으며 가격 표기는 확정 견적이 아닙니다. 지원 언어: 한국어 · English · 日本語 · 中文 · Tiếng Việt.</p>
   </div>
 
@@ -1252,6 +1252,7 @@ var I18N = {
   geoSession:"이 세션 질문에서 뽑은 후보",geoSessionNote:"상담 화면에서 질문하시면 주제별로 모아 여기에 후보로 올립니다.",
   geoExample:"운영 예시 후보",geoExampleNote:"한 달간 반복된 질문을 가정한 설계 예시입니다.",
   footerNote:"GEO는 고객이 AIDODO를 발견하도록 돕고, AI 고객센터는 요구를 파악하며, PANC는 고객 맥락을 이해하고, Cloud는 사업 기회를 관리합니다. 수익·노출·환불·성과는 보장하지 않으며 가격 표기는 확정 견적이 아닙니다. 지원 언어: 한국어 · English · 日本語 · 中文 · Tiếng Việt.",
+  footBrand:"AIDODO 도리(Dori) · cs.aidodo.kr",
   intakeTitle:"상담 접수",intakeNote:"접수 내용과 지금까지의 상담 맥락이 담당자에게 전달되고 접수번호가 발급됩니다. 본인 인증이 필요한 조회는 로그인 후 진행됩니다.",
   fName:"이름 / 회사명",fNamePh:"예) 홍길동 / OO제조",fContact:"연락처 (전화 또는 이메일)",fContactPh:"예) 010-0000-0000 또는 name@company.com",
   fCat:"상담 분류",catHint:"견적·도입·기술 문의는 '견적 요청 (영업기회)'·'기술지원'으로 접수해 주세요. 불만·보상·환불·해지·계약처럼 사람의 결정이 필요한 건은 '고객 민원'·'해지 요청'·'계약 의향'으로 접수하면 담당과 대표가 확인합니다.",fBody:"상담 내용 요약",fBodyPh:"어떤 도움이 필요한지 적어 주세요",close:"닫기",submitIntake:"접수하고 접수번호 받기",
@@ -1298,6 +1299,7 @@ var I18N = {
   geoSession:"Candidates from this session",geoSessionNote:"Ask questions in the consult tab and topics collect here.",
   geoExample:"Example candidates",geoExampleNote:"Design example assuming a month of repeated questions.",
   footerNote:"GEO helps customers discover AIDODO, the AI center understands needs, PANC holds customer context and Cloud manages opportunities. Revenue, visibility, refunds and outcomes are not guaranteed; listed prices are not final quotes. Languages: Korean, English, Japanese, Chinese, Vietnamese.",
+  footBrand:"AIDODO Dori · cs.aidodo.kr",
   intakeTitle:"Consultation intake",intakeNote:"Your request and the conversation so far go to the responsible desk and you receive a receipt number. Status checks that need verification happen after sign-in.",
   fName:"Name / Company",fNamePh:"e.g. Jane Doe / ACME",fContact:"Contact (phone or email)",fContactPh:"e.g. +82 10-0000-0000 or name@company.com",
   fCat:"Category",catHint:"For quotes, adoption or support, choose 'Quote request (opportunity)' or 'Technical support'. Where a person's decision is needed — complaints, compensation, refunds, cancellation, contracts — choose 'Complaint', 'Cancellation' or 'Contract intent'.",fBody:"Summary",fBodyPh:"Tell us what you need",close:"Close",submitIntake:"Submit and get a number",
@@ -1344,6 +1346,7 @@ var I18N = {
   geoSession:"このセッションの候補",geoSessionNote:"相談画面で質問するとトピックごとにここへ集まります。",
   geoExample:"運用例の候補",geoExampleNote:"1か月分の繰り返し質問を想定した設計例です。",
   footerNote:"GEOは顧客の発見を助け、AI顧客センターは要望を把握し、PANCは顧客文脈を理解し、Cloudは商機を管理します。収益・露出・返金・成果は保証せず、価格表示は確定見積ではありません。対応言語：韓国語・英語・日本語・中国語・ベトナム語。",
+  footBrand:"AIDODO ドリ(Dori) · cs.aidodo.kr",
   intakeTitle:"相談受付",intakeNote:"受付内容とこれまでの会話が担当者に渡り、受付番号が発行されます。本人認証が必要な照会はログイン後に行います。",
   fName:"お名前 / 会社名",fNamePh:"例）山田太郎 / ○○製作所",fContact:"連絡先（電話またはメール）",fContactPh:"例）+81 90-0000-0000 または name@company.com",
   fCat:"相談分類",catHint:"見積・導入・技術のご相談は「見積依頼（商談）」・「技術サポート」でお受けします。苦情・補償・返金・解約・契約のように人の判断が必要な件は「苦情」・「解約依頼」・「契約意向」でお受けします。",fBody:"相談内容の要約",fBodyPh:"必要な支援をご記入ください",close:"閉じる",submitIntake:"受付けて番号を受け取る",
@@ -1390,6 +1393,7 @@ var I18N = {
   geoSession:"Ứng viên từ phiên này",geoSessionNote:"Hỏi ở tab tư vấn, chủ đề sẽ được tập hợp ở đây.",
   geoExample:"Ứng viên ví dụ",geoExampleNote:"Ví dụ thiết kế giả định một tháng câu hỏi lặp lại.",
   footerNote:"GEO giúp khách tìm thấy AIDODO, trung tâm AI hiểu nhu cầu, PANC giữ ngữ cảnh và Cloud quản lý cơ hội. Doanh thu, hiển thị, hoàn tiền và kết quả không được bảo đảm; giá công bố không phải báo giá cuối cùng. Ngôn ngữ: Hàn, Anh, Nhật, Trung, Việt.",
+  footBrand:"AIDODO Dori · cs.aidodo.kr",
   intakeTitle:"Tiếp nhận tư vấn",intakeNote:"Nội dung và ngữ cảnh cuộc trò chuyện được chuyển cho bộ phận phụ trách và bạn nhận số tiếp nhận. Tra cứu cần xác minh sẽ thực hiện sau khi đăng nhập.",
   fName:"Tên / Công ty",fNamePh:"VD: Nguyễn Văn A / Công ty ABC",fContact:"Liên hệ (điện thoại hoặc email)",fContactPh:"VD: +84 90 000 0000 hoặc name@company.com",
   fCat:"Phân loại",catHint:"Với báo giá, triển khai hoặc hỗ trợ kỹ thuật, hãy chọn 'Yêu cầu báo giá (cơ hội)' hoặc 'Hỗ trợ kỹ thuật'. Các vấn đề cần người quyết định — khiếu nại, bồi thường, hoàn tiền, hủy, hợp đồng — chọn 'Khiếu nại', 'Yêu cầu hủy' hoặc 'Có ý định ký hợp đồng'.",fBody:"Tóm tắt nội dung",fBodyPh:"Cho chúng tôi biết bạn cần gì",close:"Đóng",submitIntake:"Gửi và nhận số",
@@ -1436,6 +1440,7 @@ var I18N = {
   geoSession:"本次会话的候选",geoSessionNote:"在咨询页提问，主题会汇总到这里。",
   geoExample:"示例候选",geoExampleNote:"假设一个月重复提问的设计示例。",
   footerNote:"GEO 帮助客户发现 AIDODO，AI 客户中心理解需求，PANC 掌握客户语境，Cloud 管理商机。收益、曝光、退款与成果均不保证；标价不是最终报价。支持语言：韩语、英语、日语、中文、越南语。",
+  footBrand:"AIDODO 多莉(Dori) · cs.aidodo.kr",
   intakeTitle:"提交咨询",intakeNote:"受理内容与此前对话会转交负责人，并生成受理编号。需本人认证的查询在登录后进行。",
   fName:"姓名 / 公司",fNamePh:"例）张伟 / ○○制造",fContact:"联系方式（电话或邮箱）",fContactPh:"例）+86 138 0000 0000 或 name@company.com",
   fCat:"咨询分类",catHint:"报价、导入、技术支持咨询请选择“报价请求（商机）”或“技术支持”。需要人工决定的事项——投诉、赔偿、退款、解约、合同——请选择“客户投诉”“解约请求”或“签约意向”。",fBody:"内容摘要",fBodyPh:"请说明需要什么帮助",close:"关闭",submitIntake:"提交并获取编号",
