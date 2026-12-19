@@ -141,7 +141,8 @@
     + ".panel{width:min(374px,calc(100vw - 24px));height:min(560px,calc(100vh - 130px));background:#fff;border:1px solid #d9dfec;border-radius:18px;box-shadow:0 24px 60px rgba(15,30,64,.28);display:none;flex-direction:column;overflow:hidden}"
     + ".panel.open{display:flex}"
     + ".head{background:linear-gradient(120deg,#0f1e40,#1b315f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}"
-    + ".ava{width:36px;height:36px;border-radius:11px;background:#e9e9fb;color:#5457c9;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}"
+    + ".ava{width:36px;height:36px;border-radius:11px;background:#0F172A;display:grid;place-items:center;flex:none;overflow:hidden}"
+    + ".ava svg{width:100%;height:100%;display:block}"
     + ".head .txt{min-width:0;flex:1}"
     + ".head b{display:block;font-size:14px;line-height:1.25}"
     + ".head small{display:block;font-size:11.5px;color:#c6d2e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
@@ -186,8 +187,11 @@
     + "@media (max-width:560px){.wrap{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.wrap.high{bottom:calc(84px + env(safe-area-inset-bottom,0px))}"
     + ".panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;height:min(72vh,560px)}"
     + ".fab{padding:11px 16px;font-size:13.5px}}"
-    + "@media (max-width:600px){.wrap.hidefab .fab{display:none!important}}"
+    + "@media (max-width:768px){.wrap.hidefab .fab{display:none!important}}"
     + "@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}";
+
+  /* 도리(Dori) 아바타 — 글자 타일 대신 AIDODO 브랜드 마크(SVG). 저장소 이미지 없이 어디서나 깨지지 않는다. */
+  var AVA_SVG = '<svg viewBox="0 0 64 64" role="img" aria-label="AIDODO Dori" focusable="false"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>';
 
   var wrap = document.createElement("div");
   wrap.className = "wrap" + (high ? " high" : "") + (HIDE_MOBILE_FAB ? " hidefab" : "");
@@ -195,7 +199,7 @@
     + '<button class="fab" type="button" aria-label="' + t("open") + '"><span class="dot" aria-hidden="true"></span><span class="fab-txt">' + t("open") + "</span></button>"
     + '<section class="panel" role="dialog" aria-modal="false" aria-label="' + t("title") + '">'
     +   '<header class="head">'
-    +     '<div class="ava" aria-hidden="true">AI</div>'
+    +     '<div class="ava" aria-hidden="true">' + AVA_SVG + '</div>'
     +     '<div class="txt"><b class="h-title">' + t("title") + '</b><small class="h-sub">' + t("sub", { site: SITE_LABEL[SITE], agent: agentName(state.agent) }) + "</small></div>"
     +     '<button class="icobtn" type="button" data-act="full" title="' + t("full") + '">⤢</button>'
     +     '<button class="icobtn" type="button" data-act="close" title="' + t("close") + '">✕</button>'
