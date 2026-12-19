@@ -771,7 +771,7 @@ body.rail-open{overflow:hidden}
       <div class="panel">
         <div class="chat-head">
           <div class="agent-now">
-            <div class="avatar" id="agentAvatar">01</div>
+            <div class="avatar" id="agentAvatar">AI</div>
             <div>
               <h2 id="agentName">고도리</h2>
               <p id="agentScope">AIDODO 영업대표 · 10대 플랫폼 통합 안내</p>
@@ -2278,7 +2278,7 @@ function updateSessionPanel(){
 
 function agentHeader(){
   var a = agentMeta(state.agent);
-  $("agentAvatar").textContent = a.num;
+  $("agentAvatar").textContent = "AI";
   $("agentName").textContent = L(a.name);
   $("agentScope").textContent = L(a.scope);
 }
@@ -2294,7 +2294,7 @@ function addUser(text){
 function addBotRaw(html, num){
   var wrap=document.createElement("div"); wrap.className="msg bot";
   var a=agentMeta(state.agent);
-  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=num||a.num;
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent="AI";
   var bub=document.createElement("div"); bub.className="bubble"; bub.innerHTML=html;
   wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();
   return wrap;
@@ -2302,7 +2302,7 @@ function addBotRaw(html, num){
 function typingBubble(){
   var wrap=document.createElement("div"); wrap.className="msg bot";
   var a=agentMeta(state.agent);
-  var ava=document.createElement("div"); ava.className="ava"; ava.textContent=a.num;
+  var ava=document.createElement("div"); ava.className="ava"; ava.textContent="AI";
   var bub=document.createElement("div"); bub.className="bubble";
   bub.innerHTML='<div class="who">'+esc(L(a.name))+'</div><span class="typing" aria-label="'+esc(t("typing"))+'"><i></i><i></i><i></i></span>';
   wrap.appendChild(ava); wrap.appendChild(bub); $("chatLog").appendChild(wrap); scrollChat();

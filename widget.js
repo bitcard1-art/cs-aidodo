@@ -30,6 +30,9 @@
   var LANG = ((script && script.getAttribute("data-lang")) || HTML_LANG || "ko").toLowerCase();
   if (["ko", "en", "ja", "vi", "zh"].indexOf(LANG) < 0) LANG = "ko";
   var OFFSET = (script && script.getAttribute("data-pos")) || (SITE === "kamf" ? "high" : "");
+  /* 모바일(≤600px)에서 플로팅 버튼을 띄우지 않고, 페이지 본문 안의 「AI 상담」 버튼으로 연다 —
+     본문을 가리지 않게 하려는 사이트가 data-mobile-fab="hide" 로 요청한다. */
+  var HIDE_MOBILE_FAB = (script && script.getAttribute("data-mobile-fab")) === "hide";
 
   var SITE_LABEL = {
     aidodo: "aidodo.kr", axc: "AXC", cloud: "AX Cloud", bpo: "AI BPO", b2b: "B2B",
@@ -183,15 +186,16 @@
     + "@media (max-width:560px){.wrap{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.wrap.high{bottom:calc(84px + env(safe-area-inset-bottom,0px))}"
     + ".panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;height:min(72vh,560px)}"
     + ".fab{padding:11px 16px;font-size:13.5px}}"
+    + "@media (max-width:600px){.wrap.hidefab .fab{display:none!important}}"
     + "@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}";
 
   var wrap = document.createElement("div");
-  wrap.className = "wrap" + (high ? " high" : "");
+  wrap.className = "wrap" + (high ? " high" : "") + (HIDE_MOBILE_FAB ? " hidefab" : "");
   wrap.innerHTML = ""
     + '<button class="fab" type="button" aria-label="' + t("open") + '"><span class="dot" aria-hidden="true"></span><span class="fab-txt">' + t("open") + "</span></button>"
     + '<section class="panel" role="dialog" aria-modal="false" aria-label="' + t("title") + '">'
     +   '<header class="head">'
-    +     '<div class="ava" aria-hidden="true">' + agentNum(state.agent) + "</div>"
+    +     '<div class="ava" aria-hidden="true">AI</div>'
     +     '<div class="txt"><b class="h-title">' + t("title") + '</b><small class="h-sub">' + t("sub", { site: SITE_LABEL[SITE], agent: agentName(state.agent) }) + "</small></div>"
     +     '<button class="icobtn" type="button" data-act="full" title="' + t("full") + '">⤢</button>'
     +     '<button class="icobtn" type="button" data-act="close" title="' + t("close") + '">✕</button>'
@@ -302,7 +306,6 @@
       if (data.agent && data.agent.id) state.agent = data.agent.id;
       if (data.intent && data.intent.category) state.lastCategory = data.intent.category;
       elSub.textContent = t("sub", { site: SITE_LABEL[SITE], agent: agentName(state.agent) });
-      wrap.querySelector(".ava").textContent = agentNum(state.agent);
       state.history.push({ role: "user", content: text }, { role: "assistant", content: paras.map(function (p) { return p.text; }).join(" ") });
     } catch (e) {
       bubble.remove();
