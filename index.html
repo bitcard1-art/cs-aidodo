@@ -1121,7 +1121,7 @@ var SITES = [
   {id:"trade", dom:"trade.aidodo.kr", label:{ko:"Trade · AI 무역장터",en:"Trade · AI trade market",ja:"Trade・AI貿易市場",vi:"Trade · Chợ thương mại AI",zh:"Trade · AI 贸易市场"},
    greet:{ko:"전 세계 제조사·바이어와 24시간 AI 무역 협상을 하고 싶으신가요?",en:"Would you like to run 24/7 AI trade negotiations with manufacturers and buyers worldwide?",ja:"世界中の製造社・バイヤーと24時間AI貿易交渉をしますか？",vi:"Bạn muốn đàm phán thương mại AI 24 giờ với nhà sản xuất·người mua toàn cầu?",zh:"想与全球制造商·买家进行 24 小时 AI 贸易谈判吗？"}},
   {id:"job", dom:"job.aidodo.kr", label:{ko:"Job · 글로벌 고용·체류",en:"Job · global work & stay",ja:"Job・グローバル雇用・滞在",vi:"Job · Việc làm & lưu trú",zh:"Job · 全球就业·居留"},
-   greet:{ko:"해외 취업·체류 사례나 비자·출입국 정보를 찾으시나요?",en:"Looking for work, stay, visa or immigration cases abroad?",ja:"海外就労・滞在事例やビザ・入出国情報をお探しですか？",vi:"Bạn đang tìm trường hợp việc làm·lưu trú hay thông tin thị thực·xuất nhập cảnh?",zh:"您在找海外就业·居留案例或签证·出入境信息吗？"}}
+   greet:{ko:"해외 취업·비자·체류 사례나 AI 모의 사전면접을 찾으시나요? (1단계 안전 범위 — 직접 연결·법률 판정 없음)",en:"Looking for work, visa or stay cases abroad, or an AI mock pre-interview? (Stage 1 safe scope — no direct matching or legal rulings)",ja:"海外就労・ビザ・滞在事例やAI模擬面接をお探しですか？（第1段階の安全範囲 — 直接接続・法的判断なし）",vi:"Bạn đang tìm trường hợp việc làm·thị thực·lưu trú hay phỏng vấn thử AI? (Phạm vi an toàn giai đoạn 1 — không kết nối trực tiếp·không phán quyết pháp lý)",zh:"您在找海外就业·签证·居留案例或 AI 模拟预面试吗？（第一阶段安全范围 — 不直接连接·不作法律判断）"}}
 ];
 function siteById(id){ for(var i=0;i<SITES.length;i++) if(SITES[i].id===id) return SITES[i]; return SITES[0]; }
 
@@ -1192,12 +1192,12 @@ var AGENTS = [
       en:["Can ChatGPT recommend our store?","What does the GEO audit cost?","How do you improve visibility?","What do I get from an audit?"]}},
  {id:"job",num:"13",platform:"job",
   name:{ko:"Job 상담 AI",en:"Job AI",ja:"Job相談AI",vi:"AI tư vấn Job",zh:"Job 咨询 AI"},
-  scope:{ko:"글로벌 고용·체류 사례 · 공식 창구 · 경험 리뷰",en:"Global work & stay cases, official channels, experience reviews",ja:"グローバル雇用・滞在事例・公式窓口・体験レビュー",vi:"Trường hợp việc làm·lưu trú toàn cầu · kênh chính thức · đánh giá trải nghiệm",zh:"全球就业·居留案例 · 官方窗口 · 体验评价"},
-  qs:{ko:["국가별 비자·체류 사례를 찾고 싶어요","출입국사무소 방문 준비는 어떻게 하나요?","해외 취업 공식 채널을 알려 주세요","기업–구직자 직접 연결은 언제 열리나요?"],
-      en:["Find work and stay cases by country","How do I prepare for an immigration office visit?","Show me official overseas job channels","When does direct company–jobseeker connection open?"],
-      ja:["国別のビザ・滞在事例を探したい","入国管理局の訪問準備はどうしますか？","海外就職の公式チャネルを教えてください","企業–求職者の直接接続はいつ開きますか？"],
-      vi:["Tôi muốn tìm trường hợp thị thực·lưu trú theo quốc gia","Chuẩn bị đến cơ quan xuất nhập cảnh thế nào?","Cho tôi biết các kênh tìm việc chính thức ở nước ngoài","Khi nào mở kết nối trực tiếp doanh nghiệp–người tìm việc?"],
-      zh:["想查找各国签证·居留案例","如何准备去出入境管理局？","请告诉我海外就业官方渠道","企业–求职者直接连接什么时候开放？"]}},
+  scope:{ko:"글로벌 고용·비자·체류 사례 · AI 모의 사전면접 · 제12본부(윤지호 본부장·이다은·정민재) 연동 · 1단계 법률 경계 준수",en:"Global work, visa & stay cases · AI mock pre-interview · Division 12 (Head Yun Ji-ho · Lee Da-eun · Jeong Min-jae) · Stage 1 legal boundaries",ja:"グローバル雇用・ビザ・滞在事例 · AI模擬面接 · 第12本部（Yun Ji-ho本部長・Lee Da-eun・Jeong Min-jae）連携 · 第1段階の法的境界を遵守",vi:"Trường hợp việc làm·thị thực·lưu trú toàn cầu · phỏng vấn thử AI · Ban 12 (Trưởng ban Yun Ji-ho · Lee Da-eun · Jeong Min-jae) · tuân thủ ranh giới pháp lý giai đoạn 1",zh:"全球就业·签证·居留案例 · AI 模拟预面试 · 第12本部（Yun Ji-ho 本部长 · Lee Da-eun · Jeong Min-jae）联动 · 遵守第一阶段法律边界"},
+  qs:{ko:["국가별 비자·체류 사례를 찾고 싶어요","출입국사무소 방문 준비는 어떻게 하나요?","해외 취업 공식 채널을 알려 주세요","AI 모의 사전면접을 받아볼 수 있나요?","기업–구직자 직접 연결과 1단계 법률 경계가 궁금해요"],
+      en:["Find work and stay cases by country","How do I prepare for an immigration office visit?","Show me official overseas job channels","Can I take an AI mock pre-interview?","How do direct company–jobseeker connections and Stage 1 legal boundaries work?"],
+      ja:["国別のビザ・滞在事例を探したい","入国管理局の訪問準備はどうしますか？","海外就職の公式チャネルを教えてください","AI模擬面接を受けられますか？","企業–求職者の直接接続と第1段階の法的境界を知りたいです"],
+      vi:["Tôi muốn tìm trường hợp thị thực·lưu trú theo quốc gia","Chuẩn bị đến cơ quan xuất nhập cảnh thế nào?","Cho tôi biết các kênh tìm việc chính thức ở nước ngoài","Tôi có thể tham gia phỏng vấn thử AI không?","Kết nối trực tiếp doanh nghiệp–người tìm việc và ranh giới pháp lý giai đoạn 1 thế nào?"],
+      zh:["想查找各国签证·居留案例","如何准备去出入境管理局？","请告诉我海外就业官方渠道","可以参加 AI 模拟预面试吗？","企业–求职者直接连接与第一阶段法律边界是怎样的？"]}},
  {id:"complaint",num:"14",platform:null,
   name:{ko:"불만·민원 처리 AI",en:"Complaint AI",ja:"苦情・問い合わせ対応AI",vi:"AI xử lý khiếu nại",zh:"投诉处理 AI"},
   scope:{ko:"오류 · 불만 · 환불 요청 · 담당자 이관",en:"Errors, complaints, refunds, handover",ja:"エラー・苦情・返金・担当者引継",vi:"Sự cố · khiếu nại · hoàn tiền · chuyển người phụ trách",zh:"故障 · 投诉 · 退款 · 转人工"},
