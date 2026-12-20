@@ -1,6 +1,6 @@
 # AIDODO 도리(Dori) — AI 상담·접수 창구 (cs.aidodo.kr)
 
-> **cs.aidodo.kr**은 열 개 AIDODO 프로젝트(aidodo · axc · cloud · bpo · b2b · pro · showcase · kamf · pay · geo)의 문의를 한 창구에서 받는 **AI 상담·접수 창구, 도리(Dori)**입니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 10대 플랫폼 통합 안내)가 맡고, 외부 AI 비서가 AIDODO와 연결하는 기술 창구는 **도도(Dodo, https://api.aidodo.kr/mcp)**입니다. 14개 상담 에이전트가 한국어 · English · 日本語 · Tiếng Việt · 中文으로 1차 응대하고, **민원 · 환불 · 해지 · 계약 · 예외 견적만 대표 최종 승인**으로 올립니다. 접수 1건은 서버 원장(`cs_consultations`) 1행과 접수번호 **CS-YYYYMMDD-NNNN**으로 남습니다. AI가 1차 처리하고, 사람이 결정합니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
+> **cs.aidodo.kr**은 열두 개 AIDODO 프로젝트(aidodo · axc · cloud · bpo · b2b · trade · pro · showcase · kamf · pay · geo · job)의 문의를 한 창구에서 받는 **AI 상담·접수 창구, 도리(Dori)**입니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내)가 맡고, 외부 AI 비서가 AIDODO와 연결하는 기술 창구는 **도도(Dodo, https://api.aidodo.kr/mcp)**입니다. 16개 상담 에이전트가 한국어 · English · 日本語 · Tiếng Việt · 中文으로 1차 응대하고, **민원 · 환불 · 해지 · 계약 · 예외 견적만 대표 최종 승인**으로 올립니다. 접수 1건은 서버 원장(`cs_consultations`) 1행과 접수번호 **CS-YYYYMMDD-NNNN**으로 남습니다. AI가 1차 처리하고, 사람이 결정합니다. 운영: 주식회사 케이알시스(KRSYS Inc.) · 창업자이자 의장 이영도(작가 리노, Lino).
 
 cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo). The front-door agent is GoDori (AIDODO sales representative, guidance across all ten platforms); external AI assistants connect through the technical window Dodo at https://api.aidodo.kr/mcp. Fourteen consultation agents answer first in Korean, English, Japanese, Vietnamese and Chinese; only complaints, refunds, cancellations, contracts and exceptional quotes go to the owner's final approval. Every request is stored as one row in the server ledger with a receipt number CS-YYYYMMDD-NNNN. Operated by KRSYS Inc., founder and chairman Youngdo Lee (Lino).
 
@@ -18,8 +18,8 @@ cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDO
 
 | 이름 | 역할 | 주소 |
 |---|---|---|
-| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 10대 플랫폼 통합 안내** (에이전트 01) | https://aidodo.kr/ |
-| **도리 (Dori)** | 사람의 **대화·접수 채널** — 이 사이트. 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
+| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내** (에이전트 01) | https://aidodo.kr/ |
+| **도리 (Dori)** | 사람의 **대화·접수 채널** — 이 사이트. 16개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
 | **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·문의 접수 | https://api.aidodo.kr/mcp |
 
 고도리는 대문에서 먼저 답하고, 그 대화와 접수는 도리로 남으며, AI 비서가 같은 내용을 조회·접수할 때는 도도를 씁니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
@@ -37,45 +37,49 @@ English: GoDori is the front desk (AIDODO sales representative, guidance across 
 
 English: One entry point for ten products; intent classified into nine categories; each request stored with a receipt number and traceable status; complaints, refunds, cancellations, contracts and exceptional quotes need owner approval; repeated questions become GEO content candidates after review — visibility is not guaranteed.
 
-## 2. 열 개 프로젝트 — 무엇을 물으면 어디로 가는가
+## 2. 열두 개 프로젝트 — 무엇을 물으면 어디로 가는가
 
 | 코드 | 사이트 | 역할 | 전담 에이전트 |
 |---|---|---|---|
-| `aidodo` | https://aidodo.kr/ | 대표 허브 — 열 플랫폼을 하나의 계정으로 | 01 고도리 · 02 회원관리 AI |
+| `aidodo` | https://aidodo.kr/ | 대표 허브 — 열한 개 플랫폼을 하나의 계정으로 | 01 고도리 · 02 회원관리 AI |
 | `axc` | https://axc.aidodo.kr/ | AX 경영진단 · 컨설팅 · 특강 | 03 AXC 상담 AI |
 | `cloud` | https://cloud.aidodo.kr/ | AX Cloud — 기업용 AI 직원 · 승인선(PPR) | 04 Cloud 상담 AI |
 | `bpo` | https://bpo.aidodo.kr/ | AI 아웃소싱 — 콜센터 · CS · 해외영업 · 수출입 · 재무 · 리서치 | 05 BPO 상담 AI |
 | `b2b` | https://b2b.aidodo.kr/ | B2B 글로벌 무역 — 7개 업종 소싱 데스크 | 06 B2B 상담 AI |
+| `trade` | https://trade.aidodo.kr/ | Trade 글로벌 AI 무역장터 — 24시간 AI 무인 협상 | 07 Trade 상담 AI |
 | `pro` | https://pro.aidodo.kr/ | PRO 전문가 마켓 — PANC AI 분신 1차 상담 | 07 PRO 상담 AI |
 | `showcase` | https://showcase.aidodo.kr/ | Showcase — 경험 기록과 자산화 | 08 Showcase 상담 AI |
 | `kamf` | https://kamf.aidodo.kr/ | KAMF — 매장 AI 매니저 · 매장 등록 | 09 KAMF 상담 AI |
 | `pay` | https://pay.aidodo.kr/ | Pay — 비수탁 결제 오케스트레이션 · 정산 | 10 Pay 상담 AI |
 | `geo` | https://geo.aidodo.kr/ | GEO — AI 검색 실측 진단 | 11 GEO 상담 AI |
+| `job` | https://job.aidodo.kr/ | Job 글로벌 고용·체류 사례 허브 — 사례 DB·공식 창구·경험 리뷰·AI 모의면접 | 13 Job 상담 AI |
 
-English: Ten product codes (`?site=`), each with its own agent: aidodo (hub, manager/account), axc (AX diagnosis), cloud (AI workforce), bpo (outsourcing), b2b (trade), pro (experts), showcase (records), kamf (stores), pay (payments), geo (AI-search audit).
+English: Twelve product codes (`?site=`), each with its own agent: aidodo (hub, manager/account), axc (AX diagnosis), cloud (AI workforce), bpo (outsourcing), b2b (global trade), trade (global AI trade market), pro (experts), showcase (records), kamf (stores), pay (payments), geo (AI-search audit), job (global work & stay cases hub). Stage 1 safe scope for job: no direct company–jobseeker connection until a licensed placement lawyer review.
 
-## 3. 상담 에이전트 14
+## 3. 상담 에이전트 16
 
-14개 역할은 독립 시스템이 아니라 **하나의 상담 엔진**에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 범위 밖 질문은 담당 에이전트로 넘깁니다.
+16개 역할은 독립 시스템이 아니라 **하나의 상담 엔진**에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 범위 밖 질문은 담당 에이전트로 넘깁니다.
 
 | # | 에이전트 | 담당 범위 |
 |---|---|---|
-| 01 | 고도리 (AIDODO 영업대표) | 10대 플랫폼 통합 안내 · 도입·제휴·견적 조율 |
+| 01 | 고도리 (AIDODO 영업대표) | 11대 핵심 플랫폼 통합 안내 · 도입·제휴·견적 조율 |
 | 02 | 회원관리 AI | 가입 · 로그인 · 계정 · 탈퇴 |
 | 03 | AXC 상담 AI | AX 진단 · 컨설팅 · 강의 |
 | 04 | Cloud 상담 AI | AI 직원 도입 · 기능 · 가격 · 기술지원 |
 | 05 | BPO 상담 AI | 업무 위탁 · 비용 · 파일럿 |
 | 06 | B2B 상담 AI | 수출입 · 바이어 · 견적 · 무역 |
-| 07 | PRO 상담 AI | 전문가 등록 · 상담 · 수익 |
-| 08 | Showcase 상담 AI | 경험 기록 · 활용 · 보상 |
-| 09 | KAMF 상담 AI | 매장 등록 · 홍보 · 예약 |
-| 10 | Pay 상담 AI | 결제 · 정산 · 수수료 |
-| 11 | GEO 상담 AI | AI 검색 진단 · 노출 개선 |
-| 12 | 불만·민원 처리 AI | 오류 · 불만 · 환불 요청 · 담당자 이관 |
-| 13 | 글로벌 통역 AI | 다국어 상담 · 번역 |
-| 14 | 상담 품질관리 AI | 답변 검증 · 상담 분석 · 개선 |
+| 07 | Trade 상담 AI | 글로벌 AI 무역장터 · 오퍼·RFQ · AI 협상 |
+| 08 | PRO 상담 AI | 전문가 등록 · 상담 · 수익 |
+| 09 | Showcase 상담 AI | 경험 기록 · 활용 · 보상 |
+| 10 | KAMF 상담 AI | 매장 등록 · 홍보 · 예약 |
+| 11 | Pay 상담 AI | 결제 · 정산 · 수수료 |
+| 12 | GEO 상담 AI | AI 검색 진단 · 노출 개선 |
+| 13 | Job 상담 AI | 글로벌 고용·체류 사례 · 공식 창구 · 경험 리뷰 |
+| 14 | 불만·민원 처리 AI | 오류 · 불만 · 환불 요청 · 담당자 이관 |
+| 15 | 글로벌 통역 AI | 다국어 상담 · 번역 |
+| 16 | 상담 품질관리 AI | 답변 검증 · 상담 분석 · 개선 |
 
-English: Fourteen roles on one engine — manager (routing), account, and one agent per product (AXC, Cloud, BPO, B2B, PRO, Showcase, KAMF, Pay, GEO), plus complaint handling, multilingual interpretation and quality review. Out-of-scope questions are handed to the responsible agent.
+English: Sixteen roles on one engine — manager (routing), account, and one agent per product (AXC, Cloud, BPO, B2B, Trade, PRO, Showcase, KAMF, Pay, GEO, Job), plus complaint handling, multilingual interpretation and quality review. Out-of-scope questions are handed to the responsible agent.
 
 ## 4. 접수 · 상태 · 승인 규칙
 
@@ -120,7 +124,7 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙일 수 있습니�
 <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
 ```
 
-- `data-site` : 10개 프로젝트 코드(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`). 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...`로 이어집니다.
+- `data-site` : 12개 프로젝트 코드(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `trade` · `pro` · `showcase` · `kamf` · `pay` · `geo` · `job`). 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...`로 이어집니다.
 - `data-lang` : (선택) `ko|en|ja|vi|zh`. 없으면 `<html lang>`을 따릅니다.
 - `data-pos` : (선택) `high`. `kamf`는 지도 줌 버튼과 겹치지 않게 자동으로 위로 올라갑니다.
 - Shadow DOM으로 스타일을 격리해 호스트 사이트 CSS와 섞이지 않습니다. `window.AIDODOCS.open() / close() / ask()`로 제어할 수 있습니다.
@@ -134,7 +138,7 @@ English: One `<script>` line embeds the same consultation window with Shadow-DOM
 - **도리(Dori) 상담 API (JSON, POST)** `https://api.aidodo.kr`
   - `POST /v1/cs/chat` — `{ site, lang, agent_id, message, history? }` → 의도 분류 · 에이전트 라우팅 · 답변 · 추천 플랫폼
   - `POST /v1/cs/consultations` — `{ site, lang, category, agent_id, summary, customer_name, customer_contact, recommended_platforms? }` → 서버 원장 저장 + 접수번호 `CS-YYYYMMDD-NNNN` + `needs_owner_approval`
-  - `GET /v1/cs/catalog` — 10개 프로젝트 · 14개 에이전트 · 공개 요금 · 연락처(이 화면과 같은 값)
+  - `GET /v1/cs/catalog` — 12개 프로젝트 · 16개 에이전트 · 공개 요금 · 연락처(이 화면과 같은 값)
   - `GET /v1/cs/health` — 설정 · 상태(모델 · 원장 · 시간당 한도)
 - 공개 경로지만 IP 기준 **시간당 60회** 한도가 있습니다. 외부로 메일 · 전화 · 결제를 보내지 않습니다.
 - Gemini 호출이 실패해도 규칙 답변으로 응답하며, 금액은 서버가 각 사이트 공개 표기로만 붙입니다. 응답에 금액 · 보장 문구가 섞이면 규칙 답변으로 대체합니다.
@@ -202,7 +206,7 @@ English: Machine-readable files are llms.txt, llms-full.txt, robots.txt, sitemap
 
 상담에서 되풀이되는 질문 중 1차 안내만으로 끝낼 수 있는 것을 모았습니다. 아래 답은 공개 안내(각 사이트 `llms.txt`·공개 조건)만 인용하며, 금액·일정은 담당 확인 후 회신합니다. 기준일 2026-12-17.
 
-- **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
+- **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열한 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
   - EN: Can I request a quote here for KRSYS products such as local-tax payment kiosks? — Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price.
 
 - **AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?** — 운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.

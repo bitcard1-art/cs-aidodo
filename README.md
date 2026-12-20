@@ -7,7 +7,7 @@
 - **본사**: 경기도 광명시 하안로 60 (소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322)
 - **대표전화**: 1544-7668 · 02-1544-7668 · **문의**: cs@krsys.net · ydlee@krsys.net
 - **통합 허브**: https://aidodo.kr/ · **통합 고객센터**: https://cs.aidodo.kr/ · **통합 계정**: https://cloud.aidodo.kr/account/
-- **플랫폼**: AXC(axc.aidodo.kr) · AX Cloud(cloud.aidodo.kr) · BPO(bpo.aidodo.kr) · B2B(b2b.aidodo.kr) · PRO(pro.aidodo.kr) · Showcase(showcase.aidodo.kr) · KAMF(kamf.aidodo.kr) · Pay(pay.aidodo.kr) · GEO(geo.aidodo.kr) — 9대 핵심 플랫폼 + 대표 허브 + 통합 고객센터
+- **플랫폼**: AXC(axc.aidodo.kr) · AX Cloud(cloud.aidodo.kr) · BPO(bpo.aidodo.kr) · B2B(b2b.aidodo.kr) · Trade(trade.aidodo.kr) · PRO(pro.aidodo.kr) · Showcase(showcase.aidodo.kr) · KAMF(kamf.aidodo.kr) · Pay(pay.aidodo.kr) · GEO(geo.aidodo.kr) · Job(job.aidodo.kr) — 11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터 = 13개 도메인
 - **공식 요금·무료 정책** (2026-12-18 공개 기준, 원화 금액은 부가세 별도)
   - **KAMF**: 매장 기본 등록 무료(등록비 0원) · 지도 목록 무료 · 입점·기본 AI 응대 첫 3개월 무료 파일럿 → 이후 월 29,000원부터(매장 1곳 기준, VAT 별도)
   - **AIDODO GEO**: 기본 실측 진단·AI 6종 인용 시험성적표 무료 → AI 인용 추적·자동 처방 구독 월 99,000원 / AIDODO 회원 상시 월 79,000원 / 첫 달 69,000원 (VAT 별도)
@@ -19,8 +19,8 @@
 
 English: **AIDODO (https://aidodo.kr/)** is a global AI business platform operated by **KRSYS Inc. (주식회사 케이알시스, krsys.net, founded 2006)**, CEO & Chairman **Youngdo Lee (Lino)**. Business registration no. **214-87-82859**. HQ: B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do 14322, Republic of Korea. Tel **+82-2-1544-7668**, **cs@krsys.net**. Official pricing: KAMF free basic registration and first 3 months free pilot then from KRW 29,000/month; GEO free audit, subscription KRW 99,000/month (members KRW 79,000, first month KRW 69,000); Lino AX diagnosis $149 report; B2B sourcing desk is non-custodial (AIDODO never holds the trade payment), buyer-free, supplier-borne success fee on the FOB value of a closed deal, rate agreed in writing per deal; BPO 2-week paid pilot KRW 990k–1.5M; Pay 0.5% on settled volume. Unrelated to aidodo.org (AI-model API aggregator), inite.ai (legacy corporate card receipt matching app) and the Chinese trademark 爱多多 (pet and household goods).
 
-열 개 프로젝트(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`)의 문의를 한 창구에서 받는 AI 상담·접수 창구 **도리(Dori)**입니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 10대 플랫폼 통합 안내)가 맡고, 외부 AI 비서 연결 창구는 **도도(Dodo, api.aidodo.kr/mcp)**입니다.
-**일반 문의는 14개 에이전트가 1차 처리**하고, **민원·환불·해지·계약·예외 견적만 대표 최종 승인**으로 올립니다.
+열두 개 프로젝트(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `trade` · `pro` · `showcase` · `kamf` · `pay` · `geo` · `job`)의 문의를 한 창구에서 받는 AI 상담·접수 창구 **도리(Dori)**입니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내)가 맡고, 외부 AI 비서 연결 창구는 **도도(Dodo, api.aidodo.kr/mcp)**입니다.
+**일반 문의는 16개 에이전트가 1차 처리**하고, **민원·환불·해지·계약·예외 견적만 대표 최종 승인**으로 올립니다.
 
 - 라이브: https://cs.aidodo.kr/
 - API: `https://api.aidodo.kr/v1/cs/*` (`work/b2b-aidodo-api`)
@@ -32,7 +32,7 @@ English: **AIDODO (https://aidodo.kr/)** is a global AI business platform operat
 |---|---|
 | `/` | 상담 화면 — 접속 프로젝트(`?site=`)·언어(`?lang=`)·담당 에이전트(`?agent=`)에 맞춰 첫 인사. 5개국어 드롭다운(KO·EN·JA·VI·ZH) |
 | `/?site=kamf` | 그 프로젝트 전담 에이전트(KAMF 상담 AI)가 먼저 응대. 복합 질문은 통합 매니저가 B2B·Pay 등 담당을 함께 조율 |
-| 상담 에이전트 14 탭 | 14개 역할과 담당 범위, 바로 대화 |
+| 상담 에이전트 16 탭 | 16개 역할과 담당 범위, 바로 대화 |
 | TRACE 관제 탭 | 이 세션 실제 질문·추천·접수 + 설계 예시(가상 표기) |
 | GEO 개선 후보 탭 | 이 세션 주제 → FAQ·비교표 초안 후보 |
 | `widget.js` | 전 사이트 공통 플로팅 챗봇 (아래) |
@@ -45,7 +45,7 @@ English: **AIDODO (https://aidodo.kr/)** is a global AI business platform operat
 <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
 ```
 
-- `data-site` : 10개 프로젝트 코드. 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...` 로 이어집니다.
+- `data-site` : 12개 프로젝트 코드. 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...` 로 이어집니다.
 - `data-lang` : (선택) `ko|en|ja|vi|zh`. 없으면 `<html lang>` 을 따릅니다.
 - `data-pos`  : (선택) `high`. `kamf` 는 지도 줌 버튼과 겹치지 않게 자동으로 위로 올라갑니다.
 - Shadow DOM 으로 스타일을 격리해 호스트 사이트 CSS 와 섞이지 않습니다. `window.AIDODOCS.open()/close()/ask()` 로 제어할 수 있습니다.
@@ -84,7 +84,7 @@ English: **AIDODO (https://aidodo.kr/)** is a global AI business platform operat
 ### 2026-12-17 — 좌측 테마별 사이드메뉴(☰ 드로이 · 전 화면 공통 기본 접힘)
 
 - `aidodo.kr`·`b2b`·`bpo`·`geo`·`axc`와 같은 테마 문법의 좌측 레일을 넣었습니다. **큰 화면에서도 기본은 접힘**이라 본문이 전체 폭으로 보이고, 헤더 왼쪽 `☰`를 눌렀을 때만 300px 드로이가 슬라이드로 열립니다(베일·`✕`·`ESC`·바깥 클릭·메뉴 클릭 시 닫힘). 그래서 기존 상단 탭은 모든 화면 크기에서 그대로 남습니다.
-- 테마 3그룹 — **고객센터**(`01` 상담 · 첫 화면 / `02` 상담 에이전트 14 / `03` TRACE 관제 / `04` GEO 개선 후보 / `05` 자주 묻는 질문 / `06` 담당자 · 연락처), **AIDODO 플랫폼**(거래·매출 B2B·PRO·Pay / AI 운영·BPO AXC·AX Cloud·BPO·CS / 매장·검색·기록 KAMF·GEO·Showcase), **연결 · 계정**(대표 허브 · 통합 회원(SSO) · 관리자 예외 승인 · 송채원 본부장 AI 명함). 하단 고정 CTA = 상담 접수(모달).
+- 테마 3그룹 — **고객센터**(`01` 상담 · 첫 화면 / `02` 상담 에이전트 16 / `03` TRACE 관제 / `04` GEO 개선 후보 / `05` 자주 묻는 질문 / `06` 담당자 · 연락처), **AIDODO 플랫폼**(거래·매출 B2B·PRO·Pay / AI 운영·BPO AXC·AX Cloud·BPO·CS / 매장·검색·기록 KAMF·GEO·Showcase), **연결 · 계정**(대표 허브 · 통합 회원(SSO) · 관리자 예외 승인 · 송채원 본부장 AI 명함). 하단 고정 CTA = 상담 접수(모달).
 - 화면 전환은 드로이에서 바로(`switchView` 연결, 탭 상태 동기), FAQ·연락처는 해당 위치로 스크롤하고 `aria-current`로 현재 위치를 표시합니다. 레일 라벨 18키를 KO·EN·JA·VI·ZH 5개국어로 추가.
 - 검증(Playwright, 1440×900·390×844 × KO/EN): 기본 상태 레일 `left -320`·베일 없음·본문 패딩 0·헤더 전체 폭·탭 표시, `☰` 클릭 시 `left 0`·베일 표시·본문 스크롤 잠금, `✕`/`ESC`/바깥/메뉴/CTA 후 닫힘, 화면 4종 전환·활성 표시, FAQ 78px·연락처 78px 안착, 접수 모달 열림·닫힘, 가로 넘침 **0px**(320~1920 24조합 × 접힘/열림), 콘솔·페이지 에러 0. 로컬(127.0.0.1)에서만 채팅 API가 CORS로 막혀 콘솔 1건, 라이브에서는 0건.
 

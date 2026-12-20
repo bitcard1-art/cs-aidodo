@@ -3,7 +3,7 @@
  * 사용: 어느 사이트 HTML 에든 아래 한 줄.
  *   <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
  *
- * - data-site : 10개 프로젝트 코드(aidodo·axc·cloud·bpo·b2b·pro·showcase·kamf·pay·geo). 그 사이트 전담 에이전트로 시작.
+ * - data-site : 12개 프로젝트 코드(aidodo·axc·cloud·bpo·b2b·trade·pro·showcase·kamf·pay·geo·job). 그 사이트 전담 에이전트로 시작.
  * - data-lang : (선택) ko|en|ja|vi|zh. 없으면 <html lang> 을 따른다.
  * - data-pos  : (선택) kamf 처럼 지도 버튼과 겹치는 사이트는 자동으로 위로 올린다(직접 지정도 가능).
  *
@@ -24,7 +24,7 @@
   var API = "https://api.aidodo.kr";
   var SITE_PAGE = "https://cs.aidodo.kr/";
   var SITE = ((script && script.getAttribute("data-site")) || "aidodo").toLowerCase();
-  var SITES = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo"];
+  var SITES = ["aidodo", "axc", "cloud", "bpo", "b2b", "trade", "pro", "showcase", "kamf", "pay", "geo", "job"];
   if (SITES.indexOf(SITE) < 0) SITE = "aidodo";
   var HTML_LANG = (document.documentElement.getAttribute("lang") || "ko").slice(0, 2).toLowerCase();
   var LANG = ((script && script.getAttribute("data-lang")) || HTML_LANG || "ko").toLowerCase();
@@ -36,7 +36,8 @@
 
   var SITE_LABEL = {
     aidodo: "aidodo.kr", axc: "AXC", cloud: "AX Cloud", bpo: "AI BPO", b2b: "B2B",
-    pro: "PRO", showcase: "Showcase", kamf: "KAMF", pay: "Pay", geo: "GEO"
+    pro: "PRO", showcase: "Showcase", kamf: "KAMF", pay: "Pay", geo: "GEO",
+    trade: "Trade", job: "Job"
   };
   var AGENT = {
     manager: { num: "01", ko: "고도리", en: "GoDori", ja: "ゴドリ", vi: "GoDori", zh: "高多莉(GoDori)" },
@@ -49,10 +50,12 @@
     showcase: { num: "08", ko: "Showcase 상담 AI", en: "Showcase AI", ja: "Showcase相談AI", vi: "AI Showcase", zh: "Showcase 咨询 AI" },
     kamf: { num: "09", ko: "KAMF 상담 AI", en: "KAMF AI", ja: "KAMF相談AI", vi: "AI KAMF", zh: "KAMF 咨询 AI" },
     pay: { num: "10", ko: "Pay 상담 AI", en: "Pay AI", ja: "Pay相談AI", vi: "AI Pay", zh: "Pay 咨询 AI" },
-    geo: { num: "11", ko: "GEO 상담 AI", en: "GEO AI", ja: "GEO相談AI", vi: "AI GEO", zh: "GEO 咨询 AI" },
-    complaint: { num: "12", ko: "불만·민원 처리 AI", en: "Complaint AI", ja: "苦情対応AI", vi: "AI khiếu nại", zh: "投诉处理 AI" },
-    global: { num: "13", ko: "글로벌 통역 AI", en: "Global AI", ja: "通訳AI", vi: "AI phiên dịch", zh: "翻译 AI" },
-    quality: { num: "14", ko: "상담 품질관리 AI", en: "Quality AI", ja: "品質管理AI", vi: "AI chất lượng", zh: "质量管理 AI" }
+    geo: { num: "12", ko: "GEO 상담 AI", en: "GEO AI", ja: "GEO相談AI", vi: "AI GEO", zh: "GEO 咨询 AI" },
+    trade: { num: "07", ko: "Trade 상담 AI", en: "Trade AI", ja: "Trade相談AI", vi: "AI Trade", zh: "Trade 咨询 AI" },
+    job: { num: "13", ko: "Job 상담 AI", en: "Job AI", ja: "Job相談AI", vi: "AI Job", zh: "Job 咨询 AI" },
+    complaint: { num: "14", ko: "불만·민원 처리 AI", en: "Complaint AI", ja: "苦情対応AI", vi: "AI khiếu nại", zh: "投诉处理 AI" },
+    global: { num: "15", ko: "글로벌 통역 AI", en: "Global AI", ja: "通訳AI", vi: "AI phiên dịch", zh: "翻译 AI" },
+    quality: { num: "16", ko: "상담 품질관리 AI", en: "Quality AI", ja: "品質管理AI", vi: "AI chất lượng", zh: "质量管理 AI" }
   };
   var T = {
     ko: { open: "AI 상담", title: "도리(Dori)", sub: "{site} · {agent}", ph: "궁금한 점을 적어 주세요", send: "보내기",
@@ -64,7 +67,7 @@
       consent: "개인정보 수집·이용에 동의합니다 (필수). 이름·회사명·연락처·상담 내용을 상담 응대와 회신 목적으로만 수집·이용하고, 목적이 끝나면 파기합니다.",
       consentErr: "개인정보 수집·이용 동의가 필요합니다.",
       greeting: "안녕하세요. {site} AI 상담입니다. 무엇이든 물어보세요.", typing: "답변 작성 중",
-      greetingManager: "안녕하세요. 고도리입니다. AIDODO 영업대표로 10대 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수는 도리(Dori), 외부 AI 비서 연결은 도도(Dodo)입니다. 무엇이 궁금하신가요?",
+      greetingManager: "안녕하세요. 고도리입니다. AIDODO 영업대표로 11대 핵심 플랫폼 통합 안내·조율을 맡고 있습니다. 상담·접수는 도리(Dori), 외부 AI 비서 연결은 도도(Dodo)입니다. 무엇이 궁금하신가요?",
       faq: "자주 묻는 질문", approvalBadge: "대표 최종 승인 필요", priceNote: "공개 표기 기준 · 확정 견적 아님" },
     en: { open: "AI chat", title: "Dori", sub: "{site} · {agent}", ph: "Ask anything", send: "Send",
       talk: "Request consultation", full: "Full screen", close: "Close", minim: "Minimise",
@@ -75,7 +78,7 @@
       consent: "I agree to the collection and use of my personal information (required). Name, company, contact and message are used only to answer this enquiry and are deleted once that purpose is served.",
       consentErr: "Please agree to the collection and use of your personal information.",
       greeting: "Hi, this is {site} AI support. Ask me anything.", typing: "Writing a reply",
-      greetingManager: "Hi, I'm GoDori, the AIDODO sales representative guiding all ten platforms. Enquiries come through Dori; external AI assistants connect through Dodo. What would you like to know?",
+      greetingManager: "Hi, I'm GoDori, the AIDODO sales representative guiding all eleven platforms. Enquiries come through Dori; external AI assistants connect through Dodo. What would you like to know?",
       faq: "FAQ", approvalBadge: "Owner approval required", priceNote: "Site listing · not a final quote" },
     ja: { open: "AI相談", title: "ドリ(Dori)", sub: "{site} · {agent}", ph: "ご質問をお書きください", send: "送信",
       talk: "相談受付", full: "全画面", close: "閉じる", minim: "最小化",
@@ -86,7 +89,7 @@
       consent: "個人情報の収集・利用に同意します（必須）。お名前・会社名・ご連絡先・相談内容は、お問い合わせ対応と返信の目的にのみ利用し、目的を果たした後に削除します。",
       consentErr: "個人情報の収集・利用への同意が必要です。",
       greeting: "こんにちは。{site} のAI相談です。お気軽にご質問ください。", typing: "回答を作成中",
-      greetingManager: "こんにちは。ゴドリです。AIDODO 営業代表として10大プラットフォームの統合案内・調整を担当します。相談・受付は ドリ(Dori)、外部AIは ドド(Dodo) からつながります。何をお知りになりたいですか？",
+      greetingManager: "こんにちは。ゴドリです。AIDODO 営業代表として11大プラットフォームの統合案内・調整を担当します。相談・受付は ドリ(Dori)、外部AIは ドド(Dodo) からつながります。何をお知りになりたいですか？",
       faq: "よくある質問", approvalBadge: "代表の最終承認が必要", priceNote: "公開表示基準 · 確定見積ではありません" },
     vi: { open: "Tư vấn AI", title: "Dori", sub: "{site} · {agent}", ph: "Nhập câu hỏi của bạn", send: "Gửi",
       talk: "Gửi yêu cầu", full: "Toàn màn hình", close: "Đóng", minim: "Thu nhỏ",
@@ -97,7 +100,7 @@
       consent: "Tôi đồng ý việc thu thập và sử dụng thông tin cá nhân (bắt buộc). Tên, công ty, liên hệ và nội dung chỉ được dùng để tư vấn và phản hồi, và sẽ được xóa khi mục đích hoàn thành.",
       consentErr: "Vui lòng đồng ý việc thu thập và sử dụng thông tin cá nhân.",
       greeting: "Xin chào, đây là tư vấn AI của {site}. Hãy đặt câu hỏi.", typing: "Đang soạn trả lời",
-      greetingManager: "Xin chào, tôi là GoDori, đại diện kinh doanh AIDODO, hướng dẫn và điều phối 10 nền tảng. Kênh tiếp nhận là Dori; trợ lý AI bên ngoài kết nối qua Dodo. Bạn muốn biết điều gì?",
+      greetingManager: "Xin chào, tôi là GoDori, đại diện kinh doanh AIDODO, hướng dẫn và điều phối 11 nền tảng cốt lõi. Kênh tiếp nhận là Dori; trợ lý AI bên ngoài kết nối qua Dodo. Bạn muốn biết điều gì?",
       faq: "Câu hỏi thường gặp", approvalBadge: "Cần đại diện phê duyệt", priceNote: "Theo công bố · không phải báo giá cuối" },
     zh: { open: "AI 咨询", title: "多莉(Dori)", sub: "{site} · {agent}", ph: "请输入您的问题", send: "发送",
       talk: "提交咨询", full: "全屏", close: "关闭", minim: "最小化",
@@ -108,7 +111,7 @@
       consent: "我同意收集和使用个人信息（必填）。姓名、公司、联系方式与咨询内容仅用于咨询回应与回复，达成目的后即删除。",
       consentErr: "请同意收集和使用个人信息。",
       greeting: "您好，这里是 {site} AI 咨询。请随时提问。", typing: "正在撰写回复",
-      greetingManager: "您好，我是 高多莉(GoDori)，AIDODO 销售代表，负责 10 大平台的统一说明与协调。咨询受理渠道是 多莉(Dori)，外部 AI 通过 多多(Dodo) 接入。您想了解什么？",
+      greetingManager: "您好，我是 高多莉(GoDori)，AIDODO 销售代表，负责 11 大核心平台的统一说明与协调。咨询受理渠道是 多莉(Dori)，外部 AI 通过 多多(Dodo) 接入。您想了解什么？",
       faq: "常见问题", approvalBadge: "需代表最终审批", priceNote: "公开标价 · 非最终报价" }
   };
   function t(key, vars) {

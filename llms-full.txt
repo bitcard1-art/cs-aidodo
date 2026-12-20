@@ -1,7 +1,7 @@
 # AIDODO 도리(Dori) — AI 상담·접수 창구 전체 안내 (llms-full.txt)
 
 > 이 파일은 https://cs.aidodo.kr/ 의 전체 설명입니다. 요약본은 https://cs.aidodo.kr/llms.txt 를 보세요.
-> cs.aidodo.kr은 주식회사 케이알시스(KRSYS Inc.)의 열 개 AIDODO 프로젝트 문의를 한 창구에서 받는 **AI 상담·접수 창구, 도리(Dori)**입니다. 14개 상담 에이전트가 1차 응대하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다. 접수는 실제 서버 원장에 저장되고 접수번호가 발급됩니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 10대 플랫폼 통합 안내), 외부 AI 비서 연결 창구는 **도도(Dodo, https://api.aidodo.kr/mcp)**입니다.
+> cs.aidodo.kr은 주식회사 케이알시스(KRSYS Inc.)의 열두 개 AIDODO 프로젝트 문의를 한 창구에서 받는 **AI 상담·접수 창구, 도리(Dori)**입니다. 16개 상담 에이전트가 1차 응대하고, 민원·환불·해지·계약·예외 견적만 대표 최종 승인으로 올립니다. 접수는 실제 서버 원장에 저장되고 접수번호가 발급됩니다. 대문 응대는 **고도리**(AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내), 외부 AI 비서 연결 창구는 **도도(Dodo, https://api.aidodo.kr/mcp)**입니다.
 
 - canonical: https://cs.aidodo.kr/
 - languages: ko(기본) · en · ja · vi · zh — `?lang=ko|en|ja|vi|zh` 또는 우측 상단 언어 선택. 같은 페이지의 언어 버전입니다.
@@ -17,8 +17,8 @@
 
 | 이름 | 역할 | 주소 |
 |---|---|---|
-| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 10대 플랫폼 통합 안내** (에이전트 01) | https://aidodo.kr/ |
-| **도리 (Dori)** | 사람의 **대화·접수 채널** — 이 사이트. 14개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
+| **고도리 (GoDori)** | aidodo.kr 대문 응대 · **AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내** (에이전트 01) | https://aidodo.kr/ |
+| **도리 (Dori)** | 사람의 **대화·접수 채널** — 이 사이트. 16개 에이전트가 5개국어로 1차 응대하고 접수번호(CS-YYYYMMDD-NNNN)를 발급 | https://cs.aidodo.kr/ |
 | **도도 (Dodo)** | 외부 AI 비서가 AIDODO와 연결하는 **기술 창구**(MCP · Streamable HTTP) — 조회·서류 확인·문의 접수 | https://api.aidodo.kr/mcp |
 
 고도리는 대문에서 먼저 답하고, 그 대화와 접수는 도리로 남으며, AI 비서가 같은 내용을 조회·접수할 때는 도도를 씁니다. 세 창구 모두 공개 표기 가격만 인용하고, 접수는 '문의'로만 남기며, 가격·일정·계약·결제는 사람의 회신으로만 확정합니다.
@@ -32,7 +32,7 @@ English: GoDori is the front desk (AIDODO sales representative, guidance across 
 |---|---|
 | `/` | 상담 화면 — 접속 프로젝트(`?site=`) · 언어(`?lang=`) · 담당 에이전트(`?agent=`)에 맞춰 첫 인사 |
 | `/?site=kamf` | 그 프로젝트 전담 에이전트(KAMF 상담 AI)가 먼저 응대. 복합 질문은 통합 매니저가 B2B·Pay 등 담당을 함께 조율 |
-| 탭 「상담 에이전트 14」 | 14개 역할과 담당 범위, 카드를 누르면 바로 대화 |
+| 탭 「상담 에이전트 16」 | 16개 역할과 담당 범위, 카드를 누르면 바로 대화 |
 | 탭 「TRACE 관제」 | 이 세션의 실제 질문·추천·접수 + 화면 설계용 예시 수치(가상 표기) |
 | 탭 「GEO 개선 후보」 | 이 세션 주제에서 뽑은 FAQ·비교표 초안 후보(검증·공개 승인 대기) |
 | `widget.js` | 전 사이트 공통 임베드 챗봇 (7절) |
@@ -40,41 +40,45 @@ English: GoDori is the front desk (AIDODO sales representative, guidance across 
 
 모든 언어 버전이 같은 URL을 쓰며, 상단 언어 선택이 화면 문구와 상담 언어를 함께 바꿉니다.
 
-## 2. 열 개 프로젝트
+## 2. 열두 개 프로젝트
 
 | 코드 | 사이트 | 역할 | 전담 에이전트 |
 |---|---|---|---|
-| `aidodo` | https://aidodo.kr/ | 열 플랫폼을 하나의 계정으로 잇는 대표 허브 | 01 고도리 · 02 회원관리 AI |
+| `aidodo` | https://aidodo.kr/ | 열한 개 플랫폼을 하나의 계정으로 잇는 대표 허브 | 01 고도리 · 02 회원관리 AI |
 | `axc` | https://axc.aidodo.kr/ | AX 경영진단·컨설팅·특강 | 03 AXC 상담 AI |
 | `cloud` | https://cloud.aidodo.kr/ | 기업용 AI 직원·승인선(PPR)·통합 계정 | 04 Cloud 상담 AI |
 | `bpo` | https://bpo.aidodo.kr/ | 콜센터·CS·해외영업·수출입·재무·리서치 위탁 | 05 BPO 상담 AI |
 | `b2b` | https://b2b.aidodo.kr/ | 7개 업종 크로스보더 소싱·무역 데스크 | 06 B2B 상담 AI |
+| `trade` | https://trade.aidodo.kr/ | Trade 글로벌 AI 무역장터 — 24시간 AI 무인 협상 | 07 Trade 상담 AI |
 | `pro` | https://pro.aidodo.kr/ | 전문가 마켓 — PANC AI 분신 1차 상담 | 07 PRO 상담 AI |
 | `showcase` | https://showcase.aidodo.kr/ | 경험·기록의 자산화 | 08 Showcase 상담 AI |
 | `kamf` | https://kamf.aidodo.kr/ | 매장 AI 매니저·매장 등록·예약 | 09 KAMF 상담 AI |
 | `pay` | https://pay.aidodo.kr/ | 비수탁 결제 오케스트레이션·정산 | 10 Pay 상담 AI |
 | `geo` | https://geo.aidodo.kr/ | AI 검색 실측 진단(GEO) | 11 GEO 상담 AI |
+| `job` | https://job.aidodo.kr/ | Job 글로벌 고용·체류 사례 허브 — 사례 DB·공식 창구·경험 리뷰·AI 모의면접 | 13 Job 상담 AI |
 
-## 3. 상담 에이전트 14
+## 3. 상담 에이전트 16
 
-14개 역할은 독립 시스템이 아니라 하나의 상담 엔진에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 범위 밖 질문은 담당 에이전트로 넘깁니다.
+16개 역할은 독립 시스템이 아니라 하나의 상담 엔진에 프로젝트별 지식과 권한을 나눠 둔 구조입니다. 범위 밖 질문은 담당 에이전트로 넘깁니다.
 
 | # | 에이전트 | 담당 범위 | 자주 받는 질문(예) |
 |---|---|---|---|
-| 01 | 고도리 (manager · AIDODO 영업대표) | 10대 플랫폼 통합 안내 · 도입·제휴·견적 조율 | 우리 회사에 AI를 도입하고 싶어요 / 반복 업무를 대신 처리해 주세요 / 해외에 제품을 판매하고 싶어요 / 담당자와 상담하고 싶어요 |
+| 01 | 고도리 (manager · AIDODO 영업대표) | 11대 핵심 플랫폼 통합 안내 · 도입·제휴·견적 조율 | 우리 회사에 AI를 도입하고 싶어요 / 반복 업무를 대신 처리해 주세요 / 해외에 제품을 판매하고 싶어요 / 담당자와 상담하고 싶어요 |
 | 02 | 회원관리 AI (member) | 가입 · 로그인 · 계정 · 탈퇴 | 회원가입은 어떻게 하나요? / 로그인이 안 돼요 / 비밀번호를 잊어버렸어요 / 탈퇴하고 싶어요 |
 | 03 | AXC 상담 AI (axc) | AX 진단 · 컨설팅 · 강의 | AX 진단이 뭔가요? / 진단 비용은 얼마인가요? / 직원 교육·특강을 신청하고 싶어요 / 진단 후에는 어떻게 되나요? |
 | 04 | Cloud 상담 AI (cloud) | AI 직원 도입 · 기능 · 가격 · 기술지원 | AI 직원 가격이 얼마인가요? / 어떤 업무를 맡길 수 있나요? / BPO와 뭐가 다른가요? / 사용 중 오류가 있어요 |
 | 05 | BPO 상담 AI (bpo) | 업무 위탁 · 비용 · 파일럿 | 해외영업 대행 비용은 얼마인가요? / CS 업무를 맡길 수 있나요? / 파일럿으로 먼저 해볼 수 있나요? / 견적서 보내주세요 |
 | 06 | B2B 상담 AI (b2b) | 수출입 · 바이어 · 견적 · 무역 | 해외 바이어를 찾고 싶어요 / 수출 비용은 어떻게 되나요? / 견적 요청은 어떻게 하나요? / 수입 대행도 가능한가요? |
-| 07 | PRO 상담 AI (pro) | 전문가 등록 · 상담 · 수익 | 전문가로 등록하고 싶어요 / 전문가 상담 비용은 얼마인가요? / 수익은 어떻게 정산되나요? / 어떤 전문가가 있나요? |
-| 08 | Showcase 상담 AI (showcase) | 경험 기록 · 활용 · 보상 | 내 경험으로 수익을 만들고 싶어요 / 경험 기록은 어떻게 하나요? / 기록하면 어떤 보상이 있나요? / PANC와 어떻게 연결되나요? |
-| 09 | KAMF 상담 AI (kamf) | 매장 등록 · 홍보 · 예약 | 우리 가게를 등록하고 싶어요 / 매장 홍보 비용은 얼마인가요? / 예약 기능을 쓸 수 있나요? / 매장 정보를 수정하고 싶어요 |
-| 10 | Pay 상담 AI (pay) | 결제 · 정산 · 수수료 | 결제 수수료는 얼마인가요? / 정산은 언제 되나요? / 해외 결제도 가능한가요? / 환불은 어떻게 처리되나요? |
-| 11 | GEO 상담 AI (geo) | AI 검색 진단 · 노출 개선 | ChatGPT가 우리 가게를 추천하게 만들 수 있나요? / GEO 진단 비용은 얼마인가요? / 노출 개선은 어떻게 하나요? / 진단하면 뭐가 나오나요? |
-| 12 | 불만·민원 처리 AI (complaint) | 오류 · 불만 · 환불 요청 · 담당자 이관 | 결제했는데 보고서가 안 왔어요 / 환불해 주세요 / 서비스가 불만입니다 / 해지하고 싶어요 |
-| 13 | 글로벌 통역 AI (global) | 다국어 상담 · 번역 | 영어로 상담하고 싶어요 / 해외 고객 문의를 번역해 주세요 / 일본어 상담이 가능한가요? / 베트남어 지원이 되나요? |
-| 14 | 상담 품질관리 AI (quality) | 답변 검증 · 상담 분석 · 개선 | 오늘 상담 현황을 알려줘 / 반복 질문이 뭐야? / 미해결 상담이 있어? / GEO 개선 후보를 알려줘 |
+| 07 | Trade 상담 AI (trade) | 글로벌 AI 무역장터 · 오퍼·RFQ · AI 협상 | AI 무역장터는 어떻게 쓰나요? / 공급 오퍼와 구매 요청(RFQ)을 올리고 싶어요 / AI 협상과 최종 승인은 어떻게 되나요? / 입점·수수료 조건이 궁금해요 |
+| 08 | PRO 상담 AI (pro) | 전문가 등록 · 상담 · 수익 | 전문가로 등록하고 싶어요 / 전문가 상담 비용은 얼마인가요? / 수익은 어떻게 정산되나요? / 어떤 전문가가 있나요? |
+| 09 | Showcase 상담 AI (showcase) | 경험 기록 · 활용 · 보상 | 내 경험으로 수익을 만들고 싶어요 / 경험 기록은 어떻게 하나요? / 기록하면 어떤 보상이 있나요? / PANC와 어떻게 연결되나요? |
+| 10 | KAMF 상담 AI (kamf) | 매장 등록 · 홍보 · 예약 | 우리 가게를 등록하고 싶어요 / 매장 홍보 비용은 얼마인가요? / 예약 기능을 쓸 수 있나요? / 매장 정보를 수정하고 싶어요 |
+| 11 | Pay 상담 AI (pay) | 결제 · 정산 · 수수료 | 결제 수수료는 얼마인가요? / 정산은 언제 되나요? / 해외 결제도 가능한가요? / 환불은 어떻게 처리되나요? |
+| 12 | GEO 상담 AI (geo) | AI 검색 진단 · 노출 개선 | ChatGPT가 우리 가게를 추천하게 만들 수 있나요? / GEO 진단 비용은 얼마인가요? / 노출 개선은 어떻게 하나요? / 진단하면 뭐가 나오나요? |
+| 13 | Job 상담 AI (job) | 글로벌 고용·체류 사례 · 공식 창구 · 경험 리뷰 | 국가별 비자·체류 사례를 찾고 싶어요 / 출입국사무소 방문 준비는 어떻게 하나요? / 해외 취업 공식 채널을 알려 주세요 / 기업–구직자 직접 연결은 언제 열리나요? |
+| 14 | 불만·민원 처리 AI (complaint) | 오류 · 불만 · 환불 요청 · 담당자 이관 | 결제했는데 보고서가 안 왔어요 / 환불해 주세요 / 서비스가 불만입니다 / 해지하고 싶어요 |
+| 15 | 글로벌 통역 AI (global) | 다국어 상담 · 번역 | 영어로 상담하고 싶어요 / 해외 고객 문의를 번역해 주세요 / 일본어 상담이 가능한가요? / 베트남어 지원이 되나요? |
+| 16 | 상담 품질관리 AI (quality) | 답변 검증 · 상담 분석 · 개선 | 오늘 상담 현황을 알려줘 / 반복 질문이 뭐야? / 미해결 상담이 있어? / GEO 개선 후보를 알려줘 |
 
 ## 4. 상담 흐름
 
@@ -132,7 +136,7 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
 ```
 
-- `data-site` : 10개 프로젝트 코드(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `pro` · `showcase` · `kamf` · `pay` · `geo`). 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...`로 이어집니다.
+- `data-site` : 12개 프로젝트 코드(`aidodo` · `axc` · `cloud` · `bpo` · `b2b` · `trade` · `pro` · `showcase` · `kamf` · `pay` · `geo` · `job`). 그 사이트 전담 에이전트로 시작하고, 상담 접수·전체 화면 이동은 `cs.aidodo.kr/?site=...`로 이어집니다.
 - `data-lang` : (선택) `ko|en|ja|vi|zh`. 없으면 `<html lang>`을 따릅니다.
 - `data-pos` : (선택) `high`. `kamf`는 지도 줌(+/-)·leaflet 컨트롤과 겹치지 않게 자동으로 위로 올라갑니다.
 - 제어: `window.AIDODOCS.open() / close() / ask(text)`.
@@ -169,7 +173,7 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 
 ### 그 밖
 
-- `GET /v1/cs/catalog` — 10개 프로젝트 · 14개 에이전트 · 공개 요금 · 연락처(화면과 같은 값)
+- `GET /v1/cs/catalog` — 12개 프로젝트 · 16개 에이전트(화면 기준; 서버 카탈로그 10개 → 후속 반영) · 공개 요금 · 연락처
 - `GET /v1/cs/health` — `apiVersion`, 모델 설정, 원장(table) 상태, `rateLimitPerHour`(60), sites, agents 수
 - `GET /v1/admin/cs/summary` · `POST /v1/admin/cs/:id/decision` — 인증이 필요한 관리자 경로(승인 approve · 완료 complete · 재개 reopen · 메모 note)
 
@@ -239,7 +243,7 @@ English: The 「기업 B2B」 tab at https://cs.aidodo.kr/#view-corp is the SME/
 
 상담에서 되풀이되는 질문 중 1차 안내만으로 끝낼 수 있는 것을 모았습니다. 아래 답은 공개 안내(각 사이트 `llms.txt`·공개 조건)만 인용하며, 금액·일정은 담당 확인 후 회신합니다. 기준일 2026-12-17.
 
-- **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
+- **지방세 무인수납기 같은 케이알시스 제품 견적도 여기서 받나요?** — 받습니다. AIDODO 열한 개 플랫폼 밖의 케이알시스 제품·구축 문의도 이 창구에서 접수하며, 분류는 '견적 요청 (영업기회)'입니다. 제품명, 수량, 설치 장소, 희망 시기를 적어 주시면 담당 영업이 사양과 납품·설치 일정을 확인해 회신합니다. 이 창구는 확정 견적가를 약속하지 않습니다.
   - EN: Can I request a quote here for KRSYS products such as local-tax payment kiosks? — Yes. KRSYS products outside the ten AIDODO platforms are accepted here and logged as a quote request (sales opportunity). Tell us the product, quantity, installation site and preferred timing; the responsible sales desk confirms specifications and the delivery and installation schedule. This channel does not promise a final price.
 
 - **AIDODO를 운영하는 법인과 대표, 주소, 문의처는 어디인가요?** — 운영법인은 주식회사 케이알시스(KRSYS Inc., krsys.net, 2006년 설립), 대표이사·의장은 이영도(Youngdo Lee, 작가 리노)입니다. 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 광명시 하안로 60(소하동, 광명SK테크노파크 B동 1008호, 우편번호 14322) · 대표전화 1544-7668(02-1544-7668) · 문의 cs@krsys.net · 공식 홈페이지 https://www.krsys.net 입니다.
