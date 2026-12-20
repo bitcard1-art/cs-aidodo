@@ -2644,6 +2644,16 @@ $("langSelect").addEventListener("change", function(){
   else if (state.site !== "aidodo") state.agent = state.site;
   setAgent(state.agent);
   updateSessionPanel(); renderTrace(); renderGeo(); renderCorpMain();
+  /* ?q= 질문이 넘어오면 상담 입력창에 채우고 바로 전송한다 (캄프 현장 사례 「AI에게 바로 묻기」 연동, 2026-12-20). */
+  var prefill = (params.get("q")||"").trim();
+  if (prefill) {
+    var qi = $("chatInput");
+    if (qi) qi.value = prefill.slice(0, 600);
+    setTimeout(function(){
+      var v = ($("chatInput") && $("chatInput").value || "").trim();
+      if (v && !state.sending && state.history.length === 0) { $("chatInput").value = ""; ask(v); }
+    }, 450);
+  }
 })();
 </script>
 <script>
