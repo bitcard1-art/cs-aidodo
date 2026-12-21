@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -689,7 +690,7 @@ body.rail-open{overflow:hidden}
 <aside class="cs-rail" id="csRail" aria-label="고객센터 메뉴 · Customer centre menu">
   <div class="rail-top">
     <a class="rail-brand" href="#view-consult" data-rail-view="consult" aria-label="AIDODO 도리 — 상담 첫 화면">
-      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:24px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:24px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
       <span><b>AIDODO</b><i>CS · DORI</i></span>
     </a>
     <button class="rail-x" type="button" data-rail-close aria-label="메뉴 닫기 · Close menu">✕</button>
@@ -753,7 +754,7 @@ body.rail-open{overflow:hidden}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="brand" style="display:flex;align-items:center;gap:10px;min-width:0">
-      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto" loading="eager" decoding="sync">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto" loading="eager" decoding="sync" fetchpriority="high">
       <span class="aidodo-brand-stack" style="display:flex;flex-direction:column;min-width:0">
         <h1>AIDODO <span class="concierge">도리(Dori)</span></h1>
         <p class="brand-sub" data-i18n="brandSub">AI 상담·접수 · cs.aidodo.kr · 5개국어</p>
@@ -781,7 +782,7 @@ body.rail-open{overflow:hidden}
       <div class="panel">
         <div class="chat-head">
           <div class="agent-now">
-            <div class="avatar" id="agentAvatar" aria-hidden="true"><img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:100%;height:auto;max-width:100%;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0" loading="eager" decoding="sync"></div>
+            <div class="avatar" id="agentAvatar" aria-hidden="true"><img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:100%;height:auto;max-width:100%;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0" loading="eager" decoding="sync" fetchpriority="high"></div>
             <div>
               <h2 id="agentName">고도리</h2>
               <p id="agentScope">AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내</p>
@@ -2115,7 +2116,7 @@ function agentHeader(){
   $("agentScope").textContent = L(a.scope);
 }
 /* 도리(Dori) 아바타 — 글자 타일 대신 AIDODO 브랜드 마크(SVG). */
-var DORI_AVA_SVG = '<img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:100%;height:auto;max-width:100%;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0" loading="eager" decoding="sync">';
+var DORI_AVA_SVG = '<img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:100%;height:auto;max-width:100%;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0" loading="eager" decoding="sync" fetchpriority="high">';
 
 /* ================= 채팅 ================= */
 function addUser(text){

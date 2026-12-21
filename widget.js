@@ -194,7 +194,7 @@
     + "@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}";
 
   /* 도리(Dori) 아바타 — 새 두 톤 오렌지 DO 브랜드 마크(cs.aidodo.kr 호스팅 PNG). 어느 사이트에 붙어도 같은 주소로 열린다. */
-  var AVA_SVG = '<img class="aidodo-brand-img" src="https://cs.aidodo.kr/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:30px;height:auto;max-width:100%;display:block" loading="eager" decoding="sync">';
+  var AVA_SVG = '<img class="aidodo-brand-img" src="https://cs.aidodo.kr/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="width:30px;height:auto;max-width:100%;display:block" loading="eager" decoding="sync" fetchpriority="high">';
 
   var wrap = document.createElement("div");
   wrap.className = "wrap" + (high ? " high" : "") + (HIDE_MOBILE_FAB ? " hidefab" : "");
