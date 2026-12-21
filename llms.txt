@@ -9,7 +9,7 @@ cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDO
 - 전 사이트 공통 연락처: 전화 02-1544-7668 · 이메일 godori@aidodo.kr
 - 통합 계정: https://cloud.aidodo.kr/account
 - API: https://api.aidodo.kr/v1/cs/* (`POST /v1/cs/chat`, `POST /v1/cs/consultations`, `GET /v1/cs/catalog`, `GET /v1/cs/health`)
-- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - 개인정보처리방침: https://aidodo.kr/privacy.html · 이용약관: https://aidodo.kr/terms.html
 - 이 문서의 언어: 한국어 우선, 각 절 끝에 English.
@@ -196,7 +196,7 @@ English: The 「기업 B2B」 tab at https://cs.aidodo.kr/#view-corp is the SME/
 - [llms.txt](https://cs.aidodo.kr/llms.txt) · [llms-full.txt](https://cs.aidodo.kr/llms-full.txt)
 - [robots.txt](https://cs.aidodo.kr/robots.txt) · [sitemap.xml](https://cs.aidodo.kr/sitemap.xml)
 - [.well-known/mcp.json](https://cs.aidodo.kr/.well-known/mcp.json) — MCP 발견 파일 (단일 엔드포인트 https://api.aidodo.kr/mcp)
-- [ai-catalog.json](https://aidodo.kr/ai-catalog.json) — AIDODO 공용 AI 카탈로그 (서버 1.8.0 · 도구 34개)
+- [ai-catalog.json](https://aidodo.kr/ai-catalog.json) — AIDODO 공용 AI 카탈로그 (서버 1.9.0 · 도구 44개)
 - [개인정보처리방침](https://aidodo.kr/privacy.html) · [이용약관](https://aidodo.kr/terms.html) — AIDODO 공통 방침(통합 고객센터 포함)
 - JSON-LD(Organization · WebSite · FAQPage)는 [상담 화면](https://cs.aidodo.kr/) 안에 있습니다.
 

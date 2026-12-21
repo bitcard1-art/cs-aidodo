@@ -2,11 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AIDODO 도리(Dori) — 통합 AI 고객센터 · 안내 데스크 (공용 서버 도도 · Dodo)",
-  "description": "cs.aidodo.kr is AIDODO's integrated AI customer center (Dori, 도리) — one intake desk for the ten AIDODO products (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo), answered in Korean, English, Japanese, Vietnamese and Chinese with receipt numbers CS-YYYYMMDD-NNNN. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: company_cs_inquire (file a CS inquiry, public), aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 34 tools in total. Complaints, refunds, cancellations, contracts and exceptional quotes need the owner's final approval. Not a general-purpose AI chatbot.",
-  "description_ko": "cs.aidodo.kr은 열 개 AIDODO 프로젝트의 문의를 한 창구에서 받는 통합 AI 고객센터(도리)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 company_cs_inquire·aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status로 조회·접수를 합니다. 전체 34개 도구. 범용 AI 챗봇이 아닙니다.",
-  "version": "1.8.0",
-  "protocolVersion": "2025-06-18",
+  "description": "cs.aidodo.kr is AIDODO's integrated AI customer center (Dori, 도리) — one intake desk for the 12 site desks of AIDODO's 13 domains (aidodo, axc, cloud, bpo, b2b, pro, showcase, kamf, pay, geo, trade, job), answered in Korean, English, Japanese, Vietnamese and Chinese with receipt numbers CS-YYYYMMDD-NNNN. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: company_cs_inquire (file a CS inquiry, public), aidodo_list_services, aidodo_get_requirements, aidodo_submit_request, aidodo_check_status. 44 tools in total. Complaints, refunds, cancellations, contracts and exceptional quotes need the owner's final approval. Not a general-purpose AI chatbot.",
+  "description_ko": "cs.aidodo.kr은 13개 도메인(12개 사이트 데스크)의 문의를 한 창구에서 받는 통합 AI 고객센터(도리)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 company_cs_inquire·aidodo_list_services·aidodo_get_requirements·aidodo_submit_request·aidodo_check_status로 조회·접수를 합니다. 전체 44개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.9.0",
+  "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
     "2025-06-18",
     "2025-03-26",
     "2024-11-05"
@@ -39,18 +41,19 @@
   "site": {
     "host": "cs.aidodo.kr",
     "url": "https://cs.aidodo.kr/",
-    "role_ko": "통합 AI 고객센터 안내 데스크 (도리 · Dori) — 열 개 AIDODO 프로젝트의 문의를 한 창구에서 접수하고 접수번호 CS-YYYYMMDD-NNNN을 발급합니다.",
-    "role_en": "Integrated AI customer center and intake desk (Dori) for the ten AIDODO platforms, issuing receipt numbers CS-YYYYMMDD-NNNN."
+    "role_ko": "통합 AI 고객센터 안내 데스크 (도리 · Dori) — 13개 도메인·12개 사이트 데스크의 문의를 한 창구에서 접수하고 접수번호 CS-YYYYMMDD-NNNN을 발급합니다.",
+    "role_en": "Integrated AI customer center and intake desk (Dori) for the 12 site desks of AIDODO's 13 domains, issuing receipt numbers CS-YYYYMMDD-NNNN."
   },
   "tools": {
-    "count": 34,
-    "countVerifiedAt": "2026-12-18",
+    "count": 44,
+    "countVerifiedAt": "2026-12-21",
     "site_relevant": [
       "company_cs_inquire",
       "aidodo_list_services",
       "aidodo_get_requirements",
       "aidodo_submit_request",
-      "aidodo_check_status"
+      "aidodo_check_status",
+      "cs_list_agents"
     ],
     "details": "https://cs.aidodo.kr/ai-catalog.json",
     "list": [
@@ -87,10 +90,39 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
-    "readOnly": 19,
-    "write": 15
+    "readOnly": 29,
+    "write": 15,
+    "categories": {
+      "platform_catalog": 2,
+      "intake_status": 2,
+      "geo": 2,
+      "kamf": 3,
+      "b2b": 4,
+      "bpo": 2,
+      "showcase": 2,
+      "pro": 3,
+      "sales_admin": 4,
+      "company_cs": 1,
+      "trade_procurement_db": 5,
+      "panc": 5,
+      "job": 3,
+      "pay": 3,
+      "axc": 1,
+      "cloud": 1,
+      "cs": 1
+    }
   },
   "authentication": {
     "required": false,
@@ -117,7 +149,17 @@
       "panc_consult",
       "panc_pre_negotiate",
       "panc_meeting_request",
-      "panc_check_status"
+      "panc_check_status",
+      "job_search_cases",
+      "job_get_country_guide",
+      "job_list_reviews",
+      "pay_get_guardrails",
+      "pay_x402_catalog",
+      "pay_x402_quote",
+      "axc_get_packages",
+      "cloud_get_plans",
+      "bpo_list_services",
+      "cs_list_agents"
     ],
     "guest_tools": [
       "b2b_request_quote",
@@ -162,9 +204,12 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "note": "Official MCP Registry latest is None (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
+    "note": "Official MCP Registry latest is 1.9.0 (published 2026-12-21); the live server is 1.9.0 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "status": "active",
+    "latestPublishedVersion": "1.9.0",
+    "latestPublishedAt": "2026-12-21"
   },
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://cs.aidodo.kr/.well-known/ard.json"
 }
