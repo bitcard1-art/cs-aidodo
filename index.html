@@ -689,7 +689,7 @@ body.rail-open{overflow:hidden}
 <aside class="cs-rail" id="csRail" aria-label="고객센터 메뉴 · Customer centre menu">
   <div class="rail-top">
     <a class="rail-brand" href="#view-consult" data-rail-view="consult" aria-label="AIDODO 도리 — 상담 첫 화면">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:24px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync">
       <span><b>AIDODO</b><i>CS · DORI</i></span>
     </a>
     <button class="rail-x" type="button" data-rail-close aria-label="메뉴 닫기 · Close menu">✕</button>
@@ -752,9 +752,12 @@ body.rail-open{overflow:hidden}
     <button class="rail-toggle" type="button" data-rail-open aria-controls="csRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <div class="brand">
-      <h1>AIDODO <span class="concierge">도리(Dori)</span></h1>
-      <p class="brand-sub" data-i18n="brandSub">AI 상담·접수 · cs.aidodo.kr · 5개국어</p>
+    <div class="brand" style="display:flex;align-items:center;gap:10px;min-width:0">
+      <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto" loading="eager" decoding="sync">
+      <span class="aidodo-brand-stack" style="display:flex;flex-direction:column;min-width:0">
+        <h1>AIDODO <span class="concierge">도리(Dori)</span></h1>
+        <p class="brand-sub" data-i18n="brandSub">AI 상담·접수 · cs.aidodo.kr · 5개국어</p>
+      </span>
     </div>
     <div class="top-controls">
       <label class="lang-pick" for="langSelect">
@@ -778,7 +781,7 @@ body.rail-open{overflow:hidden}
       <div class="panel">
         <div class="chat-head">
           <div class="agent-now">
-            <div class="avatar" id="agentAvatar" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg></div>
+            <div class="avatar" id="agentAvatar" aria-hidden="true"><img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync"></div>
             <div>
               <h2 id="agentName">고도리</h2>
               <p id="agentScope">AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내</p>
@@ -2112,7 +2115,7 @@ function agentHeader(){
   $("agentScope").textContent = L(a.scope);
 }
 /* 도리(Dori) 아바타 — 글자 타일 대신 AIDODO 브랜드 마크(SVG). */
-var DORI_AVA_SVG = '<svg viewBox="0 0 64 64" role="img" aria-label="AIDODO Dori" focusable="false"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>';
+var DORI_AVA_SVG = '<img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync">';
 
 /* ================= 채팅 ================= */
 function addUser(text){
@@ -2582,6 +2585,6 @@ $("langSelect").addEventListener("change", function(){
   window.addEventListener("load", paint);
 })();
 </script>
-<script src="/assets/aidodo-brand.js?v=20261221a" defer></script>
+<script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>
 </html>
