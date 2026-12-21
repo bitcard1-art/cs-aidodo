@@ -10,7 +10,7 @@ cs.aidodo.kr is Dori, the shared AI consultation and intake channel for ten AIDO
 - 통합 계정: https://cloud.aidodo.kr/account
 - API: https://api.aidodo.kr/v1/cs/* (`POST /v1/cs/chat`, `POST /v1/cs/consultations`, `GET /v1/cs/catalog`, `GET /v1/cs/health`)
 - MCP: https://api.aidodo.kr/mcp · 발견 파일 https://cs.aidodo.kr/.well-known/mcp.json (서버 1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
-- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support
+- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - 개인정보처리방침: https://aidodo.kr/privacy.html · 이용약관: https://aidodo.kr/terms.html
 - 이 문서의 언어: 한국어 우선, 각 절 끝에 English.
