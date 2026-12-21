@@ -220,15 +220,15 @@ AIDODO 사이트에는 한 줄로 같은 상담 창구를 붙입니다. 위젯�
 
 ## 10-1. 중소기업(B2B) 전용 CS 화면 — 기업 B2B 탭 · 기업 샘플
 
-- **기업 B2B 탭**: https://cs.aidodo.kr/#view-corp (탭 「기업 B2B」) — 중소기업 구매·기술·A/S·제휴 담당자를 위한 전용 화면. KAMF에 가입·동의한 중소기업은 cloud.aidodo.kr/cs 와 같은 CS 콘솔(자사 전용 테넌트)을 그대로 씁니다.
+- **기업 B2B 탭**: https://cs.aidodo.kr/#view-corp (탭 「기업 B2B」) — 중소기업 구매·기술·A/S·제휴 담당자를 위한 전용 화면. KAMF에 로그인해 무료로 시작한 중소기업은 cloud.aidodo.kr/cs 와 같은 CS 콘솔(자사 전용 테넌트)을 그대로 씁니다.
 - **B2B 4대 전용 창구**: 제품·기술 사양 / 견적·MOQ·납기 / A/S·유지보수 / 거래·파트너십 (소상공인 매장 화면과 분리).
 - **기업 지식베이스**: 홈페이지·제품 카탈로그(PDF)·인증 내역(KS·ISO·KC)·공공·거래 이력·FAQ를 근거로 답하고 모든 답변에 출처를 표시.
 - **담당자 라우팅 · PPR 승인선**: 일반 제품·납기·인증 문의는 AI가 24시간 즉시 응답, 단가 조정·특별 할인·계약/법률·긴급 클레임만 영업·기술·CS 담당자와 PPR 승인선으로 이관. 승인·반려·승인 없이 이관만.
 - **기업 CS 콘솔 미리보기**: 고객센터 대시보드 · 접수·상담 처리(인박스·티켓·AI 답변 초안) · 예외 승인(PPR) · 홈페이지 위젯 설치 코드(`widget.js`, data-tenant·data-lang).
-- **멀티테넌트 개통**: kamf.aidodo.kr에 로그인·동의하면 회사 전용 테넌트가 바로 열려 콘솔·위젯을 씁니다. https://kamf.aidodo.kr/?mode=owner → https://cloud.aidodo.kr/cs/
+- **멀티테넌트 개통**: kamf.aidodo.kr에 로그인 · 무료 시작하면 회사 전용 테넌트가 바로 열려 콘솔·위젯을 씁니다. https://kamf.aidodo.kr/?mode=owner → https://cloud.aidodo.kr/cs/
 - **기업 샘플**: https://cs.aidodo.kr/sample/?type=corp (예: `?name=베스트에프에이(주)&url=http://www.bestfa.co.kr&type=corp&sector=제조·정밀가공&geo=창원`) — 공개 홈페이지 기반 시범 샘플(noindex).
 
-English: The 「기업 B2B」 tab at https://cs.aidodo.kr/#view-corp is the SME/B2B-only CS screen: four dedicated windows (product & technical specs; quote, MOQ & lead time; after-sales & maintenance; deal & partnership), a company knowledge base (website, catalogue PDF, KS/ISO/KC certifications, public & trade history), manager routing with a PPR approval line (approve / reject / hand over without approval), and a corporate CS console preview (dashboard, inbox & tickets, PPR approvals, website widget install). SMEs that sign in and consent at https://kamf.aidodo.kr/?mode=owner get a company-dedicated tenant and the same console as https://cloud.aidodo.kr/cs/. Corporate sample: https://cs.aidodo.kr/sample/?type=corp (trial, noindex).
+English: The 「기업 B2B」 tab at https://cs.aidodo.kr/#view-corp is the SME/B2B-only CS screen: four dedicated windows (product & technical specs; quote, MOQ & lead time; after-sales & maintenance; deal & partnership), a company knowledge base (website, catalogue PDF, KS/ISO/KC certifications, public & trade history), manager routing with a PPR approval line (approve / reject / hand over without approval), and a corporate CS console preview (dashboard, inbox & tickets, PPR approvals, website widget install). SMEs that sign in at https://kamf.aidodo.kr/?mode=owner get a company-dedicated tenant and the same console as https://cloud.aidodo.kr/cs/. Corporate sample: https://cs.aidodo.kr/sample/?type=corp (trial, noindex).
 
 ## 12. 이 사이트의 GEO 파일
 
