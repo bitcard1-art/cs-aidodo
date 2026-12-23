@@ -54,6 +54,8 @@ with sync_playwright() as p:
         pg.wait_for_timeout(250)
         rep["closed"] = pg.evaluate(GEOM)
         pg.screenshot(path=f"/workspace/downloads/cs-live-right-{label}-closed.png")
+        if label == "390":
+            pg.screenshot(path="/workspace/downloads/cs-live-right-390.png")
         pg.click("#liveVoiceBtn")
         pg.wait_for_timeout(1500)
         rep["open"] = pg.evaluate(GEOM)
