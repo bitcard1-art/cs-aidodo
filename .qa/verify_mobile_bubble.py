@@ -76,12 +76,11 @@ MEASURE = """() => {
 def run(pg, body, wait_text=None):
     pg.goto(BASE, wait_until="networkidle", timeout=60000)
     pg.wait_for_timeout(900)
+    before = pg.evaluate("() => document.querySelectorAll('#chatLog .msg').length")
     pg.fill("#chatInput", "AI 직원 가격이 얼마인가요?")
     pg.click("#composer .send")
-    if wait_text:
-        pg.wait_for_selector("#chatLog .msg.bot .bubble p", timeout=40000)
-        pg.wait_for_timeout(600)
-    pg.wait_for_timeout(3500)
+    pg.wait_for_function("(n) => { const m=document.querySelectorAll('#chatLog .msg'); return (window.state ? !state.sending : true) && m.length >= n + 2 && document.querySelectorAll('#chatLog .msg.bot .bubble .msg-actions').length > 0; }", arg=before, timeout=90000)
+    pg.wait_for_timeout(800)
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
@@ -99,7 +98,7 @@ with sync_playwright() as p:
         # full page scroll so the answer bubble is in view, then capture
         pg.evaluate("() => { const b=document.querySelectorAll('#chatLog .msg.bot .bubble'); if (b.length) b[b.length-1].scrollIntoView({block:'start'}); }")
         pg.wait_for_timeout(300)
-        shot = f"{OUT}/cs-mobile-reply-fixed-{w}-{TAG}.png"
+        shot = f"{OUT}/cs-mobile-reply-fixed-{w}.png" if LIVE else f"{OUT}/cs-mobile-reply-fixed-{w}-{TAG}.png"
         pg.screenshot(path=shot)
         m["shot"] = shot
         report["views"][str(w)] = m
