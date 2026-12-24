@@ -391,6 +391,7 @@ main{max-width:1240px;margin:0 auto;padding:22px 20px 48px}
 .voice-status.warn{background:var(--warn-soft);border-color:#e0a33c;color:var(--warn)}
 .voice-status.ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .voice-status .vs-interim{color:var(--muted);font-weight:600}
+.voice-status .vs-hint{color:var(--muted);font-weight:500;font-size:12px;margin-left:4px}
 /* 2026-12-24 — AIDODO Voice · 실시간 음성 상담 (최대 2분) — 채팅은 그대로, 버튼 1개만 */
 /* 2026-12-23 — 오른쪽 배치(의장 지시) · 2026-12-24 인사 바로 아래로 올려 첫 화면에 노출 */
 .live-voice-bar{display:flex;justify-content:flex-end;padding:10px 18px 0}
@@ -2611,9 +2612,25 @@ async function submitIntake(e){
   } finally { btn.disabled=false; }
 }
 
-/* ================= 음성 입력 — 말로 묻기 (웹 표준 · 무료, 2026-12-23 / 2026-12-24 기계음 읽어주기 제거) ================= */
+/* ================= 음성 입력 — 말로 묻기 (웹 표준 · 무료) =================
+   안드로이드 크롬은 continuous=true 를 줘도 침묵 2~3초에 스스로 onend 를 낸다.
+   → onend 마다 자동 재시작(최대 60초)하고, 2.8초 침묵이면 자동 마무리,
+   입력창이 비어 있었으면 인식 결과를 바로 전송한다. */
 var VOICE_LANG = { ko:"ko-KR", en:"en-US", ja:"ja-JP", vi:"vi-VN", zh:"zh-CN" };
-var voice = { rec:null, listening:false, baseText:"", finalText:"", statusTimer:null };
+var VOICE_MAX_MS = 60000;      /* 한 번에 최대 60초 */
+var VOICE_SILENCE_MS = 2800;   /* 말이 끝난 뒤 이만큼 침묵하면 자동 마무리 */
+var VOICE_NOSPEECH_MS = 9000;  /* 아무 말도 없으면 안내 후 종료 */
+var VOICE_AUTOSEND = true;     /* 입력창이 비어 있었으면 인식이 끝나면 자동 전송 */
+var VOICE_TEXT = {
+  ko:{listening:"다 말하면 잠시 뒤 자동으로 끝나요", noMic:"마이크를 찾을 수 없어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요.", net:"음성 인식 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.", denied:"마이크 권한이 필요해요. 주소창의 자물쇠(사이트 설정)에서 마이크를 허용해 주세요.", sent:"질문을 보냈어요. 다시 말하려면 말로 묻기를 누르세요."},
+  en:{listening:"It ends automatically after a short pause.", noMic:"No microphone is available. Check whether another app is using it.", net:"Could not reach the speech service. Check your internet connection and try again.", denied:"Microphone permission is needed. Allow the microphone from the lock (site settings) icon in the address bar.", sent:"Your question is sent. Tap voice input again to speak."},
+  ja:{listening:"話し終わると少しして自動で終了します。", noMic:"マイクが見つかりません。他のアプリが使用していないか確認してください。", net:"音声認識サーバーに接続できませんでした。ネット接続を確認してもう一度お試しください。", denied:"マイクの許可が必要です。アドレスバーの鍵（サイト設定）アイコンからマイクを許可してください。", sent:"質問を送信しました。もう一度話すには音声入力ボタンを押してください。"},
+  vi:{listening:"Ngừng nói một lúc sẽ tự kết thúc.", noMic:"Không tìm thấy micro. Hãy kiểm tra xem ứng dụng khác có đang dùng micro không.", net:"Không kết nối được máy chủ nhận dạng giọng nói. Hãy kiểm tra mạng rồi thử lại.", denied:"Cần quyền truy cập micro. Hãy cho phép micro từ biểu tượng khóa (cài đặt trang) trên thanh địa chỉ.", sent:"Đã gửi câu hỏi. Nhấn lại nút nhập giọng nói để nói tiếp."},
+  zh:{listening:"说完后停顿片刻会自动结束。", noMic:"未找到麦克风。请检查是否有其他应用正在使用麦克风。", net:"无法连接语音识别服务。请检查网络后重试。", denied:"需要麦克风权限。请在地址栏的锁（网站设置）图标中允许麦克风。", sent:"问题已发送。再次说话请按语音输入按钮。"}
+};
+function voiceT(k){ var p = VOICE_TEXT[state.lang] || VOICE_TEXT.ko; return p[k] !== undefined ? p[k] : VOICE_TEXT.ko[k]; }
+var voice = { rec:null, listening:false, want:false, runId:0, session:0, baseText:"", committed:"", current:"",
+  lastActivity:0, startedAt:0, restarts:0, stoppedByUser:false, errorShown:false, finishReason:"", statusTimer:null, watchTimer:null };
 
 function voiceLang(){ return VOICE_LANG[state.lang] || "ko-KR"; }
 function voiceSetStatus(html, kind, autoHideMs){
@@ -2623,67 +2640,171 @@ function voiceSetStatus(html, kind, autoHideMs){
   el.hidden = false;
   el.className = "voice-status" + (kind ? " " + kind : "");
   el.innerHTML = html;
-  if (autoHideMs) voice.statusTimer = setTimeout(function(){ if (!voice.listening) voiceSetStatus(""); }, autoHideMs);
+  if (autoHideMs) voice.statusTimer = setTimeout(function(){ if (!voice.want) voiceSetStatus(""); }, autoHideMs);
 }
 function updateVoiceUi(){
   var mic = $("voiceMic");
   if (!mic) return;
-  mic.title = voice.listening ? t("voiceListening") : t("voiceMicTip");
-  mic.setAttribute("aria-label", (voice.listening ? "🔴 " + t("voiceListening") : "🎤 " + t("voiceMic")));
-  mic.setAttribute("aria-pressed", voice.listening ? "true" : "false");
-  mic.classList.toggle("recording", !!voice.listening);
-  var mi = mic.querySelector(".voice-ico"); if (mi) mi.textContent = voice.listening ? "🔴" : "🎤";
-  var ml = mic.querySelector(".voice-label"); if (ml) ml.textContent = voice.listening ? t("voiceListening") : t("voiceMic");
+  mic.title = voice.want ? t("voiceListening") : t("voiceMicTip");
+  mic.setAttribute("aria-label", (voice.want ? "🔴 " + t("voiceListening") : "🎤 " + t("voiceMic")));
+  mic.setAttribute("aria-pressed", voice.want ? "true" : "false");
+  mic.classList.toggle("recording", !!voice.want);
+  var mi = mic.querySelector(".voice-ico"); if (mi) mi.textContent = voice.want ? "🔴" : "🎤";
+  var ml = mic.querySelector(".voice-label"); if (ml) ml.textContent = voice.want ? t("voiceListening") : t("voiceMic");
 }
-function voiceMicClick(){
-  if (voice.listening) { try { if (voice.rec) voice.rec.stop(); } catch(e){} return; }
+function voiceStopWatch(){ if (voice.watchTimer){ clearInterval(voice.watchTimer); voice.watchTimer = null; } }
+function voiceFill(text){
+  var el = $("chatInput"); if (!el) return;
+  el.value = voice.baseText + text;
+}
+function voiceJoin(a, b){
+  a = a || ""; b = b || "";
+  if (!a) return b; if (!b) return a;
+  return /\s$/.test(a) ? a + b : a + " " + b;
+}
+function voiceFinish(reason){
+  voice.want = false; voice.stoppedByUser = true; voiceStopWatch();
+  voice.listening = false; updateVoiceUi();
+  var said = (voice.current || "").trim();
+  if (said){
+    voiceFill(said);
+    if (VOICE_AUTOSEND && !voice.baseText){
+      voiceSetStatus("✅ " + esc(voiceT("sent")), "ok", 4500);
+      var f = $("composer");
+      if (f && f.requestSubmit){ try { f.requestSubmit(); } catch(e){} }
+    } else {
+      try { $("chatInput").focus({preventScroll:true}); } catch(e){ try { $("chatInput").focus(); } catch(e2){} }
+      voiceSetStatus("✅ " + esc(t("voiceMicFilled")), "ok", 4500);
+    }
+  } else {
+    voiceSetStatus("⚠️ " + esc(t("voiceMicNoText")), "warn", 5000);
+  }
+}
+function voiceStopByUser(silent){
+  if (!voice.want) return;
+  voice.want = false; voice.stoppedByUser = true; voiceStopWatch();
+  if (!voice.finishReason) voice.finishReason = silent ? "silent" : "done";
+  try { if (voice.rec) voice.rec.stop(); } catch(e){ voiceFinish(voice.finishReason); }
+  /* 일부 브라우저는 stop() 뒤 onend 를 늦게 준다 — 1.2초 뒤에도 살아 있으면 정리 */
+  var rid = voice.runId;
+  setTimeout(function(){
+    if (rid === voice.runId && voice.listening && !voice.want){
+      voice.session += 1; voice.listening = false; updateVoiceUi();
+      voiceFinish(voice.finishReason || "done");
+    }
+  }, 1200);
+}
+function voiceCancel(){
+  voice.runId += 1; voice.want = false; voice.stoppedByUser = true; voiceStopWatch();
+  voice.session += 1;
+  try { if (voice.rec) voice.rec.abort(); } catch(e){}
+  voice.rec = null; voice.listening = false; updateVoiceUi();
+}
+function voiceStartRec(runId){
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR || typeof SR !== "function"){
+    voice.want = false; voice.listening = false; updateVoiceUi();
     voiceSetStatus("⚠️ " + esc(t("voiceUnsupportedMic")), "warn", 7000); return;
   }
+  var sid = ++voice.session;
   var rec;
-  try { rec = new SR(); } catch(e){ voiceSetStatus("⚠️ " + esc(t("voiceUnsupportedMic")), "warn", 7000); return; }
+  try { rec = new SR(); } catch(e){ voice.want = false; voice.listening = false; updateVoiceUi(); voiceSetStatus("⚠️ " + esc(t("voiceUnsupportedMic")), "warn", 7000); return; }
   voice.rec = rec;
-  voice.baseText = ($("chatInput").value || "").trim();
-  if (voice.baseText) voice.baseText += " ";
-  voice.finalText = "";
-  try { rec.lang = voiceLang(); rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1; } catch(e){}
+  var sessFinal = "", sessInterim = "";
+  function alive(){ return sid === voice.session && runId === voice.runId; }
+  try { rec.lang = voiceLang(); rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1; } catch(e){}
   rec.onstart = function(){
+    if (!alive()) return;
     voice.listening = true; updateVoiceUi();
-    voiceSetStatus("🔴 <b>" + esc(t("voiceListening")) + "</b> <span class='vs-interim'></span>");
+    voiceSetStatus("🔴 <b>" + esc(t("voiceListening")) + "</b> <span class='vs-interim'></span> <span class='vs-hint'>" + esc(voiceT("listening")) + "</span>");
+    if (!voice.lastActivity) voice.lastActivity = Date.now();
   };
   rec.onresult = function(ev){
-    var fin = "", inter = "";
-    for (var i = ev.resultIndex || 0; i < ev.results.length; i++){
-      var r = ev.results[i];
+    if (!alive()) return;
+    var fin = "", inter = "", res = (ev && ev.results) || [];
+    for (var i=0;i<res.length;i++){
+      var r = res[i]; if (!r || !r[0]) continue;
       if (r.isFinal) fin += r[0].transcript; else inter += r[0].transcript;
     }
-    if (fin) voice.finalText += fin;
-    var preview = (voice.finalText + inter).trim();
-    if (preview) $("chatInput").value = voice.baseText + preview;
-    var ie = document.querySelector("#voiceStatus .vs-interim"); if (ie) ie.textContent = inter;
+    sessFinal = fin; sessInterim = inter;
+    voice.current = voiceJoin(voice.committed, sessFinal + sessInterim).trim();
+    if (voice.current) voiceFill(voice.current);
+    voice.lastActivity = Date.now();
+    var ie = document.querySelector("#voiceStatus .vs-interim"); if (ie) ie.textContent = sessInterim;
   };
   rec.onerror = function(ev){
+    if (!alive()) return;
     var err = (ev && ev.error) || "";
+    if (err === "aborted") return;              /* onend 에서 마무리 */
+    if (err === "no-speech") return;            /* onend 에서 재시도/마무리 판단 */
+    voice.errorShown = true;
+    voice.want = false; voice.stoppedByUser = true; voiceStopWatch();
     voice.listening = false; updateVoiceUi();
-    var key = (err === "not-allowed" || err === "service-not-allowed") ? "voiceMicDenied"
-      : (err === "no-speech" || err === "audio-capture") ? "voiceMicNoSpeech" : "voiceMicError";
-    voiceSetStatus("⚠️ " + esc(t(key)), "warn", 7000);
+    var msg;
+    if (err === "not-allowed" || err === "service-not-allowed") msg = voiceT("denied");
+    else if (err === "audio-capture") msg = voiceT("noMic");
+    else if (err === "network") msg = voiceT("net");
+    else if (err === "language-not-supported") msg = t("voiceUnsupportedMic");
+    else msg = t("voiceMicError");
+    if (voice.current) voiceFill(voice.current);
+    voiceSetStatus("⚠️ " + esc(msg), "warn", 8000);
   };
   rec.onend = function(){
-    var wasListening = voice.listening;
-    voice.listening = false; updateVoiceUi();
-    var said = (voice.finalText || "").trim();
-    if (said){
-      $("chatInput").value = voice.baseText + said;
-      try { $("chatInput").focus(); } catch(e){}
-      voiceSetStatus("✅ " + esc(t("voiceMicFilled")), "ok", 4500);
-    } else if (wasListening){
-      voiceSetStatus("⚠️ " + esc(t("voiceMicNoText")), "warn", 5000);
+    if (!alive()) return;
+    voice.committed = voiceJoin(voice.committed, sessFinal).trim();
+    sessFinal = ""; sessInterim = "";
+    voice.listening = false;
+    if (voice.want && !voice.stoppedByUser){
+      var now = Date.now(), idle = now - voice.lastActivity, total = now - voice.startedAt;
+      var hasText = !!(voice.current || "").trim();
+      var shouldRestart = total < VOICE_MAX_MS && voice.restarts < 16 && !(hasText && idle >= VOICE_SILENCE_MS) && !(!hasText && idle >= VOICE_NOSPEECH_MS);
+      if (shouldRestart){
+        voice.restarts += 1;
+        setTimeout(function(){ if (runId === voice.runId && voice.want && !voice.stoppedByUser) voiceStartRec(runId); }, 100);
+        return;
+      }
     }
+    voiceStopWatch();
+    if (voice.want){
+      /* 침묵으로 브라우저가 스스로 끝냄 → 정상 마무리 */
+      voice.want = false; voice.stoppedByUser = true;
+      var hasAny = !!(voice.current || "").trim();
+      voiceFinish(hasAny ? "done" : "silent");
+      return;
+    }
+    if (voice.stoppedByUser){
+      var anyText = !!(voice.current || "").trim();
+      if (anyText) voiceFinish(voice.finishReason || "done");
+      else if (!voice.errorShown) voiceFinish(voice.finishReason || "silent");
+    }
+    updateVoiceUi();
   };
-  try { rec.start(); voice.listening = true; updateVoiceUi(); voiceSetStatus("🔴 <b>" + esc(t("voiceListening")) + "</b> <span class='vs-interim'></span>"); }
-  catch(e){ voice.listening = false; updateVoiceUi(); voiceSetStatus("⚠️ " + esc(t("voiceMicError")), "warn", 7000); }
+  try { rec.start(); voice.listening = true; updateVoiceUi(); }
+  catch(e){
+    voice.want = false; voice.listening = false; updateVoiceUi();
+    voiceSetStatus("⚠️ " + esc(t("voiceMicError")), "warn", 7000);
+  }
+}
+function voiceMicClick(){
+  if (voice.want){ voiceStopByUser(false); return; }
+  voice.runId += 1;
+  voice.baseText = ($("chatInput").value || "").trim();
+  if (voice.baseText) voice.baseText += " ";
+  voice.committed = ""; voice.current = ""; voice.restarts = 0; voice.stoppedByUser = false; voice.errorShown = false;
+  voice.finishReason = "";
+  voice.startedAt = Date.now(); voice.lastActivity = Date.now();
+  voice.want = true; voice.listening = true; updateVoiceUi();
+  voiceSetStatus("🔴 <b>" + esc(t("voiceListening")) + "</b> <span class='vs-interim'></span> <span class='vs-hint'>" + esc(voiceT("listening")) + "</span>");
+  var runId = voice.runId;
+  voiceStartRec(runId);
+  voiceStopWatch();
+  voice.watchTimer = setInterval(function(){
+    if (runId !== voice.runId || !voice.want){ voiceStopWatch(); return; }
+    var now = Date.now(), has = !!(voice.current || "").trim();
+    if (has && now - voice.lastActivity >= VOICE_SILENCE_MS){ voiceStopByUser(false); return; }
+    if (!has && now - voice.startedAt >= VOICE_NOSPEECH_MS){ voiceStopByUser(true); return; }
+    if (now - voice.startedAt >= VOICE_MAX_MS){ voiceStopByUser(false); return; }
+  }, 300);
 }
 /* ================= AIDODO Voice · 실시간 음성 상담 — 최대 2분 (2026-12-23 / 브랜드명 2026-12-24) =================
    서버(api.aidodo.kr)가 WebSocket 프록시(/v1/cs/live/ws)를 맺는다. 브라우저에는 API 키가 절대 내려오지 않는다.
@@ -2697,7 +2818,8 @@ var LIVE_TEXT = {
 };
 var live = { ws:null, active:false, ready:false, finalized:false, model:"", maxSec:120, remain:120, deadline:0,
   stream:null, captureCtx:null, captureSrc:null, captureProc:null, playCtx:null, playAt:0, sources:[],
-  uiTimer:null, speaking:false, stateKey:"", stateCls:"", curLine:null, txUser:"", txAi:"" };
+  uiTimer:null, speaking:false, stateKey:"", stateCls:"", curLine:null, txUser:"", txAi:"",
+  turnDoneTimer:null, pingTimer:null };
 function liveT(k){ var p = LIVE_TEXT[state.lang] || LIVE_TEXT.ko; return p[k] !== undefined ? p[k] : LIVE_TEXT.ko[k]; }
 function liveFmt(sec){ sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec/60), s = sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
 function liveSetTimer(sec){
@@ -2777,7 +2899,9 @@ function liveEnsurePlayCtx(){
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     live.playCtx = new AC();
   }
-  if (live.playCtx.state === "suspended"){ try { live.playCtx.resume(); } catch(e){} }
+  if (live.playCtx.state === "suspended"){
+    try { var pr = live.playCtx.resume(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){}
+  }
   return live.playCtx;
 }
 function livePlayPcm(data, mime){
@@ -2791,7 +2915,8 @@ function livePlayPcm(data, mime){
   buf.getChannelData(0).set(f);
   var src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
   var now = ctx.currentTime;
-  if (live.playAt < now + 0.02) live.playAt = now + 0.05;
+  if (!live.speaking) live.playAt = Math.max(live.playAt, now) + 0.12; /* 첫 조각은 120ms 미리 버퍼링해 끊김 방지 */
+  if (live.playAt < now + 0.005) live.playAt = now + 0.01;             /* 밀렸을 때만 최소 간격으로 재동기화 */
   try { src.start(live.playAt); } catch(e){ return; }
   live.playAt += buf.duration;
   live.sources.push(src);
@@ -2805,13 +2930,14 @@ function liveStartCapture(stream){
   var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
   try {
     live.captureCtx = new AC();
-    try { live.captureCtx.resume(); } catch(e){}
+    if (live.captureCtx.state === "suspended"){ try { var cpr = live.captureCtx.resume(); if (cpr && cpr.catch) cpr.catch(function(){}); } catch(e){} }
     var src = live.captureCtx.createMediaStreamSource(stream);
     var proc = live.captureCtx.createScriptProcessor(4096, 1, 1);
     live.captureSrc = src; live.captureProc = proc;
     var inRate = live.captureCtx.sampleRate || 48000, ratio = inRate / 16000;
     proc.onaudioprocess = function(ev){
       if (!live.ready || !live.ws || live.ws.readyState !== 1) return;
+      if (live.speaking) return; /* 반이중: AI가 말하는 동안엔 스피커 메아리를 보내지 않아 AI가 중간에 끊기지 않게 한다 */
       var input = ev.inputBuffer.getChannelData(0);
       var outLen = Math.floor(input.length / ratio); if (outLen <= 0) return;
       var out = new Int16Array(outLen);
@@ -2851,6 +2977,8 @@ function liveFinalize(reason){
   live.active = false; live.ready = false; live.speaking = false;
   liveStopCapture(); liveStopPlayback();
   clearInterval(live.uiTimer); live.uiTimer = null;
+  if (live.turnDoneTimer){ clearTimeout(live.turnDoneTimer); live.turnDoneTimer = null; }
+  if (live.pingTimer){ clearInterval(live.pingTimer); live.pingTimer = null; }
   live.ws = null;
   if (oldWs){
     oldWs.onmessage = null; oldWs.onerror = null; oldWs.onclose = null;
@@ -2873,7 +3001,11 @@ function liveOnMessage(ev){
     if (m.rate_remaining !== undefined) meta += " · " + liveT("quota") + " " + m.rate_remaining + "/" + m.rate_limit_per_hour;
     $("liveModel").textContent = meta;
     liveSetStateKey("ready", "ok");
-    liveStartCapture(live.stream);
+    if (!liveStartCapture(live.stream)){
+      liveShowError(liveT("micUnsupported"));
+      liveFinalize("upstream_closed");
+      return;
+    }
     liveStartUiTimer();
     liveUiVoiceBtn(true);
   } else if (m.type === "model_fallback"){
@@ -2884,14 +3016,26 @@ function liveOnMessage(ev){
     live.deadline = Date.now() + live.remain * 1000;
     liveSetTimer(live.remain);
   } else if (m.type === "audio"){
+    if (live.turnDoneTimer){ clearTimeout(live.turnDoneTimer); live.turnDoneTimer = null; }
     livePlayPcm(m.data, m.mime);
     if (!live.speaking){ live.speaking = true; liveSetStateKey("speaking", "ok"); }
   } else if (m.type === "transcript"){
     liveAppendTranscript(m.role === "user" ? "user" : "assistant", m.text || "");
   } else if (m.type === "interrupted"){
-    liveStopPlayback(); live.speaking = false; liveSetStateKey("ready", "ok");
+    if (live.turnDoneTimer){ clearTimeout(live.turnDoneTimer); live.turnDoneTimer = null; }
+    liveStopPlayback(); live.speaking = false; live.curLine = null; liveSetStateKey("ready", "ok");
   } else if (m.type === "turn_complete"){
-    live.speaking = false; live.curLine = null; liveSetStateKey("ready", "ok");
+    /* 남아 있는 재생 버퍼가 다 나간 뒤에야 마이크를 다시 연다(꼬리 잘림 방지) */
+    var ahead = 0;
+    try { if (live.playCtx) ahead = Math.max(0, live.playAt - live.playCtx.currentTime); } catch(e){}
+    clearTimeout(live.turnDoneTimer);
+    live.turnDoneTimer = setTimeout(function(){
+      live.turnDoneTimer = null;
+      if (!live.ready) return;
+      live.speaking = false; live.curLine = null; liveSetStateKey("ready", "ok");
+    }, Math.ceil(ahead * 1000) + 180);
+  } else if (m.type === "go_away"){
+    liveSetState(liveT("endedUpstream"), "err");
   } else if (m.type === "notice"){
     liveSetState(m.message || "", "err");
   } else if (m.type === "ended"){
@@ -2903,6 +3047,7 @@ function liveOnMessage(ev){
 }
 async function liveStart(){
   if (live.active) return;
+  liveEnsurePlayCtx(); liveStopPlayback(); /* 모바일 자동재생 정책: 클릭 제스처 안에서 AudioContext 를 깨운다 */
   liveResetUi();
   var b = $("liveVoiceBtn");
   if (!window.WebSocket){ liveShowPanelReady(); liveShowError(liveT("wsUnsupported")); return; }
@@ -2927,6 +3072,10 @@ async function liveStart(){
   var ws;
   try { ws = new WebSocket(wsUrl); } catch(e){ live.active = false; live.finalized = true; liveStopCapture(); liveUiVoiceBtn(false); liveShowError(liveT("wsFail")); return; }
   live.ws = ws;
+  clearInterval(live.pingTimer);
+  live.pingTimer = setInterval(function(){
+    try { if (live.ws && live.ws.readyState === 1) live.ws.send(JSON.stringify({ type:"ping" })); } catch(e){}
+  }, 15000);
   ws.onmessage = liveOnMessage;
   ws.onerror = function(){ if (!live.finalized) liveShowError(liveT("wsFail")); };
   ws.onclose = function(ev){
@@ -2955,7 +3104,14 @@ function updateLiveVoiceUi(){ liveUpdateVoiceUi(); }
 $("voiceMic").addEventListener("click", voiceMicClick);
 if ($("liveVoiceBtn")) $("liveVoiceBtn").addEventListener("click", liveStart);
 if ($("liveEndBtn")) $("liveEndBtn").addEventListener("click", liveEndClick);
-$("composer").addEventListener("submit", function(e){ e.preventDefault(); if (voice.listening && voice.rec) { try { voice.rec.stop(); } catch(err){} } var v=$("chatInput").value; $("chatInput").value=""; ask(v); });
+$("composer").addEventListener("submit", function(e){ e.preventDefault(); try { voiceCancel(); } catch(err){} var v=$("chatInput").value; $("chatInput").value=""; ask(v); });
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && live.active && live.ws && live.ws.readyState > 1 && !live.finalized) liveFinalize("client_error");
+});
+window.addEventListener("pagehide", function(){
+  try { if (live.active){ if (live.ws && live.ws.readyState === 1) live.ws.send(JSON.stringify({type:"stop"})); liveFinalize("client_stop"); } } catch(e){}
+  try { voiceCancel(); } catch(e){}
+});
 $("chatInput").addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); $("composer").requestSubmit(); } });
 $("resetChat").addEventListener("click", function(){ setAgent(state.agent); });
 $("openIntake").addEventListener("click", openIntake);
@@ -2992,6 +3148,7 @@ for (var tb=0; tb<tabButtons.length; tb++) {
 $("siteSelect").addEventListener("change", function(){ state.site = this.value; setAgent("manager",{keepLog:false}); });
 $("langSelect").addEventListener("change", function(){
   state.lang = this.value;
+  try { voiceCancel(); } catch(e){}
   try { voiceSetStatus(""); } catch(e){}
   applyI18n(); renderSiteSelect(); renderChips(); renderAgentGrid(); renderScenarios(); renderChoices(); renderCategories(); agentHeader(); updateSessionPanel(); renderTrace(); renderGeo();
   setAgent(state.agent,{keepLog:false});
